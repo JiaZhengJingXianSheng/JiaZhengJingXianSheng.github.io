@@ -337,6 +337,25 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* 有真实封面的卡片：直接用页面首屏截图，不叠加装饰圆，只在底部压一层浅渐变 */
+.card-cover.has-cover {
+  padding: 0;
+}
+
+.card-cover.has-cover::before {
+  display: none;
+}
+
+.card-cover.has-cover::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: 1;
+  border-radius: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.18));
+}
+
 .card-cover img {
   position: absolute;
   inset: 0;

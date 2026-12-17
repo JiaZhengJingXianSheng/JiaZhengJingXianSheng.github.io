@@ -1,7 +1,7 @@
 {% macro card(project) %}
 <article class="card" data-tags="{{ project.tagsAttr }}">
   <a class="card-link" href="{{ project.href }}" target="_blank" rel="noopener">
-    <div class="card-cover {{ project.tint }}">
+    <div class="card-cover {{ project.tint }}{% if project.cover %} has-cover{% endif %}">
       {% if project.cover %}
         <img src="{{ project.cover }}" alt="" loading="lazy" decoding="async" />
       {% else %}
