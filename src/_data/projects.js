@@ -10,6 +10,13 @@
 //   cover       可选：封面图，放在 public/covers/ 下，写 /covers/xxx.jpg
 const raw = [
   {
+    slug: 'ke-xue-huang-jin-shi-dai',
+    title: '科学：一个新的黄金时代 · 速读版',
+    description: '白宫科技政策办公室报告速读版：8 分钟读懂 90 页《科学：一个新的黄金时代》的核心论点与改革清单。',
+    tags: ['电子书', '科技'],
+    date: '2026-12',
+  },
+  {
     slug: 'yi-ri-wei-jian',
     title: '以日为鉴 · 30 分钟精华版',
     description: '《以日为鉴：衰退时代生存指南》全书精简：日本失去的三十年，是一本写满答案的人生参考书。',

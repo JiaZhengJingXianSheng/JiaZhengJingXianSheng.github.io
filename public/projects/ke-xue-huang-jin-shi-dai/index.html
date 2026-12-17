@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html data-page-node-id="qkEusR8Ln82gEbSdZoLfxS" lang="zh-CN">
+<head data-page-node-id="p0sh0EbavCS2Nxw3ad0ltf">
+<meta data-page-node-id="w0BErFOVk8JlU9tgNuopIl" charset="UTF-8">
+<meta data-page-node-id="1meY1ETAMoBXYla0Sz8l2b" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="ZwMtMguEM4UJyPEgthEmWI" data-pnid-children="CwOXuigIgW3v7B33mBnuWp">科学：一个新的黄金时代 · 速读版</title>
+<meta data-page-node-id="b7lDOU0GxCSynnnbWkRmrU" content="美国白宫科技政策办公室《科学：一个新的黄金时代》中文全译本速读版——8分钟读懂90页报告的核心论点、关键数据与改革清单。" name="description">
+<style data-page-node-id="geyDN29b4h7ikWo0oFYyTq" data-pnid-children="bves8XVRhADNX0IERA0SO0">
+  :root{
+    --bg:#F7F4EC;
+    --paper:#FFFDF8;
+    --ink:#1E2C2E;
+    --ink-soft:#4A5657;
+    --muted:#7C8684;
+    --green:#123C3C;
+    --green-2:#1C5553;
+    --gold:#B8892F;
+    --gold-soft:#E9D6A8;
+    --line:#E4DDCD;
+    --card-shadow:0 10px 30px rgba(24,45,42,.06),0 2px 6px rgba(24,45,42,.04);
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--gold));z-index:100;transition:width .1s linear}
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;color:#F4EFE2;
+    background:
+      radial-gradient(1200px 600px at 85% -10%,rgba(184,137,47,.28),transparent 60%),
+      radial-gradient(900px 500px at 0% 100%,rgba(28,85,83,.6),transparent 60%),
+      linear-gradient(135deg,#0E2E2E,#123C3C 55%,#0B2424);
+    padding:96px 24px 88px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
+    background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px;
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;
+    color:var(--gold-soft);border:1px solid rgba(233,214,168,.35);border-radius:100px;
+    padding:6px 16px;margin-bottom:30px;font-weight:600}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .hero h1{font-size:clamp(34px,6vw,64px);line-height:1.18;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+  .hero h1 .accent{color:var(--gold-soft)}
+  .hero .en{font-size:clamp(15px,2.4vw,22px);font-style:italic;color:#C9D6D3;letter-spacing:.03em;margin-bottom:28px;font-weight:300}
+  .hero .lede{font-size:clamp(16px,2.2vw,20px);max-width:760px;color:#E7EDE9;line-height:1.8}
+  .hero .lede strong{color:var(--gold-soft)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:46px;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
+  .hero-stats .st{padding-right:40px;margin-right:40px;border-right:1px solid rgba(255,255,255,.14);margin-bottom:14px}
+  .hero-stats .st:last-child{border-right:none}
+  .hero-stats .num{font-size:30px;font-weight:800;color:#fff;line-height:1.1}
+  .hero-stats .num span{font-size:15px;font-weight:500;color:#CBD6D2}
+  .hero-stats .lab{font-size:12.5px;color:#A9BCB7;margin-top:6px;letter-spacing:.03em}
+
+  /* LAYOUT */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+  .toc{position:sticky;top:32px;align-self:start;height:max-content;padding-top:64px}
+  .toc .toc-title{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin-bottom:14px}
+  .toc a{display:block;color:var(--ink-soft);text-decoration:none;font-size:13.5px;padding:7px 0 7px 14px;border-left:2px solid var(--line);transition:.2s}
+  .toc a:hover{color:var(--green);border-left-color:var(--gold-soft)}
+  .toc a.active{color:var(--green);border-left-color:var(--gold);font-weight:700;background:linear-gradient(90deg,rgba(184,137,47,.07),transparent)}
+  .toc .mini-note{margin-top:20px;font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+  main{padding:64px 0 100px;min-width:0}
+  section{scroll-margin-top:24px;margin-bottom:76px}
+  .sec-tag{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(24px,3.4vw,34px);color:var(--green);line-height:1.3;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+  h2 .sep{color:var(--gold);font-weight:400;margin:0 8px}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+  p{margin-bottom:16px;color:var(--ink-soft)}
+  strong{color:var(--ink);font-weight:700}
+  a.inline{color:var(--green-2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold-soft)}
+
+  /* TL;DR */
+  .tldr{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+  .tldr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--green))}
+  .tldr .big{font-size:clamp(17px,2.4vw,21px);line-height:1.8;color:var(--ink);font-weight:600;margin-bottom:20px}
+  .tldr ul{list-style:none;display:grid;gap:12px}
+  .tldr li{padding-left:30px;position:relative;font-size:15px;color:var(--ink-soft)}
+  .tldr li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:800}
+  .tldr li b{color:var(--green)}
+
+  /* diagnosis / problem cards */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(24,45,42,.1)}
+  .card .ico{font-size:22px;margin-bottom:10px;display:inline-block}
+  .card h3{font-size:17px;color:var(--green);margin-bottom:8px;font-weight:800;line-height:1.5}
+  .card p{font-size:14px;margin:0;line-height:1.8}
+  .card .tagline{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+
+  /* chapter blocks */
+  .chapter{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:20px;box-shadow:var(--card-shadow)}
+  .chapter .ch-head{display:flex;align-items:center;gap:18px;padding:22px 28px;background:linear-gradient(100deg,var(--green),var(--green-2));color:#F2EEE3}
+  .chapter .ch-num{font-size:34px;font-weight:800;color:var(--gold-soft);line-height:1;min-width:48px;font-variant-numeric:tabular-nums}
+  .chapter .ch-head h3{font-size:19px;font-weight:800;line-height:1.4;margin:0}
+  .chapter .ch-head .ch-en{font-size:12px;color:#B9C9C5;font-style:italic;font-weight:400}
+  .chapter .ch-body{padding:24px 28px}
+  .chapter .gist{font-size:15.5px;font-weight:600;color:var(--ink);border-left:3px solid var(--gold);padding-left:14px;margin-bottom:20px;line-height:1.8}
+  .chapter ul{list-style:none;display:grid;gap:13px}
+  .chapter li{position:relative;padding-left:26px;font-size:14.5px;color:var(--ink-soft);line-height:1.8}
+  .chapter li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+  .chapter li b{color:var(--green)}
+  .chip{display:inline-block;background:rgba(184,137,47,.12);color:var(--gold);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:6px;margin-left:4px}
+
+  /* numbers wall */
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .stat{background:var(--green);color:#fff;border-radius:12px;padding:22px 20px;position:relative;overflow:hidden}
+  .stat:nth-child(3n+2){background:var(--green-2)}
+  .stat:nth-child(3n+3){background:#2A4A45}
+  .stat .v{font-size:28px;font-weight:800;color:var(--gold-soft);line-height:1;margin-bottom:8px}
+  .stat .v small{font-size:14px;font-weight:600}
+  .stat .d{font-size:12.5px;color:#D6E0DC;line-height:1.6}
+
+  /* concept dictionary */
+  .concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .concept{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .concept .term{font-weight:800;color:var(--green);font-size:15.5px;margin-bottom:6px}
+  .concept .term em{font-style:normal;font-size:11px;color:var(--gold);font-weight:700;margin-left:6px}
+  .concept p{font-size:13.5px;margin:0;line-height:1.75}
+
+  /* action list */
+  .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+  .goal{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .goal .gn{font-size:22px;font-weight:800;color:var(--gold);line-height:1}
+  .goal p{font-size:13.5px;margin:0;line-height:1.7}
+  .goal p b{color:var(--green);display:block;margin-bottom:2px}
+  .prio{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px}
+  .prio h3{font-size:16px;color:var(--green);margin-bottom:16px;font-weight:800}
+  .prio ol{margin-left:20px;display:grid;gap:10px}
+  .prio li{font-size:14px;color:var(--ink-soft);padding-left:4px;line-height:1.7}
+
+  /* quotes */
+  .quotes{display:grid;gap:16px}
+  blockquote{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 26px;position:relative}
+  blockquote::before{content:"“";position:absolute;left:12px;top:2px;font-size:52px;color:var(--gold-soft);font-family:Georgia,serif;line-height:1}
+  blockquote p{font-size:16px;font-style:italic;color:var(--green);margin:0 0 8px;padding-left:22px;line-height:1.8}
+  blockquote cite{font-size:12px;color:var(--muted);font-style:normal;padding-left:22px;display:block}
+
+  .note-box{background:linear-gradient(120deg,#F0EADA,#F6F1E6);border:1px dashed var(--gold);border-radius:12px;padding:22px 26px;font-size:13px;color:var(--ink-soft);line-height:1.8}
+  .note-box b{color:var(--green)}
+
+  footer{background:var(--green);color:#BFD0CB;padding:44px 24px;text-align:center;font-size:13px}
+  footer .f-in{max-width:var(--maxw);margin:0 auto}
+  footer a{color:var(--gold-soft);text-decoration:none}
+  footer .flabel{font-size:11px;letter-spacing:.14em;color:#8FA9A3;margin-bottom:8px}
+
+  /* back to top */
+  #totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;border:none;cursor:pointer;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+  #totop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:920px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    .toc{display:none}
+    main{padding-top:44px}
+    .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero{padding:70px 22px 60px}
+  }
+  @media(max-width:620px){
+    body{font-size:15px}
+    .g2,.concepts,.goals{grid-template-columns:1fr}
+    .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-stats .st{padding-right:20px;margin-right:20px}
+    .stat .v{font-size:23px}
+    .tldr,.chapter .ch-body,.card,.prio{padding-left:20px;padding-right:20px}
+    section{margin-bottom:56px}
+  }
+</style>
+</head>
+<body data-page-node-id="8YajyKDXxxXtKKPSlzenQ3">
+
+<div data-page-node-id="cKopm9YziPqM30qg9jue4R" id="progress"></div>
+
+<!--pnid:homIOHkH3Zi7gtMibariR6--><!-- HERO -->
+<header data-page-node-id="udY3G9bURBClbu9N697Ei5" class="hero">
+  <div data-page-node-id="AGvoQsP9up2QUm5pKghEO1" class="hero-inner">
+    <div data-page-node-id="SGKiyNhHetBl49yu5wzcum" class="eyebrow"><span data-page-node-id="wd3aGK0WqNFjZH0UnyHkw7" class="dot"></span><!--pnid:UAasNCfx1KLUJrwrW2mZuR-->白宫科技政策办公室 · 2026 年 7 月 · 中文全译本速读</div>
+    <h1 data-page-node-id="azXHDkCpTxLhx2intU2xlk"><!--pnid:O6WhfwSybvVUohD9Vm7Mgh-->科学：<span data-page-node-id="ULGmf9HdjKZvWf7iuC04eh" class="accent"><!--pnid:84QU4abejvp0Nc8bLozZao-->一个新的黄金时代</span></h1>
+    <div data-page-node-id="f0wTGHaqaE6H9pCP8iIaGU" class="en"><!--pnid:UDDPrZCOiFhm2OBi4T9NeT-->Science: A New Golden Age</div>
+    <p data-page-node-id="O1muyH1EqmXNpFwUS0kicG" class="lede"><!--pnid:dQzbactHc9LaJEnM28MffF-->八十一年前，布什用《科学：无尽的前沿》奠定了美国科学事业的基石。今天，这份报告问的是同一个问题：<strong data-page-node-id="qjZJOStIDY68YGwOQgGpnd"><!--pnid:9WUD9hSebMpXL5DsqbBW99-->面对 AI、全球竞争与停滞的科研生产率，我们该如何重新设计科学的组织方式？</strong></p>
+    <div data-page-node-id="jV473oRx0GwIlovDDkjnrL" class="hero-stats">
+      <div data-page-node-id="0V1PunXejzCI2MXNjgEzgr" class="st"><div data-page-node-id="4FnhKNpOXEcLhKyPxp7nUn" class="num"><!--pnid:9MEPOeigy2N7gmIG1NM9Uv-->90 <span data-page-node-id="szc9qBtVDVqC8jRVRf16k8"><!--pnid:hLu913R2OxcYqKU19PVKoU-->页</span></div><div data-page-node-id="MxBmZI1ryPalQmBK3wQNJu" class="lab"><!--pnid:0kMo6uj33uDHHxMMSLjghd-->原报告篇幅</div></div>
+      <div data-page-node-id="IHxPYMTMsLZMd9BiG24dmU" class="st"><div data-page-node-id="r1m1cYpZZtrRYz86C1Smp9" class="num"><!--pnid:8eazmAJDAVo4E7086qADei-->≈8 <span data-page-node-id="Fc13JweQSaPIxWxvmz3RYf"><!--pnid:cOtYh4984e16Y0ieN1h3K0-->分钟</span></div><div data-page-node-id="9pISTnrrq7IrdTkAMyqs4c" class="lab"><!--pnid:IHPnEkTyZDxqvcHkPFBamk-->本速读耗时</div></div>
+      <div data-page-node-id="E5vKEkQoZKqeb55OQHWRZA" class="st"><div data-page-node-id="ATR7f8gX252LaLK7p3qhAp" class="num"><!--pnid:YlqZargUk7qw3ZnT71pJRR-->5 <span data-page-node-id="QlBkQnacwaghYfEvOUHG7X"><!--pnid:mfRjQj0PHDoKNjbgvO8PNp-->大章</span></div><div data-page-node-id="ev7guw81lx10V3xot4dai2" class="lab"><!--pnid:iurByYkkbWe8ijAWnAYBYi-->核心议程</div></div>
+      <div data-page-node-id="aitr7Q9EvDaZOMF6YzoAdc" class="st"><div data-page-node-id="TTmTHcD7EnGjhACBXwUgHz" class="num"><!--pnid:h0lyhu8EPO10UnDMvxwVql-->1945<span data-page-node-id="lxrObXTmsAkq4cZAX5v4xk"><!--pnid:HAAebuBS0Uze4ktYk1u0Sv--> → 2026</span></div><div data-page-node-id="rEk50ZdjXngUOfBGhl3brB" class="lab"><!--pnid:EObDInOJBSPb5v1nJx4Kfn-->跨越 81 年</div></div>
+    </div>
+  </div>
+</header>
+
+<div data-page-node-id="hDNUcTjOiVPLJRVh9290ZR" class="wrap">
+  <!--pnid:UfVDpMDlF9bWasj6Pj74sL--><!-- TOC -->
+  <nav data-page-node-id="x2F4TlvuNM2pKmeZFM8ev4" aria-label="目录" class="toc">
+    <div data-page-node-id="PZlOEobcA34ptlJDHHgXOp" class="toc-title"><!--pnid:ooMXod7K4or38X68eVo55o-->速读导航</div>
+    <a data-page-node-id="OEfnm36Dbyz10kxOWfBZCT" href="#tldr"><!--pnid:lZuDpT6vuHs3enLIcoZ3Uv-->一分钟读懂</a>
+    <a data-page-node-id="qpMAVlAhfrgfeqaxIa18S2" href="#why"><!--pnid:ovOY5kRo5ceqwx0ABgU5ve-->为何此时读</a>
+    <a data-page-node-id="15DTbq2r4GOnLNl3aXfo94" href="#diagnosis"><!--pnid:AdxATyHkIgyxMldSDhZSOE-->五大核心诊断</a>
+    <a data-page-node-id="dFoILQghDcUMHLFoeQZyDg" href="#chapters"><!--pnid:mAZqQJZNHJK7eKIhnRu6lv-->五章精要</a>
+    <a data-page-node-id="xPjKhICoHvHnNhQR0QFHtw" href="#numbers"><!--pnid:6CiqIljo2qlgNKX6RCCTel-->关键数字</a>
+    <a data-page-node-id="zH5TzjxNoFFg1HFgk45CMq" href="#concepts"><!--pnid:mWgXytKZnhSuiqZLh4m72w-->概念词典</a>
+    <a data-page-node-id="yc47Kyb904g5o5eSZBqnmH" href="#actions"><!--pnid:ae4r172UH33PQNENky0tcr-->改革清单</a>
+    <a data-page-node-id="CgfS3DU1Dp4ILp0QqM7mBI" href="#quotes"><!--pnid:siYiGhlm7ZxpTkUe9Plcvl-->金句摘录</a>
+    <div data-page-node-id="Oxy2YjcV5xsoT5As9NXCJF" class="mini-note"><!--pnid:HdrNTplCf88RWtdxPrkxv4-->向下滚动，章节会自动高亮。<br data-page-node-id="kxwTmNy0RkcwdGc4izhdXp"><!--pnid:3X4JMimvHg1fTmpIseHi9f-->点击条目可快速跳转。</div>
+  </nav>
+
+  <main data-page-node-id="LDkwUVGJdJRisSKsYCazNr">
+    <!--pnid:j9jJGIxDsAP9ZrvCCy8x5h--><!-- TLDR -->
+    <section data-page-node-id="6KkgX93VXJHa3GJyqeD5k9" id="tldr">
+      <div data-page-node-id="w9zu1oxrsrP8OlJfAWmks0" class="sec-tag"><!--pnid:NF7dAyNgksxxw6WUQM5wdP-->TL;DR · 一分钟读懂</div>
+      <h2 data-page-node-id="OPhyqvO5bnvXBlVmuWyn7E"><!--pnid:I1CmSqg90zZkgxo5jQhclE-->一句话概括</h2>
+      <p data-page-node-id="4i2YU20jeqpmQ4PupA9uTt" class="sec-sub"><!--pnid:aM93DBkYshpy8Iu9vymUHD-->如果只有一分钟，读这一段就够了。</p>
+      <div data-page-node-id="Cj4kSOK2XR8nuWWIKuw43R" class="tldr">
+        <div data-page-node-id="IjFOyxZwJu39zIcAKClai3" class="big"><!--pnid:0Ky4vgvWdyIdMJnYmZV4ar-->这是一个"美国科学操作系统需要重装"的诊断报告：制度没坏到不能运转，但已明显跟不上时代——它呼吁把科学家置于机构之上、把资助变得更敢于冒险、把科学发现牢牢转化为本国制造能力，并为 AI 加速科学的未来重建整套规则。</div>
+        <ul data-page-node-id="zV98nSA4qS2FAgvI9zhRA1">
+          <li data-page-node-id="2RYSbyDrOhb5kxFKRj4p68"><b data-page-node-id="IO84GEa4mBdUIHEscS4QlK"><!--pnid:b7wvk8aFSrRU9QXjup3yX7-->核心判断：</b><!--pnid:gbtjjpFyThdtn8fYP3IARp-->81 年前确立的"线性模型"（基础研究→应用→产业）已失效，如今是迭代循环，企业已是研发主力。</li>
+          <li data-page-node-id="OEeIlzKlGPBmccJMa3Qrhz"><b data-page-node-id="xhPVRdugGV8Djsb8FgBX5t"><!--pnid:3gXy1Q1frYzNbHcP4oyDgl-->核心病症：</b><!--pnid:YgbFqBnvyNrkgRMPnvvQol-->科研生产率放缓、官僚负担吞噬近一半研究时间、激励奖励循规蹈矩而非大胆探索、可重复性危机、全球竞争逼近。</li>
+          <li data-page-node-id="mr5cszALoQDgL7CddvLJs2"><b data-page-node-id="sT4MExwBbiTZqB65bCtHxv"><!--pnid:qJ1xMhTQIkQFMV3rNi8sMC-->核心处方：</b><!--pnid:FzyDYdUAUEdWMhscFxEUqP-->投资"人"而非只投项目；引入黄金票、快速资助、有奖挑战等新机制；创建 FROs / X-Labs 等新型研究机构。</li>
+          <li data-page-node-id="ncuei38v2RJx7dwI21sPsM"><b data-page-node-id="FvQKjStz472kWewPEhhOOh"><!--pnid:9Jt9ITIZTKi0GK453Jsry1-->国家目标：</b><!--pnid:welpcfV8jNy14RzdjgdH1V-->把发现转化为本土技术与制造能力，重建科学与工艺的结合，扩大参与面。</li>
+          <li data-page-node-id="6hj2WbEnF3hhIjnnnCqJdZ"><b data-page-node-id="CLuT0uozkPJywZRIa7nsDX"><!--pnid:HX2d2z9ryobyIVfigfbTEK-->未来赌注：</b><!--pnid:hmIcfyqzh4UWWhVRxs0ibG-->用"创世纪计划"+"黄金标准科学"，让 AI 在可信的知识基础上加速科学——十年内让科研生产力翻倍。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!--pnid:vZLZBbQvhRw2qF5JCTWHKj--><!-- WHY -->
+    <section data-page-node-id="PIEGAC8PsF3ZiERQvhtnsv" id="why">
+      <div data-page-node-id="ADSYSNEyEIBuNsBqrRkj9q" class="sec-tag"><!--pnid:WSPeZdF7VYv8N77Subiw19-->背景</div>
+      <h2 data-page-node-id="rbrPPz9kz2WRYTWwhCmEwc"><!--pnid:T1txyydirfZiO1MCv1nuOw-->为何此时读这份报告</h2>
+      <p data-page-node-id="sz5dm3MVO5tDfTvcPKUlgE" class="sec-sub"><!--pnid:bEMdqgs6Nmt84mMlFPl42B-->它是一份"续篇"，也是一份路线图。</p>
+      <div data-page-node-id="dugL3gph4hsSKLmXNsEQIU" class="grid g2">
+        <div data-page-node-id="alGF9eRgxDxi2ueprgGEm0" class="card">
+          <div data-page-node-id="BUzKatq60I6snKAwqwvzyl" class="tagline"><!--pnid:nzHbMKMCZ820rEhfXnLRo2-->前作</div>
+          <h3 data-page-node-id="wmqBEvDrzGOsSbFsyw9DHW"><!--pnid:EVP9EVrgcWYeFo488Y7Lt0-->《科学：无尽的前沿》(1945)</h3>
+          <p data-page-node-id="BjLblq0VvL4fWFYuwa0Z2c"><!--pnid:NbgzptjhrZPmcRaN5Cvkiv-->范内瓦·布什在二战尾声受罗斯福总统委托而作，确立了联邦政府支持基础研究的角色，促成了美国国家科学基金会（NSF）的成立，塑造了此后八十年的美国科技战略。</p>
+        </div>
+        <div data-page-node-id="TjflsE84LEtV9kzi1PGDmw" class="card">
+          <div data-page-node-id="ZIvay21MnDQ7ItnXEBxh55" class="tagline"><!--pnid:DtDkMxKKKfnIgz3235tZyT-->本报告</div>
+          <h3 data-page-node-id="MDOCJu1aGIqtP4iuoG1sQQ"><!--pnid:JRwLxwl0d7tqLMBeWGMbhu-->《科学：一个新的黄金时代》(2026)</h3>
+          <p data-page-node-id="okAwceU7qMTc65hU0K3wFt"><!--pnid:bhotKfnhE9xAFd1eYV57F1-->值美国建国 250 周年，白宫科技政策办公室重新审视研发生态系统。报告的成败标准只有一条：<strong data-page-node-id="dXZOlRABbKLcYnYXngpH0U"><!--pnid:lyJihhmZymi8DpoLziwisu-->十年后，研究人员能说"那些我当年无法探索的关键问题，现在可以自由探索了"。</strong></p>
+        </div>
+      </div>
+      <p data-page-node-id="Iw4lH5pL1zvEa6BIJk6bW9" style="margin-top:18px; font-size:14px"><!--pnid:aOKEwDwqMB93KyztRUs7VN-->报告由迈克尔·克拉齐奥斯（白宫科技政策办公室主任）呈交总统，回应特朗普总统 2025 年 3 月提出的三大问题：如何巩固关键技术领先、如何振兴科研事业、如何让科技进步惠及所有人。</p>
+    </section>
+
+    <!--pnid:U25VEGNbTRfCnC8k9kR7bq--><!-- DIAGNOSIS -->
+    <section data-page-node-id="m1ywGUQSNGfpGxdgIX5vB5" id="diagnosis">
+      <div data-page-node-id="YP392RBhsY7AJxz7O4GIux" class="sec-tag"><!--pnid:LgCmX52dim9fWxq4ehFrtV-->诊断</div>
+      <h2 data-page-node-id="9K3leSKRF9T3M0MAulNzUu"><!--pnid:YILzfmQKyptyuZc9qVZGdw-->五大核心诊断</h2>
+      <p data-page-node-id="hhzzRztrGRKsU2HPHN73tm" class="sec-sub"><!--pnid:bMMu1vuW6Qjv80r1TC5ZKs-->报告认为，问题不在科学家不够努力，而在制度设计跟不上科学本身的变化。</p>
+      <div data-page-node-id="KEfMiL7HfGHfpkEWOeTU25" class="grid g2">
+        <div data-page-node-id="JNOCJHQ659ed6a9vjXd7wZ" class="card">
+          <div data-page-node-id="E3zrIO6yL5xGPXKjyRvhn2" class="tagline"><!--pnid:LnAdPeqnuqvXtscYokR9OG-->01 · 模式之变</div>
+          <h3 data-page-node-id="c6UtdHB0WuRSEwtRcvLlqH"><!--pnid:s0WoAy5gAS5JaNPDBKx9yx-->线性模型已不再成立</h3>
+          <p data-page-node-id="z7Drdq4mZnXCnzrBc5bo8Q"><!--pnid:R0zpY6tB0hAUH4XDEVllPq-->科学与技术深度互依，发现来自基础与应用研究的<strong data-page-node-id="ZiCb98TCISMpMZoDVxViky"><!--pnid:wzPK5ChG6bFrWB4W4jhm8S-->迭代循环</strong><!--pnid:HEUDGga7u3DbUwaG0erAAS-->（"巴斯德象限"）。企业已成为研发最大资助方，每年投入约 7000 亿美元，是政府与高教之和的三倍多。</p>
+        </div>
+        <div data-page-node-id="EElQOjw7jSj23bbPS9r6Jy" class="card">
+          <div data-page-node-id="QVAWFpClSipQdhfXBqrNA0" class="tagline"><!--pnid:NAXEEWsBpMkvn8drLLScF7-->02 · 效率之困</div>
+          <h3 data-page-node-id="NPRWMkMnYFNtEg7nZzN6Tp"><!--pnid:6Az6MnDs4DCbP6Bweevj54-->科研生产率正在放缓</h3>
+          <p data-page-node-id="SwFttcjgiCSGOsESQNbboN"><!--pnid:mNVN5dx0DdNW2026xo4Ec1-->"埃罗姆定律"：每 10 亿美元获批新药数经通胀调整后下降约 <strong data-page-node-id="plpxEtawIKIatOwu2yv9DU"><!--pnid:niSDo30YJYnJVf8HspYTVC-->80 倍</strong><!--pnid:eHb1vpbwMbepKYOTEIaUhR-->，约每 9 年减半。维持晶体管密度翻倍所需研究人员增长逾 18 倍——"创意生产力"每年下降 7%。</p>
+        </div>
+        <div data-page-node-id="CZ2jBdsxVy720Vv812pEvc" class="card">
+          <div data-page-node-id="tI9tOJYV5ktJax5XVW2U7b" class="tagline"><!--pnid:MMY3VOZ17zPlByOiIwaeBB-->03 · 官僚之重</div>
+          <h3 data-page-node-id="OJvpOXdZwnFR1FNEW3dU3Q"><!--pnid:hwQGxkLLc5vn9DBwXMS9uv-->摩擦吞噬了研究时间</h3>
+          <p data-page-node-id="d5aRNMIEQbD4FX8Jkb6CBa"><!--pnid:JzpRfYKxRyNgFeS64o1FXu-->研究人员近<strong data-page-node-id="ELT4nXFnb3aDG1URI6B4ag"><!--pnid:5Oce5XAtKOvmCcS7Iq0ptu-->一半时间</strong><!--pnid:EmaTv6PHG6j01Wcl3OWm6o-->用于文书与行政；一些资助前置期长达 20 个月（几乎等于造首架波音 747 的时间）。间接成本率高达 40%–60%，行政机构持续膨胀。</p>
+        </div>
+        <div data-page-node-id="sTHL99a2kAllWiQjXOoVIz" class="card">
+          <div data-page-node-id="FGg1xE67vD4Ed82gdgdpYP" class="tagline"><!--pnid:qFhZjgXDE6IeCIptGv7bMt-->04 · 激励之偏</div>
+          <h3 data-page-node-id="jwCEDA5VOXaWZKOC5JuIxZ"><!--pnid:9YKCvq73mDHcqIzT3sxN9s-->奖励循规蹈矩，压制冒险</h3>
+          <p data-page-node-id="je0MUP8nrLJo88o2CKCOaW"><!--pnid:ju6VDZXtXV7bZybZrkQuj3-->共识式同行评审倾向资助争议小的想法；"萨拉米切片"式发表比大胆突破更易晋升。可重复性危机削弱公信力：100 项心理学研究成功复现不足 40 项。</p>
+        </div>
+        <div data-page-node-id="eWZLeSSw8GtVQTjVq4AVHB" class="card">
+          <div data-page-node-id="24rBVYFppvnILFAQZ2YvJ8" class="tagline"><!--pnid:szO29l2KHwljcAoqjMWkAv-->05 · 竞争之迫</div>
+          <h3 data-page-node-id="wJEl80bZZAqQPfyUsV7EYx"><!--pnid:jBuJxXKkVXZmFJWLLnm12m-->领先地位不再理所当然</h3>
+          <p data-page-node-id="JTe3suAK8sXkf8eZ1dEFsn"><!--pnid:gOzDlgj7JrKeC4IIfibKC2-->按购买力平价计算，竞争对手的研发支出已与美国同量级；美国高度依赖临时签证博士（工科占比 20%→40%），且长期"把发现送出国、把制造让给他人"（如 EUV、锂电池）。</p>
+        </div>
+        <div data-page-node-id="2f4s6kXbYC2LJsOO8UPJ5h" class="card" style="background:linear-gradient(135deg,var(--green),var(--green-2)); color:#E8EEEA; border-color:transparent">
+          <div data-page-node-id="LduT9VGxWc4B5YjVpgNRBo" class="tagline" style="color:var(--gold-soft)"><!--pnid:Ujjct7iyUfQNcoX7NcE6v6-->贯穿全书</div>
+          <h3 data-page-node-id="pZzjtQkeGulsU1Y5Yszrzr" style="color:#fff"><!--pnid:AibJwESL7lkiGSECImpFby-->一个根本结论</h3>
+          <p data-page-node-id="YuBACzRWkO1IFHPMQdTLjx" style="color:#D6E0DC"><!--pnid:A1jMAERllwCMxqyF7C96Pm-->"果实并未耗尽，我们只是缺乏采摘这些果实的工具。" 停滞往往是制度问题，而非科学本身触顶——历史上总靠<strong data-page-node-id="Dwxtjbqos3ABKoP9FpuaaU" style="color:var(--gold-soft)"><!--pnid:LlT4N7cMAysUxXqvxtncq3-->制度创新</strong><!--pnid:rHyh25PlPkglfbyobvJJmf-->（赠地大学、DARPA、风险投资）重新加速。</p>
+        </div>
+      </div>
+    </section>
+
+    <!--pnid:d8QXP9rzLCAtSWEJ8k4DuI--><!-- CHAPTERS -->
+    <section data-page-node-id="aFbz1XUmbJ50Nuw98oXUbV" id="chapters">
+      <div data-page-node-id="HfsMSwtiDLSWTGtxx2dJZ7" class="sec-tag"><!--pnid:whQy8Nr6CSJmPuUuX34q2m-->主体</div>
+      <h2 data-page-node-id="H1JN89GbHPqjkFW1Z88qgE"><!--pnid:X9jdHzmGbb4q2hyUbpqd73-->五章精要</h2>
+      <p data-page-node-id="fYBHPWGpWEiARQnbxhdStO" class="sec-sub"><!--pnid:SzXFkiN0VZYdgZd8RKTh2W-->按原书顺序，每章一句话主旨 + 关键要点。</p>
+
+      <div data-page-node-id="F3zYkfqHG2hgICRKAVzHnw" class="chapter">
+        <div data-page-node-id="V35PyKDdFnrWqtpMVbWeUm" class="ch-head"><div data-page-node-id="GjytbYsUmAGCjoF9dnGFel" class="ch-num"><!--pnid:lNl1a51WDPS7hxOLyWbWkd-->01</div><div data-page-node-id="8oQURXnRnKn2fKOkHIhCdJ"><h3 data-page-node-id="Hq95RWK4GZtB2rHMzvn4XY"><!--pnid:jlTfvxsUQRfmefR5CIw7wp-->引言</h3><div data-page-node-id="PmK7bmDEMiQhYr717C0qpe" class="ch-en"><!--pnid:ov8yKlcwLoek7cqCF0d48Q-->Introduction — 科学进步仍至关重要</div></div></div>
+        <div data-page-node-id="foCXUOwMgHdmChQZbIiXkA" class="ch-body">
+          <div data-page-node-id="vTiJJg3V9RGl5fvI0MzMlC" class="gist"><!--pnid:UhDeRx8wYDif8YtaC66zIf-->美国科学的领导地位塑造了现代世界，但支撑它的假设已经过时：分工变了、资金结构变了、竞争环境变了。</div>
+          <ul data-page-node-id="6byibMOwtnKWki90RChGBI">
+            <li data-page-node-id="JugLNU95pLo9mOKl4EJLX4"><b data-page-node-id="Cs7td1zTS1nHsAWcrVHdPt"><!--pnid:HpCTlVnhnj9xw8VzbQObct-->取得的成就：</b><!--pnid:8n8qPyCLCjRktvaHp88USW-->晶体管、激光、人类基因组、登月、mRNA 与 AI；农民产量翻三倍而劳动力仅四分之一，人均寿命延长逾 10 年。</li>
+            <li data-page-node-id="0ABrc9YSyaBOIaxaufhzMU"><b data-page-node-id="BqvRrdhcuprXqRYUFS2TI9"><!--pnid:5DuSdvAnKUsfdO0DmCM3oT-->三条成功原则仍成立：</b><!--pnid:XiCGlu1pcvbeQfH86Xeajy-->政府支持基础研究、公私协同的动态互动、保持科学的开拓精神。但"原则 ≠ 实施过程"。</li>
+            <li data-page-node-id="HKtvT4AIPdessz9tT5COam"><b data-page-node-id="aN8LT4tY0c19ghxtQctbCy"><!--pnid:F4daVHboQ0UGrito3SMGOC-->工具与载体变了：</b><!--pnid:LnafZymscW3gw2579cofAu-->1950 年十几名工程师推动半导体，如今行业年投入超 1000 亿美元；论文数小时内上网，代码先于纸刊被复现。</li>
+            <li data-page-node-id="eHAazTlw8YQEAk1JHw4Bo5"><b data-page-node-id="NjNZg3kqIP6vE2sKsczcEp"><!--pnid:Ou2RT0DQ9ns674KwxC3Roy-->激励塑造选择：</b><!--pnid:ELJ5J2Gd0Gyv3zrxDeRQLg-->同样优秀的量子研究者，在大学要发论文、在初创要兑现营收——制度决定人才流向哪些问题。</li>
+            <li data-page-node-id="a99yTs0hoaiaDFGyxP01mK"><b data-page-node-id="tAA2C25XGguX7NSAiXMON4"><!--pnid:Q99C7Ge7VQLxbSg4pguUXw-->外部压力：</b><!--pnid:Cp8OwvzLbJhLLF59tLxfkm-->竞争对手全社会协同推进；美国需重夺领先，同时保护开放体系不被"不对称利用"。<span data-page-node-id="G95Lgc1PNaFvuimeqXhz3p" class="chip"><!--pnid:FLIreXdH44xMeSxvp7Nal8-->图1–3</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div data-page-node-id="xY0xer2ZfuLRs0YidYNxMC" class="chapter">
+        <div data-page-node-id="3pdBlPh9I3av2EMdjYv1lI" class="ch-head"><div data-page-node-id="6BptytAeS13xvpy8mRyuJw" class="ch-num"><!--pnid:jj7mBRdD9es7hkg2AYSBcd-->02</div><div data-page-node-id="n3QngrvizWOI2DAadaWKO1"><h3 data-page-node-id="k95EulUyeaDxjKk82igtcF"><!--pnid:1maa12O9KkWKn0F2ieTpyO-->重振美国科学技术事业</h3><div data-page-node-id="rer4KnmtEl65G0aoB4mt7K" class="ch-en"><!--pnid:4zLrQ2IkWNLig8KZ712i5F-->Revitalizing the Scientific Enterprise</div></div></div>
+        <div data-page-node-id="NzQIB1YgkP1UTbPJe3EgiE" class="ch-body">
+          <div data-page-node-id="3XEPPfM1BA7B6qAzr9rqz7" class="gist"><!--pnid:EY7z0uKqSY7yrK0Hwm4fO8-->把一线科学家重新置于中心，像"投资者"一样主动配置每年约 2000 亿美元的研发组合，用实验精神改造资助本身（元科学）。</div>
+          <ul data-page-node-id="hsKEWar7wQomtSdV3pn1FK">
+            <li data-page-node-id="8WbXsx7lmS3VTMYyK7hCrI"><b data-page-node-id="hJZI2GInOaaDXH04tC7wJ9"><!--pnid:DGvKb3eGEvxbHceCvDyBc8-->聚焦个人：</b><!--pnid:5w3Q2TCTsyUvHjvJBrACsq-->扩大可转移的研究生奖学金（GRFP）、长周期资助（仿 NIH 院长先锋奖、HHMI），遴选纯看才能。</li>
+            <li data-page-node-id="AJs8Aw2Dd7meBJQ7edQqju"><b data-page-node-id="2qiaJCqfI0m6HNQ4IzjopZ"><!--pnid:wh5TisKmBvxerknRvt4TpB-->机制多元化：</b><!--pnid:tMBrquhmXWZMruyEMlT9sH-->"黄金票"让个别评审力挺非传统提案；快速资助（48 小时决策 vs 6–9 个月）；有奖挑战赛、预先市场承诺、再资助、二次方资助。</li>
+            <li data-page-node-id="yknYHy8ATsmGp0wbRrOdY7"><b data-page-node-id="aUTrYgXdyfmhaBMEyQHvtX"><!--pnid:I1uyrLJXIC6XsQ2yVw02MO-->新型承担主体：</b><!--pnid:UMfaJHg6Cw6X1FPdawWCZv-->FROs（专注型研究组织）、X-Labs、ARPAs、好奇心驱动的研究所——填补"太大不宜学术实验室、太非营利不宜企业"的中等规模空白。<span data-page-node-id="c0cZjkP94g1ALVb03veZJ0" class="chip"><!--pnid:u6B5vNnHJkWO0a5LL8AZzW-->表1</span></li>
+            <li data-page-node-id="O1uoFYDcjf86vYd4aVy00P"><b data-page-node-id="gYA9Pw6p4jVab2ec0xgne6"><!--pnid:srBHl6XKMMXhVmSjimJQjr-->减负与问责：</b><!--pnid:RFoZTBUxEihRs8MWByKkx0-->缩短评审周期、削减间接成本与重复报告；在每个联邦机构设立直接向局长汇报的"元科学部门"，对其自身绩效做对照实验。</li>
+            <li data-page-node-id="55iLh5vEkztg079FoL1sqY"><b data-page-node-id="McX7fs3pplOT5piyd2Fv77"><!--pnid:YUl5CuG6yymnoQYiRjm51x-->提升项目主管地位：</b><!--pnid:AYU8oBUwCSudhpXwXXoUwK-->像 DARPA 那样，聘用合适的人并赋予真正的自主决策权。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div data-page-node-id="ARKxvWNPATNCh6yIH6IJuD" class="chapter">
+        <div data-page-node-id="tyUCoUH9If8kMfhhDT5uIZ" class="ch-head"><div data-page-node-id="HRCUUkfiXhxRhnzzGkODwo" class="ch-num"><!--pnid:a2ornbqkXMB6K1vPxuU08U-->03</div><div data-page-node-id="YhejN3Vtup9Yae2NKq7o9J"><h3 data-page-node-id="owW1LHBTrh7FVlyFR8qQ3V"><!--pnid:c4frxyGMTNekf91bujz89o-->确保关键与新兴技术领域的主导地位</h3><div data-page-node-id="OqYM9Xhf176RAZgGDiIMch" class="ch-en"><!--pnid:iKBa9Elnf6G6GCFaLdp9Pd-->Securing Leadership in Critical & Emerging Technologies</div></div></div>
+        <div data-page-node-id="WqCJAtjPRnoryRUg1vXhAe" class="ch-body">
+          <div data-page-node-id="nYqZQPER3aVOT9PGKbZzD1" class="gist"><!--pnid:sxJOWVkQOtpQWY5FYR9Jro-->"仅靠科学卓越已不够"——必须有意识地把发现转化为本土能力：允许无许可创新、开放国家设施、用重大任务凝聚协作。</div>
+          <ul data-page-node-id="YvQ7lNb1j5GV1FgTAgp4aA">
+            <li data-page-node-id="JrWu9sgLs41NncuTkSaOcS"><b data-page-node-id="p9Q3Qn5CreQrmCWzozF8kl"><!--pnid:tg47eaqDUgFvynnXKIIZGO-->主动而非被动：</b><!--pnid:Ua6gy977uAuYJXTpZNd8Nl-->放弃"资助基础研究 + 开放市场，技术自会涌现"的假设，像贸易政策修正一样主动塑造技术未来。</li>
+            <li data-page-node-id="1gjk5Gajl83POUqBqyM66m"><b data-page-node-id="UHq1HsN3jNwqhvmhjF5J7m"><!--pnid:7tiLMQvzH3cf3ufb3BrpM2-->在竞技场拼搏：</b><!--pnid:Va7isHEqhIpne5ymvpd5lZ-->聚焦"平台型技术"（半导体、计算）——主导平台就能制定别人遵循的标准，形成"雪球效应"。美国风投 2024 年超 2000 亿美元、占全球 57%。</li>
+            <li data-page-node-id="hi48ddxMDphXB2iPJNrg7U"><b data-page-node-id="7u5K7zKMXPBWYY6ltkGamY"><!--pnid:JAM0y1CJ7fWkFGgzSuWZ7t-->恢复无许可创新：</b><!--pnid:PyhckFCNCnVWh1JL3B2z1A-->核能监管曾需 5–6 年前置讨论 + 4 年设计认证、12000 页申请；2025 年 5 月四项行政令全面改革。生物技术（FDA 真实世界证据）同样松绑。</li>
+            <li data-page-node-id="usf5022c6FxNYVMCIsPmgo"><b data-page-node-id="ozSgv7vMPOxMZRXj1qIupU"><!--pnid:MphomzKa696nzCs11NWCRX-->开放基础设施：</b><!--pnid:9GocKWRwvsAKclRyyD1izV-->向企业开放 DOE 国家实验室（28 个用户设施）、共享洁净室/湿实验室/GMP 平台，简化 CRADA 与 OTA。</li>
+            <li data-page-node-id="6wyQf8kmSAM5iVqireCETG"><b data-page-node-id="qmmy50Mqy40BVVBg4RDn15"><!--pnid:YombP8mLiDS3hDITQAz04o-->重大协同攻关：</b><!--pnid:looqZeTnn1JP8DO56hYNXF-->人类基因组计划（38 亿美元联邦投入→带动约 7960 亿美元经济活动）、SEMATECH、EUV LLC 是联邦凝聚分散力量的典范；各州与城市充当"实验室"（亚利桑那机器人出租车、犹他监管沙盒）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div data-page-node-id="wkW9RlXz8nKimCv38jKqGe" class="chapter">
+        <div data-page-node-id="IlWgjz3tHmZ5TMXQHVpBFR" class="ch-head"><div data-page-node-id="UhZNHoP0wVJNbBxY7tFLpJ" class="ch-num"><!--pnid:jXNBd60notCTKxAGYM6Ref-->04</div><div data-page-node-id="KwGiacb2El6S5GIwfwlzvd"><h3 data-page-node-id="byT1YGRC4B8XwwlpCAWjq8"><!--pnid:bynLkV5mxvVHcG4t9WAUnz-->确保科技增进全体民众的福祉</h3><div data-page-node-id="tTrnxGQVDXOfH8dVIwQbzs" class="ch-en"><!--pnid:wmuT7vXzt1Yp2KSHplEshu-->Ensuring the Benefits for All Americans</div></div></div>
+        <div data-page-node-id="tkYWfZqvltwl0DByNat4Yt" class="ch-body">
+          <div data-page-node-id="NGeXnpiA8vQf6O7H3unMD9" class="gist"><!--pnid:DYa3RRt9oSNNj8A41bYjdN-->技术不只在论文与专利里，更藏在工程师头脑中的"技艺知识"里——必须把科学重新与制造、手艺和广泛参与连接起来。</div>
+          <ul data-page-node-id="m9I9AptR5oqTtqiwnyFa7y">
+            <li data-page-node-id="NJ3W5ujvKg8t3e4Ci4EhzM"><b data-page-node-id="wq6KP1uAoD03gJZ7HnP5Py"><!--pnid:6xPbn7WWUWZ4HsyHYdVIuF-->隐性知识：</b><!--pnid:uNCj0lsF4uBxOGamDhKdB1-->波兰尼"我们所知多于我们能言说"。能造出激光器的科学家，都与做过的人交流过——论文无法传递技艺。</li>
+            <li data-page-node-id="LaKKuDB36q4D2YBZlkz9nJ"><b data-page-node-id="uPOp7Trq7Mj2wyA4FRo1Th"><!--pnid:YaHtXBhgaHKYlEjTJJbUdz-->制造业基础：</b><!--pnid:8etuYOBsqnzrseCaWgxtS2-->制造业就业从 1979 年近 2000 万降至约 1300 万（-35%）。科学与生产的反馈循环一旦断裂，创新收益与设计能力一同外流。</li>
+            <li data-page-node-id="TcnaF9PbLgPxWX5Mre3Xzx"><b data-page-node-id="L7wNSNjtBmvWXJqWieirIy"><!--pnid:FmcQ1TFfR88SCLdw17Etyn-->未释放的潜力：</b><!--pnid:IiAEvazOem6QWbjGoq3AUs-->超过一半美国成年人从事某种制作活动，DIY/创客文化深厚——但教育体系长期把动手劳动降为"退而求其次"。</li>
+            <li data-page-node-id="UnP9thXjfdibjAXrj1BUDP"><b data-page-node-id="iArMhW3o14cSOervFmPhV0"><!--pnid:GeeIXBnRy9fh8J4vJxOl0K-->扩大参与：</b><!--pnid:tA0ms1JxaaRWrZ5JUbavSK-->技术培训融入 STEM 课程；设国家奖学金、"驻场实践者"计划、可携带的行业资质；社区学院成为区域创新中心，扩展注册学徒制与劳动力佩尔助学金。</li>
+            <li data-page-node-id="dLcZ34i9etVHzkc9TUNBnD"><b data-page-node-id="wRhEHPZ9ACB9nPKTGHXZMi"><!--pnid:8FUEYltragUoXpuOQp21Zx-->本地化集群：</b><!--pnid:Fur7q1aTOgubJ4YtBSuP1W-->底特律式"研究紧邻生产"的集群（如今的光学、生物科技、航空航天、先进制造）；用联邦制让 50 州并行试验，把成果惠及所有人。<span data-page-node-id="pTWLvkX1AKiN0KSqtAbBsW" class="chip"><!--pnid:ktuNjtvHeKPv75PCNw0blT-->LIGO / 韦斯</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div data-page-node-id="UnHtjFUowkM5yMSnEvbQUc" class="chapter">
+        <div data-page-node-id="TnrlohGq8Jqb2oS0Xb2ZHc" class="ch-head"><div data-page-node-id="UvC73UfhWuqvvVBjFkN1sO" class="ch-num"><!--pnid:9S6h6OLzs7BFBem6v2UwcF-->05</div><div data-page-node-id="xnWuFdMgXxRoFf8j79F2Uq"><h3 data-page-node-id="MKkXravl3yDQo2OVTqG2wC"><!--pnid:lvwPejC616RZPix9ryDy7k-->一个新的黄金时代</h3><div data-page-node-id="JDBlBGo8rZIeM5NLKon2ez" class="ch-en"><!--pnid:IJWEVWraSc5Aur9e9Pszqd-->A New Golden Age — 智能时代</div></div></div>
+        <div data-page-node-id="Gq2ZemdforMczuBo82DqVT" class="ch-body">
+          <div data-page-node-id="GwZjH7lSdkiz1IJC9zdMpR" class="gist"><!--pnid:aCAXXyMetjgrFtLS3DYu88-->AI 将把科学从"人类认知瓶颈"中解放出来——但前提是同步重建机构，并先解决知识基础的可靠性问题。</div>
+          <ul data-page-node-id="T8ErbByLka1BeQ6lOrm9Hu">
+            <li data-page-node-id="uGr1MNtbmzPZg07m5mQK7z"><b data-page-node-id="1oSI63QkqwgVh9WhO8oi3b"><!--pnid:kuQe7tVyEP17RQwx3rPzUx-->智能时代：</b><!--pnid:HR68jHoLPF6mqvPZ6tKboH-->2025 年美国企业承诺投入超 4000 亿美元建 AI 基础设施（超过阿波罗+曼哈顿成本之和）。AI 已能预测蛋白质结构、设计新蛋白、做研究生级数学。</li>
+            <li data-page-node-id="6RMDzMcvF8AxCU1pVZVk8c"><b data-page-node-id="hhKdhYoufasXKjcAI8qWIU"><!--pnid:GzzukDr0ngkoGcZSUxF5e0-->警惕"森林火灾"效应：</b><!--pnid:wVbqoFsgxAVvLAnA9xefk0-->AI 让每个研究者看似更高效，却可能让系统更易失灵——论文、申请、评审激增，而突破并未加速。个体收益≠集体进步。</li>
+            <li data-page-node-id="y57JxeNfkcHX8XJXhHbeJe"><b data-page-node-id="qQlzdPMZOTRawcHoJuZ6P8"><!--pnid:nZfvziq44o0OdRarB3TTvI-->创世纪计划：</b><!--pnid:xPRNYmaAcBUjzlj36Kx6HG-->2025 年 11 月启动，整合 DOE 17 个国家实验室（约 4 万科学家、约 200 亿美元/年），建"美国科学与安全平台"，<strong data-page-node-id="6J7qwwWSXZWCahTi5EzvYR"><!--pnid:7MuYH0j04POoKDDUcMonZj-->十年内让科研生产力与影响力翻倍</strong><!--pnid:NpsGHlBTvU9zhA1kfdFP3m-->；至少锁定 20 项国家重要挑战。</li>
+            <li data-page-node-id="ic8ufMQoRse7ni0qigIzBE"><b data-page-node-id="LbfvRfLxt3AIIgfja2S2GM"><!--pnid:quI3JubSUsZInlaXSKZzX2-->黄金标准科学：</b><!--pnid:RhHLtSsql5khDQE5o8Imb4-->2025 年 5 月行政令，要求可重复性、透明度、可证伪性、接受负面结果等。因为心理学 1/2–2/3、经济学 >1/3 不可复现，临床前不可重复每年浪费约 280 亿美元——坏基础上训练 AI 只会固化坏科学。</li>
+            <li data-page-node-id="39a6gtSUkYhAZ4QWZztwWc"><b data-page-node-id="4FnzJm15XVAtI4PKDljat2"><!--pnid:JN30MAG546Bed3zhI5t1zv-->前沿构想：</b><!--pnid:ccCzssaylFIo7hJVnIalrs-->数学形式化验证（素数定理形式化：20 人 18 个月未完成，AI 公司 3 周完成 1100 个定理）；重思科学出版（预印本、动态论文、公开评审）；基于区块链与智能体的"科学经济"。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--pnid:PuOmtj3SlztKVtwdpyB5ap--><!-- NUMBERS -->
+    <section data-page-node-id="aA9p6YxMve6qEwRRcqavvM" id="numbers">
+      <div data-page-node-id="TFz1zBqt3Fe1qY9QnLQ6ay" class="sec-tag"><!--pnid:8luLmx8wq0w4BMJ6zP9W9j-->速览</div>
+      <h2 data-page-node-id="jzlDBfgG6MumnLxLxUps1b"><!--pnid:hYbRRV1dudycEVx2WFrz2l-->关键数字</h2>
+      <p data-page-node-id="Ux9a1CKQjVRrBHuiSBOAhH" class="sec-sub"><!--pnid:nOXQmvSsaiFuh4czz2qyXA-->报告中最具冲击力的量化事实。</p>
+      <div data-page-node-id="ozMBtQssR0I4zVyFDVUn74" class="nums">
+        <div data-page-node-id="Iqr7UnWTk90nwFTqEgjvpo" class="stat"><div data-page-node-id="hgTwHR4ZlJbCo5uqbeT4M2" class="v"><!--pnid:2HwOxw9cAXqPIHE8cxU1fQ-->7000<small data-page-node-id="2vMIn0MiFnITUIowlkJfcB"><!--pnid:AqJX7EVx3dUZP6qLmIggRR--> 亿美元</small></div><div data-page-node-id="fAGZW5wirMEEo921mW8UwM" class="d"><!--pnid:DPjEwByOZNrxNZpTStOADV-->美国企业每年研发投入，是政府与高教合计的 3 倍多</div></div>
+        <div data-page-node-id="5kZPIguWOuT6R3MXl0req8" class="stat"><div data-page-node-id="GxQMWKeahdTJsdryJfnw1O" class="v"><!--pnid:BljshwMwvJiXKI5Ok8e0RO-->~50<small data-page-node-id="WRXJCzLPDwAY8YGFXrRobT"><!--pnid:9VzJ57c3NgozUdYvBpxfiT-->%</small></div><div data-page-node-id="2YGzJnuUyEzL7YZZjO3Kq0" class="d"><!--pnid:NYUZa59HqTwCybGYOkuymo-->研究人员花在文书与行政上的工作时间</div></div>
+        <div data-page-node-id="4kp4qAMJRWz6KfkhNKLcsM" class="stat"><div data-page-node-id="5x1xnPC78uqWpSEnwjcJPC" class="v"><!--pnid:SukB0jR63D8ZJnG36OxLRy-->80<small data-page-node-id="pXQZtvcerJYcVl0W68NXNk"><!--pnid:ZCVZG0d3yLdezFqePqvmlZ--> 倍</small></div><div data-page-node-id="DSZ7bR2W8fv0gidayVuE3f" class="d"><!--pnid:xRxSdam6W3VH6R4EZRDgYV-->每 10 亿美元获批新药数的历史降幅（通胀调整后）</div></div>
+        <div data-page-node-id="2ViDRPvuWKoemwu2YSp300" class="stat"><div data-page-node-id="3r3HRaBaB5jwkOeUWuC8vo" class="v"><!--pnid:tuwCChdoraMvvMeeorbspC-->2000<small data-page-node-id="AA53GHMjV3bp1dANSuQXgW"><!--pnid:SCZZaGP0FMzYIO0Fi4MISZ--> 亿美元</small></div><div data-page-node-id="Wmp1mj865jpbdIDQlrEg8q" class="d"><!--pnid:NBHFcmAPHsusL1wtoeld1I-->联邦机构每年分配的研发资金规模</div></div>
+        <div data-page-node-id="v98NyxYT5DtU3PBMFH97hK" class="stat"><div data-page-node-id="56f23RykKF3DCRi3rQKlhb" class="v"><!--pnid:psbc2ypgT56YtkZB6KTZNF-->20<small data-page-node-id="nTbGiRhvy3XPc7C168flEr"><!--pnid:N3CB7esvtflx7sLLpzNHTT--> 个月</small></div><div data-page-node-id="zgrGLQuoenJh6ZEpdpOPpz" class="d"><!--pnid:ofIWNTUl8z7XPsckRNHv4k-->部分资助从申请到获批的前置时间</div></div>
+        <div data-page-node-id="kA6Wubm8ZS0Tklr6IxLWMZ" class="stat"><div data-page-node-id="Wo7CUVLEOiQ3MOjFjYd14w" class="v"><!--pnid:2Ylp05NMy8p3cJr6hi1DfS-->57<small data-page-node-id="xEFLIYwOCKHdjxBhYXd7NM"><!--pnid:fqDIocaOexVnPgo9rj9vJn-->%</small></div><div data-page-node-id="McjzhtnOETX7QCBEBw7g9r" class="d"><!--pnid:GIfbSrvvJvC2PoOlQZgiFK-->美国占全球风险投资总额的比例（2024）</div></div>
+        <div data-page-node-id="6ZYrPSg1wWfHfc6hg4l2Un" class="stat"><div data-page-node-id="lXx55CC0r8kF8MxdjRbH5y" class="v"><!--pnid:stBRbftjbyltlJBvaCHcpc-->4000<small data-page-node-id="cqQ4kBEy1ve16BZ8OlCywt"><!--pnid:cVLmxgH17PlBnVlecHQjyb--> 亿美元</small></div><div data-page-node-id="yw8x6mr563ji3iXUghUWiH" class="d"><!--pnid:Box8btfrqwe1b7PFZy2AhC-->2025 年承诺的 AI 基础设施投资</div></div>
+        <div data-page-node-id="atP8JcQ5sBPuQ5WU6udQ3D" class="stat"><div data-page-node-id="ZntQLk0OvMq1YljjCThNWG" class="v"><!--pnid:08e7S5yXRR4M6YacbnKovI-->2<small data-page-node-id="MYI6ySlQlzODE1NxnJIVOF"><!--pnid:MUi72RElU4om9Xi9mL35MQ--> 倍</small></div><div data-page-node-id="Wd4UvpeXtM3hAtl5oqA1MN" class="d"><!--pnid:zbumXzFGWfZD9cwBZ2Q0Du-->"创世纪计划"目标：十年内科研生产力翻倍</div></div>
+        <div data-page-node-id="B5UXd6jkbklKxy2UW60bqF" class="stat"><div data-page-node-id="I7tN9u83MdfSfO9ODXT2Hi" class="v"><!--pnid:80axYJv6AwaKSbAPiqlgtK-->9<small data-page-node-id="cSIBvT07QjEyrB2y4qzgWa"><!--pnid:22t3QfNhsSj0TxtaIz3x9y--> 百万</small></div><div data-page-node-id="A7sYdoDWUQefsgUefdt9Zg" class="d"><!--pnid:Fws9UDSMfmN0oLsS7FrKNS-->全球全职研究人员数量，科学交流基础设施已跟不上</div></div>
+      </div>
+    </section>
+
+    <!--pnid:Ev2Gne03IpfbnLoH6nfUA8--><!-- CONCEPTS -->
+    <section data-page-node-id="UUdbMH98DNTZG3bQWA4z4r" id="concepts">
+      <div data-page-node-id="Os5YoNBNOtzgE4CAFs3rEK" class="sec-tag"><!--pnid:ktG4KTUR7LwX7gJBOsyKkw-->词表</div>
+      <h2 data-page-node-id="gzVnu7zrTFKh1i3wu6gXig"><!--pnid:CYB7lBD2tRuMlrCZBPKjDs-->核心概念词典</h2>
+      <p data-page-node-id="oNDlmkDsmZjeqrpwplXT5g" class="sec-sub"><!--pnid:SzonllUyLDB7EVKdjjVsNQ-->读懂这份报告需要认识的几个关键词。</p>
+      <div data-page-node-id="YPKAoi1rdYQgBltO8e87mn" class="concepts">
+        <div data-page-node-id="ByBETf31xPFDNc42rgIf1u" class="concept"><div data-page-node-id="riKRgSNujeD451YnoRaAZD" class="term"><!--pnid:XqCMxrHkzTtvly6DFLGYoN-->线性模型 <em data-page-node-id="Gm8qY2ml2xWdNBrx2JtuBb"><!--pnid:szsqVn8scHHSnCVE1pDPxQ-->Linear Model</em></div><p data-page-node-id="OHEsrOsFkxeQPU655rTymb"><!--pnid:usCBXwBvleuBqzeZLQhxf4-->布什时代的进步观：基础研究→应用研究→产业开发。报告认为它已让位于基础与应用的迭代循环。</p></div>
+        <div data-page-node-id="XdRmpzjD8zz6PDryECqlqL" class="concept"><div data-page-node-id="YUgngRmqR0tNbyIHrYblwy" class="term"><!--pnid:ZgcfNyeJhqgCbxFbfIv0IK-->巴斯德象限 <em data-page-node-id="doBkeS2gZzx0hN8GewrhCz"><!--pnid:oTTLfqVQKiO79ljrgzFVrm-->Pasteur's Quadrant</em></div><p data-page-node-id="y7eJVJhhuh9GnQkWBGbYr6"><!--pnid:cNlPgi8iJltpWNeLMNlxBc-->斯托克斯提出：既追求根本理解、又受应用驱动的研究。最具影响力的进展常来自这种结合。</p></div>
+        <div data-page-node-id="GcygJ4xOwClGHzYEwiquwz" class="concept"><div data-page-node-id="Hf03gC0NCgOjfumQqZSnWM" class="term"><!--pnid:dKiApweq4w2C4WndUXWyeP-->元科学 <em data-page-node-id="zXgqPCsfDkU4cu3yhdISWR"><!--pnid:6VWffy97xDpphmb9TXSTaK-->Metascience</em></div><p data-page-node-id="ExjkXEhN3kAK1sS1kZUQ9G"><!--pnid:MuXw9aKJ4eL8Ac78GZdj9c-->"科学的科学"——用实证与对照实验研究如何减少摩擦、对齐激励、改进资助机制本身。</p></div>
+        <div data-page-node-id="iUA1DsyqY6GMu8oWWgTkvX" class="concept"><div data-page-node-id="r8ob6IVMZMiZeSu9GnOei1" class="term"><!--pnid:BeLjzoNXaeII9yG4nxsUzc-->FROs / X-Labs</div><p data-page-node-id="kIQrBXMRMdqZNiQPJm660L"><!--pnid:ve5ZBWnzvaN4WMSWzVXGhZ-->有明确时限、专注突破特定瓶颈的新型研究组织；全职团队、按里程碑拨款、产出公共产品。</p></div>
+        <div data-page-node-id="tlSiK60IFqycURSia67I7B" class="concept"><div data-page-node-id="flEuyJILSmOGElB3m7jlve" class="term"><!--pnid:fl6OjzVyl36EB50zcRfoht-->黄金票 <em data-page-node-id="clKp6MGplU0qtNPSZz2Hw6"><!--pnid:RPSJ94rEaHoexmwTm5AWgh-->Golden Ticket</em></div><p data-page-node-id="hP5bstHHCEfWWo85WPwvXM"><!--pnid:scQMkyRfwWpx1fNPn7ZAOF-->赋予个别评审者力挺非传统、高风险提案的权力，突破"共识式评审"的压制。</p></div>
+        <div data-page-node-id="gertQoMoGxVv9O4gsLzb8i" class="concept"><div data-page-node-id="USAv0JxWCIae2vy3MdjQoh" class="term"><!--pnid:9pMtOSsWVTX3StEOSowOEp-->创世纪计划 <em data-page-node-id="ZRH7UbHHkZ4h3aGFThBDRJ"><!--pnid:eTEIyljMFEniVhRcI3irqu-->Genesis Mission</em></div><p data-page-node-id="rXq1WCP1VDtpXP7LQhdoSC"><!--pnid:IJVezu8juO6nmfLRwMGCkG-->旗舰级"AI 赋能科学"国家倡议，整合国家实验室超算、模型、仪器与数据，十年内让科研生产力翻倍。</p></div>
+        <div data-page-node-id="VkZdMieJJORKwQGt5zPKaT" class="concept"><div data-page-node-id="I4GkHcjtCJTF7SeqSHKcPa" class="term"><!--pnid:9FfCPb2RkplJ66Q1pZclcR-->黄金标准科学 <em data-page-node-id="FtPSC2GGivJGKiNYSOhvJp"><!--pnid:ufCX5enJmBBq9eESGBEtDX-->Gold Standard Science</em></div><p data-page-node-id="xJ4oiP6gljU1yvS8ZWig0J"><!--pnid:gzm4HEiQU6TteLcwnBAwSu-->以可重复性、透明度、可证伪性、接受负面结果等原则，为 AI 驱动的发现建立可信知识基础。</p></div>
+        <div data-page-node-id="GzuucvBps65ToNPV9I8m5z" class="concept"><div data-page-node-id="6r9GNRWLc0oz1PFCxVq6HX" class="term"><!--pnid:7cYJ2PzzmbTBKZEQaC6VYd-->隐性知识 <em data-page-node-id="5iaRAdonBMpzDtWk5g5knS"><!--pnid:AeT0TVbOhFD1NAW41L4U3v-->Tacit Knowledge</em></div><p data-page-node-id="7VJF6SnY5ChEbb0hyA7Fbu"><!--pnid:05RxV46PioBzHmSf518NfD-->波兰尼式"知多于言"的技能与直觉，存在于熟练工程师和技术人员头脑中，只能靠学徒与实践传递。</p></div>
+      </div>
+    </section>
+
+    <!--pnid:efqzmlplfGMcM889TDI2Ph--><!-- ACTIONS -->
+    <section data-page-node-id="hpVuyjCxshry98o4hnX3Ki" id="actions">
+      <div data-page-node-id="u6dKlatQbln5ZbX3DUIGfu" class="sec-tag"><!--pnid:3sk97bXMRZ7JcURMbjQSNg-->行动</div>
+      <h2 data-page-node-id="eUemwtHnfJvpGIwOwEK1iq"><!--pnid:QPo3pjZWVVGoJxCwG339t8-->改革清单</h2>
+      <p data-page-node-id="VKuTBRfVdqbGpkXN2wtOW2" class="sec-sub"><!--pnid:rS77TtDd0DBtb4jCCogx4W-->报告提出的目标与预算优先事项。</p>
+      <h3 data-page-node-id="cX4GFIXLLh77GN1rKokcu7" style="font-size:16px; color:var(--green); margin-bottom:14px"><!--pnid:OmkRFufv8KZXLJgt9Mtlbk-->呈送函提出的四项目标</h3>
+      <div data-page-node-id="WFUOELyEZimEGl0zO1kKR1" class="goals">
+        <div data-page-node-id="3GRzLCj4bWHtnEAZvTY3kT" class="goal"><div data-page-node-id="30VxqSpaciFOMWO2ZUv5uQ" class="gn"><!--pnid:ztrQU2L6Zv414TxPp8lTa7-->1</div><p data-page-node-id="FhRsXShr8fozwIlsH22yB7"><b data-page-node-id="bLbbuyJMdCfr6Wwho5l6yf"><!--pnid:r8a7hKNyGdaVLXHWfKHeAG-->个体科学家优先于机构</b><!--pnid:McWlpd14P7NZHEuGIhNQyU-->直接投资研究人员与大胆构想，支持新型使命导向机构，按跨学科前沿组织。</p></div>
+        <div data-page-node-id="1q0z0a1qTtRqzp3qgGbIXe" class="goal"><div data-page-node-id="BVZ1gUARCA4TMhIo5AXaRm" class="gn"><!--pnid:x0mPB440ugAQ3Gb6skeQVY-->2</div><p data-page-node-id="feeW5EL10B9K52Ob8E337A"><b data-page-node-id="7noc31KRdAgcOvjKUzC8Oh"><!--pnid:PmOiH9Uy7W66mfJQUOeMH3-->改变资金分配方式</b><!--pnid:20V9mshfk1bFU35X7TVcNZ-->资助灵活类型（快速、长周期、新机制），像认真投资者一样构建组合并评估绩效。</p></div>
+        <div data-page-node-id="d6i6vCnf8v4CjArCA7wV8P" class="goal"><div data-page-node-id="lqhBrjMv4tNB0lBVrCCSte" class="gn"><!--pnid:JGMsQoa0iUeu4r8XTPhcA4-->3</div><p data-page-node-id="51NuaTShQb1qwZopevFMcP"><b data-page-node-id="0Co9rV3TU2GCLsSmhEXpyi"><!--pnid:gIqBXgsHBRSmcfPqgErrqE-->设定明确科学目标</b><!--pnid:PlVQUvX8bgAAoTfvsQHt7A-->增强产业实力，把发现转化为技术，动员全社会力量重新整合探索与制造。</p></div>
+        <div data-page-node-id="WmgdGH3h19XtMhQ71DOqJ6" class="goal"><div data-page-node-id="yO5IyZkydrpckGjPN7jE25" class="gn"><!--pnid:hy2Q3AKblN4qMRdh41TdNz-->4</div><p data-page-node-id="jPGOB1vmFz5nBTvZdUCF77"><b data-page-node-id="YrsoGSnKEPzkel8h0HC8Ba"><!--pnid:kiodgTWf3ffJp86f3Km7Ah-->为 AI 革命做好准备</b><!--pnid:sjrxQxgLlbxlhNKJa0U9uX-->按 AI 时代重新设计基础设施，同时投资先进制造、熟练技工与隐性知识。</p></div>
+      </div>
+      <div data-page-node-id="Bt0mptYqzfFYoWQ6E3cbM6" class="prio">
+        <h3 data-page-node-id="hQNWId8Jfb2S54caQ1lTrJ"><!--pnid:KZkv852sotUZTGB4jnSl6W-->附件：2028 财年政府研发预算优先事项（九项）</h3>
+        <ol data-page-node-id="FH4hMp4QslY3dlDvSFWt2g">
+          <li data-page-node-id="thQsAUPcvg4b5E8dgW14uZ"><!--pnid:ex2cHpCYqDhSawwBMmvzxV-->重新平衡研发组合，加大对基础研究及物理科学、工程学的投入</li>
+          <li data-page-node-id="4JgnKgA2AIoKZcRa0402vm"><!--pnid:sdQw6GdgdYtR2r8EA9Q7Py-->推进国家科技使命（创世纪计划、量子计算、聚变能、重返月球等）</li>
+          <li data-page-node-id="iqgqw70kKH7w6WekJREyO0"><!--pnid:wGA3X1KkqhiiDctcWLTICG-->应用人工智能与新兴技术，加速研究与创新</li>
+          <li data-page-node-id="htZMV7bLQdKDQGEkfAO75x"><!--pnid:xdHW0OEDrLUWjvnafNjVpy-->扩大研发基础设施，更广泛地服务整个生态系统</li>
+          <li data-page-node-id="LcCqbGROnchspHTYY2B1aj"><!--pnid:ziK390WbuSVrkrdVuEauHJ-->把科学进展转化为更强的区域生态系统与广泛繁荣</li>
+          <li data-page-node-id="OvfKA0VfdeHJd3dJXrdeFl"><!--pnid:hbjLAhuH8NDQeBA5zYkxjX-->探索新的资助机制与机构模式，支持前沿科学</li>
+          <li data-page-node-id="FbzzlWkGoNks6lcIJjlxI0"><!--pnid:cYhs7m46RqnLLgUbCFLtql-->更有效地识别与培养科学人才</li>
+          <li data-page-node-id="5jUJD2uxjunp0PoQLYXwjG"><!--pnid:oTode1kssIMsXgVuAtHwqz-->严谨研究、评估并改进联邦对科学的资助方式</li>
+          <li data-page-node-id="dFT0YpQjCJYcBx2LotoaXV"><!--pnid:o9VIMfdyAhyFSlrTLvSLsL-->将联邦研发融入更广泛的科技事业</li>
+        </ol>
+      </div>
+    </section>
+
+    <!--pnid:YxXDEbhjxQJqBLMw6PUOZm--><!-- QUOTES -->
+    <section data-page-node-id="Dj4oWb2r1uRFqmzRPkj54O" id="quotes">
+      <div data-page-node-id="tsiW8flgnAN2483xsxnGG3" class="sec-tag"><!--pnid:9aYQWI3wMF1MZtBT7HfNW3-->摘录</div>
+      <h2 data-page-node-id="zJ9NWHVRJmN69eXqP2fQIb"><!--pnid:mv1lSEkaZTtGC7Ym2sm4Q6-->金句摘录</h2>
+      <p data-page-node-id="fffbvlv49fwdju1qLiLaIQ" class="sec-sub"><!--pnid:Up8kZ45nyU2bGbmzQXUuSx-->来自报告原文（中文摘译）。</p>
+      <div data-page-node-id="3D1MAbfADdLwtDSE1nZsSg" class="quotes">
+        <blockquote data-page-node-id="KMV86wAoJVYsN5KE5Ayo1W"><p data-page-node-id="cqVlggFPOsHYZlYxE5d9cW"><!--pnid:BjO6KAj8rjq6ZCBGQXTurz-->十年之后，美国研究人员应当回顾我们的工作，并说："那些我当时无法探索的关键问题，我现在可以自由地去探索。"</p><cite data-page-node-id="aGaXF0G14cgkz3EtGhPMoK"><!--pnid:bPbqmzH3G4UA7Yp2ILNKp0-->—— 呈送函 · 全书的成败标准</cite></blockquote>
+        <blockquote data-page-node-id="86slb8zNy4zAsg25SxJsL5"><p data-page-node-id="E4c79z2CcvzF6c59CA4Xj0"><!--pnid:hnYtx3tSe6hNRpISbUfnuh-->从当前的角度看，这棵树似乎只有光秃秃的一面；果实根本并未耗尽。我们只是缺乏采摘这些果实的工具。</p><cite data-page-node-id="8OiADMGgoDqGlBigbbvFi8"><!--pnid:Gu1Pnh2zmlYw1rPsSw2PiI-->—— 第二章</cite></blockquote>
+        <blockquote data-page-node-id="KgaYKZ4GuDHNJH1N1IlAvE"><p data-page-node-id="H0K0TRRVlyMk3zdvnc9YKx"><!--pnid:ClI98wU4dgmYsypca4ydvx-->我们能够知晓的，可能多于我们能够表述的。</p><cite data-page-node-id="6hAKv9Gah91vP91oPp9DSA"><!--pnid:eJ2jTnZpzmyAq6xHPkCBV7-->—— 迈克尔·波兰尼，第四章引用</cite></blockquote>
+        <blockquote data-page-node-id="ybD7z7zFBMU0i67OD0XSCL"><p data-page-node-id="Y05u2OhJJNE2sHssiW2STK"><!--pnid:mCfWojTVPkDA3cHIdnf5s2-->大胆的进取精神是其迅速进步、强大实力和伟大成就的首要原因。</p><cite data-page-node-id="U8hvsn8XrJ36wUn0yJSdDt"><!--pnid:btrFykdx4Q13jqNnpjQXOn-->—— 托克维尔，第三章引用</cite></blockquote>
+        <blockquote data-page-node-id="INmkWNwKzwqxBRA4E8WhAg"><p data-page-node-id="YbDmY7xjkakuvMDnLp7U1u"><!--pnid:XFpL6LyTpN0BUblK1OT4Zq-->设计一个能够引导科学事业发展的机构、标准和能力的重任，落在了我们这一代人身上。</p><cite data-page-node-id="q7XFq7VxABiGpCwns1YXDC"><!--pnid:M84quUT2oRIkwXB9KmFWee-->—— 结语</cite></blockquote>
+      </div>
+    </section>
+
+    <section data-page-node-id="oeP9Mfv9GiDqTHd7Pd28Hc" id="about">
+      <div data-page-node-id="c2x8dIjZKNbx1jDyCYKLLP" class="note-box">
+        <b data-page-node-id="5DMEnOpZoVbU1w9JCXBPd0"><!--pnid:nAa65JeZGa0R76uLYAHgkV-->关于这份速读：</b><!--pnid:LmZbals2hhKiJ16xic90zX-->本页由 AI 依据《科学：一个新的黄金时代（中文全译本）》PDF 提炼整理，旨在帮助读者在短时间内把握报告脉络。内容经过压缩与归纳，<b data-page-node-id="aCWUWXmBTvHx9pC6otafp9"><!--pnid:jetP2j9L3A0nABifZnKVEG-->不替代原文</b><!--pnid:HCLv3cYVHpHd3kldZhWpLA-->；涉及具体事实、数据与政策含义时，请以原报告及英文原件为准。若你喜欢这份速读，建议回到原文深入阅读感兴趣的章节。
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer data-page-node-id="WuYA7izP3MWGcpuOlL62zS">
+  <div data-page-node-id="7JSyW66wYz8daGrkGb1vY7" class="f-in">
+    <div data-page-node-id="6RoDVUTnG02yMw3iXGOkxI" class="flabel"><!--pnid:q14UKy9Nbxkf7FMmVOcy7k-->速读版 · SCIENCE: A NEW GOLDEN AGE</div>
+    <p data-page-node-id="7JIq441qBWhUQGrM3fkqFO"><!--pnid:dQtTkZfn1IaFLgNAzGC0PI-->原报告：美国白宫科技政策办公室，2026 年 7 月 · 本页为独立整理的阅读辅助页面，与原机构无隶属关系。</p>
+    <p data-page-node-id="MmNCkIgws1wyyVvHLGn2lV" style="margin-top:8px"><!--pnid:xKiRVn640yvwsrxJCikS80-->分享此链接，让更多人 <a data-page-node-id="5FQmFqXlQllALHpQMU6q5l" href="#tldr"><!--pnid:VqNEvpyXscwKHQFmQCBUib-->8 分钟读懂</a><!--pnid:moCaPjBTB5vLL3MHe1d0GY--> 这份报告。</p>
+  </div>
+</footer>
+
+<button data-page-node-id="46hAeRHwGafUxemNBI09kB" aria-label="回到顶部" id="totop"><!--pnid:eo7Wtaee28PBFVAoqrif0c-->↑</button>
+
+<script data-page-node-id="EeipkaPt0uQkz0WtT9MHFn" data-pnid-children="eRU1OsnfVHc1Ih7o3hVOjy">
+  // scroll progress
+  const bar=document.getElementById('progress');
+  const toTop=document.getElementById('totop');
+  function onScroll(){
+    const h=document.documentElement;
+    const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    bar.style.width=Math.max(0,Math.min(100,pct))+'%';
+    if(h.scrollTop>500)toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // TOC active highlight
+  const links=[...document.querySelectorAll('.toc a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const active=links.find(l=>l.getAttribute('href')==='#'+e.target.id);
+        if(active)active.classList.add('active');
+      }
+    });
+  },{rootMargin:'-15% 0px -75% 0px',threshold:0});
+  sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
