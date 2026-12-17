@@ -12,3 +12,6 @@ npm-debug.log*
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 本地说明文档，不上传 GitHub
+README.md
