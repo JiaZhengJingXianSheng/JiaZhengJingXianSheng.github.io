@@ -4,6 +4,6 @@ export default {
   title: 'GG-Bond',
   tagline: 'GG-Bond的小站',
   author: 'JiaZhengJingXianSheng',
-  url: 'https://example.com',
+  url: 'https://whiskeycola.cn',
   year: new Date().getFullYear(),
 };
