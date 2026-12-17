@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万历十五年 · 30分钟精读 | 黄仁宇</title>
+<meta name="description" content="《万历十五年》30分钟精读版：七个人物、一个帝国、一部失败的总记录。黄仁宇“大历史观”的入门导读。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="万历十五年 · 30分钟精读">
+<meta property="og:description" content="公元1587年，四海升平，没有大事发生。但正是在这平淡的一年，一个帝国露出了它全部的裂缝。">
+<meta name="author" content="读书笔记 · 据黄仁宇《万历十五年》中华书局修订版整理">
+<meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+<style>
+/* ============ 基础变量 ============ */
+:root{
+  --bg:#f7f1e6;
+  --bg2:#fffdf8;
+  --bg3:#efe6d6;
+  --ink:#1c1915;
+  --muted:#6b6152;
+  --rule:#e0d4bf;
+  --accent:#a8321f;
+  --accent2:#2e4a41;
+  --gold:#a8834a;
+  --accentWash:rgba(168,50,31,.055);
+  --accent2Wash:rgba(46,74,65,.055);
+  --goldWash:rgba(168,131,74,.13);
+  --letterpress:0 1px 0 rgba(255,255,255,.55);
+  --shadow:0 1px 2px rgba(70,50,25,.05),0 14px 34px rgba(70,50,25,.07);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  --maxw:720px;
+  --wide:940px;
+}
+html[data-theme="night"]{
+  --bg:#12100d;
+  --bg2:#1a1814;
+  --bg3:#252119;
+  --ink:#ece4d4;
+  --muted:#a89d8c;
+  --rule:#37322a;
+  --accent:#e2704e;
+  --accent2:#93b6a3;
+  --gold:#c8a266;
+  --accentWash:rgba(226,112,78,.08);
+  --accent2Wash:rgba(147,182,163,.07);
+  --goldWash:rgba(200,162,102,.12);
+  --letterpress:0 1px 0 rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.28);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 6% -4%, rgba(168,50,31,.07), transparent 44%),
+    radial-gradient(ellipse at 96% 18%, rgba(46,74,65,.07), transparent 46%),
+    radial-gradient(ellipse at 52% 104%, rgba(168,131,74,.06), transparent 58%);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17.5px;
+  line-height:1.95;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ 顶部进度 ============ */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:100%;
+  background:transparent;z-index:60;pointer-events:none;
+}
+.progress__bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .12s linear;
+}
+
+/* ============ 顶栏 ============ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;gap:18px;
+  height:56px;padding:0 22px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--rule);
+  transform:translateY(-110%);
+  transition:transform .35s ease;
+}
+.topbar.is-visible{transform:translateY(0)}
+.topbar__brand{
+  font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.06em;
+  white-space:nowrap;flex:0 0 auto;
+}
+.topbar__brand span{color:var(--accent)}
+.topbar__nav{
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
+  flex:1 1 auto;min-width:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12px,#000 92%,transparent);
+}
+.topbar__nav::-webkit-scrollbar{display:none}
+.topbar__nav a{
+  font-family:var(--sans);font-size:12.5px;color:var(--muted);text-decoration:none;
+  padding:5px 9px;border-radius:4px;white-space:nowrap;transition:.2s;
+}
+.topbar__nav a:hover{color:var(--ink);background:var(--bg3)}
+.topbar__nav a.active{color:var(--accent);font-weight:600;background:var(--bg3)}
+.topbar__right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.remain{
+  font-family:var(--sans);font-size:12px;color:var(--muted);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+  display:none;
+}
+@media(min-width:900px){.remain{display:inline}}
+.iconbtn{
+  width:32px;height:32px;display:grid;place-items:center;
+  border:1px solid var(--rule);border-radius:50%;
+  background:transparent;color:var(--ink);cursor:pointer;padding:0;
+  transition:.2s;
+}
+.iconbtn:hover{border-color:var(--accent);color:var(--accent)}
+.iconbtn svg{width:15px;height:15px;display:block}
+
+/* ============ 封面 ============ */
+.cover{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 24px 140px;
+  overflow:hidden;
+}
+.cover__inner{width:100%;max-width:860px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.34em;
+  color:var(--muted);text-transform:uppercase;margin:0 0 26px;
+  opacity:0;animation:rise .9s .1s forwards;
+}
+.cover h1{
+  font-size:clamp(52px,11.5vw,104px);
+  line-height:1.06;letter-spacing:.04em;margin:0 0 6px;font-weight:700;
+  opacity:0;animation:rise 1s .18s forwards;
+}
+.cover h1 .thin{
+  display:block;font-size:.3em;letter-spacing:.5em;color:var(--accent);
+  font-weight:400;margin-bottom:12px;
+}
+.cover .sub{
+  font-size:16px;color:var(--muted);margin:14px 0 0;letter-spacing:.08em;
+  opacity:0;animation:rise 1s .3s forwards;
+}
+.cover .rule{
+  width:56px;height:2px;background:var(--accent);margin:34px 0 26px;
+  opacity:0;animation:rise 1s .36s forwards;
+}
+.cover .lede{
+  font-size:clamp(17px,2.2vw,20px);line-height:2;color:var(--ink);
+  max-width:36em;margin:0;
+  opacity:0;animation:rise 1s .44s forwards;
+}
+.cover .lede em{font-style:normal;color:var(--accent);font-weight:600}
+.cover__meta{
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+  margin:36px 0 0;font-family:var(--sans);font-size:12.5px;color:var(--muted);
+  opacity:0;animation:rise 1s .52s forwards;
+}
+.cover__meta i{width:4px;height:4px;border-radius:50%;background:var(--rule);display:inline-block}
+.cover__actions{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:40px;
+  opacity:0;animation:rise 1s .6s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:14px;letter-spacing:.08em;
+  text-decoration:none;padding:13px 26px;border-radius:2px;
+  background:var(--accent);color:#fff;border:1px solid var(--accent);
+  transition:.25s;
+}
+.btn:hover{background:transparent;color:var(--accent)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn--ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn svg{width:13px;height:13px}
+.seal{
+  position:absolute;right:clamp(18px,6vw,64px);top:clamp(70px,12vh,150px);
+  width:74px;height:74px;border:2px solid var(--accent);border-radius:3px;
+  display:grid;place-items:center;
+  color:var(--accent);font-size:23px;font-weight:700;letter-spacing:.06em;
+  line-height:1.05;text-align:center;padding:6px;
+  opacity:.9;transform:rotate(-6deg);
+}
+.seal span{display:block;font-size:11px;letter-spacing:.24em;margin-top:5px;font-weight:400}
+.inkmount{
+  position:absolute;left:0;right:0;bottom:-2px;height:min(38vh,320px);
+  z-index:1;pointer-events:none;opacity:.5;
+}
+.scrollhint{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  z-index:3;font-family:var(--sans);font-size:11px;letter-spacing:.24em;
+  color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scrollhint::after{
+  content:"";width:1px;height:34px;background:linear-gradient(var(--muted),transparent);
+  animation:drop 2s infinite;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drop{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+
+/* ============ 正文骨架 ============ */
+main{display:block}
+section[id]{scroll-margin-top:68px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.chapter{
+  padding:78px 0 10px;
+  position:relative;
+}
+.chapter + .chapter{border-top:1px solid var(--rule)}
+.chapter__head{
+  display:flex;align-items:flex-start;gap:18px;margin-bottom:14px;
+}
+.chapter__num{
+  font-family:var(--sans);font-size:12px;letter-spacing:.16em;
+  color:var(--accent);border-top:2px solid var(--accent);
+  padding-top:8px;flex:0 0 auto;margin-top:8px;
+}
+.chapter h2{
+  font-size:clamp(27px,4.6vw,38px);line-height:1.35;margin:0;
+  letter-spacing:.02em;font-weight:700;
+}
+.chapter__sub{
+  font-family:var(--sans);font-size:13px;color:var(--muted);
+  margin:8px 0 0;letter-spacing:.06em;
+}
+.chapter__meta{
+  font-family:var(--sans);font-size:11.5px;color:var(--muted);
+  letter-spacing:.12em;margin:18px 0 30px;display:flex;gap:14px;flex-wrap:wrap;
+}
+.chapter__meta span{display:inline-flex;align-items:center;gap:6px}
+.chapter__meta span::before{content:"";width:16px;height:1px;background:var(--rule)}
+
+p{margin:0 0 1.25em}
+h3{
+  font-size:20px;line-height:1.5;margin:2.4em 0 .8em;font-weight:700;
+  letter-spacing:.02em;
+}
+h3::before{
+  content:"";display:inline-block;width:7px;height:7px;
+  background:var(--accent);margin-right:11px;vertical-align:2px;
+  transform:rotate(45deg);
+}
+h4{font-size:16.5px;margin:1.8em 0 .6em;font-weight:700;color:var(--accent2)}
+strong{font-weight:700;color:var(--ink)}
+mark.key{background:none;color:var(--accent);font-weight:600}
+.dropcap::first-letter{
+  float:left;font-size:3.5em;line-height:.86;font-weight:700;
+  margin:.06em .12em 0 0;color:var(--accent);
+}
+
+/* 引文 */
+.quote{
+  margin:2.4em 0;padding:2px 0 2px 24px;
+  border-left:3px solid var(--accent);
+  font-size:19px;line-height:1.9;
+}
+.quote p{margin:0 0 .6em}
+.quote cite{
+  display:block;font-family:var(--sans);font-style:normal;
+  font-size:12px;color:var(--muted);letter-spacing:.06em;
+}
+.quote--plain{border-left-color:var(--accent2)}
+
+/* 提示框 */
+.note{
+  background:var(--bg2);border:1px solid var(--rule);
+  padding:22px 24px;margin:2.4em 0;border-radius:2px;
+  font-size:16.5px;line-height:1.85;
+}
+.note__label{
+  display:block;font-family:var(--sans);font-size:10.5px;
+  letter-spacing:.28em;color:var(--accent);margin-bottom:9px;
+}
+.note p:last-child{margin-bottom:0}
+.note--dark{
+  background:var(--accent2);color:#fff;border-color:transparent;
+}
+.note--dark .note__label{color:rgba(255,255,255,.72)}
+.note--dark strong{color:#fff}
+html[data-theme="night"] .note--dark{background:#2c4038}
+html[data-theme="night"] .btn{color:#1a1512}
+html[data-theme="night"] .btn:hover{color:var(--accent);background:transparent}
+
+/* 一句话收束 */
+.kicker{
+  margin:52px 0 40px;text-align:center;
+  font-size:19px;line-height:1.9;
+}
+.kicker::before{
+  content:"";display:block;width:34px;height:2px;background:var(--accent);
+  margin:0 auto 22px;
+}
+.kicker b{color:var(--accent);font-weight:700}
+
+/* 人物档案 */
+.pcard{
+  display:grid;grid-template-columns:170px 1fr;gap:0;
+  border:1px solid var(--rule);background:var(--bg2);
+  margin:0 0 2.4em;
+}
+.pcard__name{
+  padding:20px;border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.pcard__name b{font-size:22px;letter-spacing:.08em;display:block;line-height:1.4}
+.pcard__name span{
+  font-family:var(--sans);font-size:11.5px;color:var(--muted);
+  letter-spacing:.1em;margin-top:6px;
+}
+.pcard__rows{display:grid;grid-template-columns:repeat(2,1fr)}
+.pcard__row{
+  padding:14px 18px;border-bottom:1px solid var(--rule);
+  font-size:14px;line-height:1.6;
+}
+.pcard__row:nth-child(odd){border-right:1px solid var(--rule)}
+.pcard__row:last-child,.pcard__row:nth-last-child(2){border-bottom:0}
+.pcard__row i{
+  display:block;font-family:var(--sans);font-style:normal;
+  font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:3px;
+}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:2.2em 0}
+.duo__col{
+  border:1px solid var(--rule);padding:20px 22px;background:var(--bg2);
+}
+.duo__col h4{margin:0 0 10px;font-size:15px;letter-spacing:.1em}
+.duo__col p{font-size:15px;line-height:1.8;margin:0;color:var(--muted)}
+.duo__col strong{color:var(--ink)}
+
+/* 权力结构示意 */
+.stack{
+  border:1px solid var(--rule);background:var(--bg2);
+  padding:26px 24px 22px;margin:2.4em 0;
+}
+.stack__title{
+  font-family:var(--sans);font-size:11px;letter-spacing:.24em;
+  color:var(--muted);margin-bottom:20px;
+}
+.layer{
+  border:1px solid var(--rule);background:var(--bg);
+  padding:13px 16px;position:relative;
+}
+.layer b{display:block;font-size:15.5px;letter-spacing:.04em}
+.layer span{font-family:var(--sans);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.layer--hl{border-color:var(--accent);border-left:4px solid var(--accent)}
+.arrow{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:7px 0;font-family:var(--sans);font-size:10.5px;
+  letter-spacing:.14em;color:var(--muted);
+}
+.arrow::before,.arrow::after{content:"";height:1px;flex:1;background:var(--rule)}
+.side{
+  margin-top:12px;border:1px dashed var(--accent2);
+  padding:12px 16px;font-size:13.5px;line-height:1.7;color:var(--muted);
+  background:var(--bg);
+  background:color-mix(in srgb, var(--accent2) 5%, transparent);
+}
+.side b{color:var(--accent2);font-size:13.5px}
+
+/* 时间线 */
+.timeline{list-style:none;margin:2.2em 0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:66px;top:6px;bottom:6px;width:1px;background:var(--rule);
+}
+.timeline li{
+  display:grid;grid-template-columns:66px 1fr;gap:0;
+  padding:0 0 22px;position:relative;
+}
+.timeline .yr{
+  font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--accent);
+  letter-spacing:.04em;padding-top:1px;font-variant-numeric:tabular-nums;
+}
+.timeline .ev{
+  padding-left:22px;position:relative;font-size:15.5px;line-height:1.8;
+}
+.timeline .ev::before{
+  content:"";position:absolute;left:-4px;top:10px;width:9px;height:9px;
+  background:var(--bg);border:2px solid var(--accent2);border-radius:50%;
+}
+.timeline .ev b{display:block;font-size:15.5px;margin-bottom:2px}
+.timeline .ev span{color:var(--muted);font-size:14px}
+
+/* 表格 */
+.table-wrap{
+  width:100%;overflow-x:auto;overflow-y:auto;max-height:620px;
+  margin:2.2em 0;border:1px solid var(--rule);background:var(--bg2);
+}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px;line-height:1.7}
+thead th{
+  position:sticky;top:0;background:var(--bg3);
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;
+  text-align:left;padding:12px 14px;font-weight:600;color:var(--ink);
+  border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody td:first-child{font-weight:700;white-space:nowrap}
+tbody td:nth-child(2){color:var(--muted);white-space:nowrap}
+
+/* 金句网格 */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:2.2em 0}
+.qcard{
+  border-top:2px solid var(--accent);background:var(--bg2);
+  padding:20px 20px 16px;font-size:16px;line-height:1.85;
+}
+.qcard p{margin:0 0 10px}
+.qcard cite{
+  font-family:var(--sans);font-style:normal;font-size:11px;
+  color:var(--muted);letter-spacing:.08em;
+}
+
+/* 章节导航卡片 */
+.map{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+  border:1px solid var(--rule);margin:2.4em 0;background:var(--bg2);
+}
+.map a{
+  display:flex;gap:12px;padding:16px 18px;text-decoration:none;
+  border-bottom:1px solid var(--rule);transition:.2s;
+}
+.map a:nth-child(odd){border-right:1px solid var(--rule)}
+.map a:hover{background:var(--bg3)}
+.map b{
+  font-family:var(--sans);font-size:11px;color:var(--accent);
+  letter-spacing:.1em;padding-top:4px;
+}
+.map span{font-size:14.5px;line-height:1.5}
+.map small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:3px}
+
+/* 结尾 */
+.outro{
+  border-top:1px solid var(--rule);margin-top:70px;padding:64px 0 40px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg2) 70%,transparent));
+}
+.totop{
+  position:fixed;right:20px;bottom:20px;z-index:40;
+  width:40px;height:40px;border-radius:50%;
+  background:var(--bg2);border:1px solid var(--rule);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop svg{width:15px;height:15px}
+
+footer{
+  border-top:1px solid var(--rule);padding:36px 0 60px;
+  font-family:var(--sans);font-size:12.5px;line-height:1.9;color:var(--muted);
+}
+footer b{color:var(--ink);font-weight:600}
+footer .fine{margin-top:10px;font-size:11.5px;line-height:1.8}
+
+/* 响应式 */
+@media(max-width:720px){
+  body{font-size:16.5px;line-height:1.9}
+  .cover{padding:84px 22px 120px}
+  .seal{width:58px;height:58px;font-size:18px;top:auto;bottom:150px;right:22px;opacity:.55}
+  .seal span{font-size:9px}
+  .chapter{padding:56px 0 6px}
+  .chapter__head{gap:12px}
+  .pcard{grid-template-columns:1fr}
+  .pcard__name{border-right:0;border-bottom:1px solid var(--rule);padding:16px 18px}
+  .pcard__rows{grid-template-columns:1fr}
+  .pcard__row:nth-child(odd){border-right:0}
+  .pcard__row{border-bottom:1px solid var(--rule)!important}
+  .pcard__row:last-child{border-bottom:0!important}
+  .duo,.quotes,.map{grid-template-columns:1fr}
+  .map a:nth-child(odd){border-right:0}
+  .quote{font-size:17.5px;padding-left:18px}
+  .timeline::before{left:52px}
+  .timeline li{grid-template-columns:52px 1fr}
+  .timeline .ev{padding-left:16px}
+  .topbar{padding:0 14px;gap:10px}
+  .topbar__brand{font-size:13.5px}
+  .cover h1 .thin{letter-spacing:.34em}
+}
+@media(max-width:480px){
+  .seal{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .eyebrow,.cover h1,.cover .sub,.cover .rule,.cover .lede,.cover__meta,.cover__actions{opacity:1!important}
+}
+@media print{
+  .topbar,.progress,.totop,.cover__actions,.scrollhint{display:none!important}
+  body{font-size:11pt;background:#fff;color:#000}
+  .chapter{page-break-inside:auto;padding-top:24px}
+  .chapter + .chapter{page-break-before:always}
+  .cover{min-height:auto;padding:0 0 40px}
+}
+
+/* ============ 多端适配增强 ============ */
+body{overflow-x:hidden}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* 左侧章节目录：仅大屏 */
+.rail{display:none}
+@media(min-width:1240px){
+  body{font-size:18px}
+  .topbar{height:60px}
+  .topbar__nav{display:none}
+  .topbar__right{margin-left:auto}
+  .chapter{padding:88px 0 12px}
+  .rail{
+    position:fixed;left:clamp(16px,2.2vw,46px);top:50%;
+    transform:translateY(-50%);z-index:30;
+    display:flex;flex-direction:column;gap:1px;width:136px;
+  }
+  .rail__title{
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;
+    color:var(--muted);margin-bottom:10px;padding-left:13px;
+  }
+  .rail a{
+    display:flex;align-items:baseline;gap:8px;
+    font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--muted);
+    text-decoration:none;padding:5px 12px;border-left:1px solid var(--rule);
+    transition:color .2s,border-color .2s;
+  }
+  .rail a span{font-size:9px;letter-spacing:.06em;color:var(--rule);min-width:15px}
+  .rail a:hover{color:var(--ink);border-left-color:var(--muted)}
+  .rail a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  .rail a.active span{color:var(--accent)}
+}
+@media(min-width:1600px){
+  :root{--maxw:760px}
+  .rail{left:clamp(40px,4vw,90px)}
+}
+
+/* 平板与手机 */
+@media(max-width:900px){
+  .cover{padding-top:84px}
+}
+@media(max-width:720px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .topbar{height:52px;padding:0 14px;gap:10px}
+  .topbar__brand{font-size:13px}
+  .topbar__nav a{font-size:12px;padding:6px 8px}
+  .iconbtn{width:34px;height:34px}
+  .cover{padding:78px 20px 108px}
+  .cover h1{font-size:clamp(44px,14vw,66px);letter-spacing:.02em}
+  .cover h1 .thin{letter-spacing:.4em}
+  .cover .lede{font-size:16px;line-height:1.95}
+  .cover__meta{gap:6px 14px;font-size:11.5px;margin-top:28px}
+  .cover__meta i{display:none}
+  .cover__actions{margin-top:32px}
+  .seal{display:none}
+  .chapter{padding:52px 0 6px}
+  .chapter__head{gap:11px}
+  .chapter__num{font-size:11px;margin-top:6px}
+  .chapter h2{font-size:clamp(24px,7vw,32px)}
+  .chapter__sub{font-size:12px}
+  .chapter__meta{margin:14px 0 24px;font-size:11px;gap:10px}
+  h3{font-size:18.5px;margin:2em 0 .7em}
+  .quote{font-size:17px;line-height:1.85;padding-left:16px;margin:2em 0}
+  .duo{gap:12px}
+  .duo__col{padding:16px 18px}
+  .note{padding:18px 18px;font-size:16px}
+  .pcard__name b{font-size:20px}
+  .timeline::before{left:48px}
+  .timeline li{grid-template-columns:48px 1fr}
+  .timeline .yr{font-size:11.5px}
+  .timeline .ev{padding-left:14px;font-size:15px}
+  .timeline .ev::before{left:-3px}
+  .timeline .ev b{font-size:15px}
+  .timeline .ev span{font-size:13.5px}
+  .qcard{padding:16px 18px;font-size:15px}
+  .stack{padding:20px 16px}
+  .layer{padding:11px 14px}
+  .layer b{font-size:14.5px}
+  .layer span{font-size:11px}
+  .side{font-size:12.5px;padding:11px 14px}
+  .arrow{font-size:9.5px;letter-spacing:.1em;padding:6px 0}
+  .map a{padding:14px 16px}
+  .outro{padding:48px 0 30px}
+  footer{padding:30px 0 48px}
+  .totop{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+
+/* 小屏手机 */
+@media(max-width:420px){
+  .cover h1{font-size:clamp(40px,13.4vw,54px)}
+  .cover .lede br{display:none}
+  .cover__actions{flex-direction:column;align-items:stretch;gap:10px}
+  .btn{width:100%;justify-content:center;padding:13px 18px}
+  .chapter__head{gap:10px}
+  .chapter h2{font-size:23px}
+  .pcard__row{padding:12px 14px}
+}
+
+/* 手机横屏 */
+@media(max-height:560px) and (orientation:landscape){
+  .cover{min-height:auto;padding:64px 20px 64px}
+  .scrollhint{display:none}
+  .seal{display:none}
+}
+
+/* 表格在窄屏转为卡片 */
+@media(max-width:640px){
+  .table-wrap{max-height:none;overflow:visible;border:0;background:transparent}
+  .table-wrap table{display:block;min-width:0;width:100%;font-size:14.5px}
+  .table-wrap thead{display:none}
+  .table-wrap tbody{display:block}
+  .table-wrap tbody tr{
+    display:block;border:1px solid var(--rule);background:var(--bg2);
+    margin:0 0 12px;padding:2px 0;
+  }
+  .table-wrap tbody td{
+    display:flex;gap:10px;padding:10px 14px;
+    border-bottom:1px dashed var(--rule);
+    white-space:normal!important;
+  }
+  .table-wrap tbody tr td:last-child{border-bottom:0}
+  .table-wrap tbody td:first-child{font-size:17px;letter-spacing:.02em}
+  .table-wrap tbody td:first-child::before{content:none}
+  .table-wrap tbody td::before{
+    content:attr(data-label);flex:0 0 56px;
+    font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;
+    color:var(--muted);padding-top:3px;
+  }
+}
+
+/* 打印时恢复单栏、隐藏浮动目录 */
+@media print{
+  .rail{display:none!important}
+  body{font-size:11pt}
+  .table-wrap table{display:table;min-width:0}
+  .table-wrap thead{display:table-header-group}
+  .table-wrap tbody{display:table-row-group}
+  .table-wrap tbody tr{display:table-row;border:0;background:transparent;margin:0;padding:0}
+  .table-wrap tbody td{display:table-cell;border-bottom:1px solid var(--rule);padding:6pt 8pt!important}
+  .table-wrap tbody td::before{content:none}
+}
+
+/* ============ 视觉精修：宣纸 · 朱砂 · 黛青 · 赭金 ============ */
+.progress__bar{background:linear-gradient(90deg,var(--accent),var(--gold) 55%,var(--accent2))}
+
+/* 顶栏 */
+.topbar{border-bottom:0;box-shadow:0 1px 0 var(--rule),0 10px 30px rgba(70,50,25,.035)}
+html[data-theme="night"] .topbar{box-shadow:0 1px 0 var(--rule),0 10px 30px rgba(0,0,0,.3)}
+.topbar__brand::before{
+  content:"";display:inline-block;width:6px;height:6px;background:var(--accent);
+  transform:rotate(45deg);margin-right:8px;vertical-align:2px;
+}
+.topbar__nav a{position:relative}
+.topbar__nav a.active{background:var(--accentWash);color:var(--accent)}
+.topbar__nav a.active::after{
+  content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+}
+
+/* 封面色调 */
+html[data-theme="night"] body{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 8% 0%, rgba(226,112,78,.07), transparent 46%),
+    radial-gradient(ellipse at 94% 20%, rgba(147,182,163,.05), transparent 46%),
+    radial-gradient(ellipse at 50% 104%, rgba(200,162,102,.04), transparent 60%);
+}
+.cover{isolation:isolate}
+.cover__sun{
+  position:absolute;right:-8%;top:5%;width:min(52vw,460px);aspect-ratio:1;
+  border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,var(--accentWash) 0%,var(--goldWash) 44%,transparent 70%);
+  box-shadow:inset 0 0 0 1px rgba(168,50,31,.10);
+}
+.cover__frame{position:absolute;inset:16px;z-index:1;pointer-events:none;border:1px solid rgba(28,25,21,.14)}
+.cover__frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(168,50,31,.13)}
+html[data-theme="night"] .cover__frame{border-color:rgba(236,228,212,.14)}
+html[data-theme="night"] .cover__frame::after{border-color:rgba(226,112,78,.17)}
+
+.cover .eyebrow{display:flex;align-items:center;gap:12px;letter-spacing:.3em}
+.cover .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);flex:0 0 auto}
+.cover h1{text-shadow:var(--letterpress)}
+.cover .lede{text-shadow:var(--letterpress)}
+.cover .sub{letter-spacing:.14em}
+.cover .rule{width:72px;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold) 72%,transparent)}
+.cover__meta{gap:10px;margin-top:34px}
+.cover__meta span{
+  display:inline-flex;align-items:center;border:1px solid var(--rule);
+  background:rgba(255,255,255,.38);padding:6px 12px;border-radius:999px;
+  letter-spacing:.04em;font-size:11.5px;
+}
+html[data-theme="night"] .cover__meta span{background:rgba(255,255,255,.03)}
+.cover__meta i{display:none}
+
+.seal{
+  top:auto;right:clamp(24px,5vw,56px);bottom:clamp(56px,10vh,96px);z-index:2;
+  width:82px;height:82px;border:0;border-radius:3px;color:#fff;background:var(--accent);
+  box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px rgba(255,255,255,.55),0 6px 18px rgba(168,50,31,.18);
+  opacity:.92;
+}
+.seal span{color:rgba(255,255,255,.85)}
+html[data-theme="night"] .seal{color:#1a1512}
+html[data-theme="night"] .seal span{color:rgba(26,21,18,.65)}
+
+.btn{
+  background:linear-gradient(150deg,#b83d26,var(--accent) 60%,#8f2717);
+  border-color:transparent;color:#fff;
+  box-shadow:0 6px 18px rgba(168,50,31,.22),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.btn:hover{background:linear-gradient(150deg,#c44a30,#a8321f);color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px rgba(168,50,31,.26)}
+.btn--ghost{background:transparent;border-color:var(--rule);color:var(--ink);box-shadow:none}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accentWash);transform:translateY(-1px)}
+html[data-theme="night"] .btn{color:#fff}
+html[data-theme="night"] .btn:hover{color:#fff}
+html[data-theme="night"] .btn--ghost{color:var(--ink)}
+html[data-theme="night"] .btn--ghost:hover{color:var(--accent)}
+
+/* 章节 */
+.chapter + .chapter::before{
+  content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;
+  background:var(--bg);border:1px solid var(--gold);
+  transform:translateX(-50%) rotate(45deg);
+}
+.chapter__num{
+  background:var(--accent);color:#fff;border:0;border-radius:2px;
+  padding:6px 9px;font-size:10.5px;letter-spacing:.12em;line-height:1;margin-top:6px;
+  box-shadow:0 3px 10px rgba(168,50,31,.18);
+}
+html[data-theme="night"] .chapter__num{color:#1a1512;box-shadow:none}
+.chapter__sub{display:flex;align-items:center;gap:8px}
+.chapter__sub::before{content:"";width:14px;height:1px;background:var(--gold);flex:0 0 auto}
+.chapter__meta span::before{background:var(--gold)}
+h2{text-wrap:balance}
+h3::before{background:var(--gold);width:6px;height:6px}
+.dropcap::first-letter{text-shadow:var(--letterpress)}
+
+/* 引文 */
+.quote{
+  position:relative;padding-left:34px;border-left:2px solid var(--accent);
+  background:linear-gradient(90deg,var(--accentWash),transparent 72%);
+}
+.quote::before{
+  content:"“";position:absolute;left:5px;top:-18px;font-size:54px;line-height:1;
+  color:var(--accent);opacity:.22;font-family:var(--serif);
+}
+.quote cite::before{content:"— ";color:var(--gold)}
+.quote--plain{border-left-color:var(--accent2)}
+
+/* 提示框 */
+.note{
+  border:1px solid var(--rule);border-left:3px solid var(--accent2);
+  border-radius:3px;background:linear-gradient(150deg,var(--bg2),var(--bg));
+  box-shadow:var(--shadow);
+}
+.note__label{color:var(--accent2)}
+.note--dark{
+  background:linear-gradient(150deg,#35544a,var(--accent2));
+  box-shadow:0 14px 34px rgba(46,74,65,.22);
+}
+.note--dark .note__label{color:var(--gold)}
+html[data-theme="night"] .note--dark{background:linear-gradient(150deg,#2b4239,#22352e)}
+
+/* 人物卡 */
+.pcard{
+  border-radius:3px;overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(160deg,var(--bg2),var(--bg));
+}
+.pcard__name{background:var(--accentWash)}
+.pcard__row i{color:var(--accent2);letter-spacing:.2em}
+
+/* 双栏对照 */
+.duo__col{border-radius:3px;background:linear-gradient(160deg,var(--bg2),var(--bg));box-shadow:var(--shadow)}
+.duo__col h4{color:var(--accent);letter-spacing:.12em}
+
+/* 权力结构 */
+.stack{border-radius:3px;box-shadow:var(--shadow);background:linear-gradient(170deg,var(--bg2),var(--bg))}
+.layer{border-radius:2px;background:var(--bg2)}
+.layer--hl{background:var(--accentWash);border-left:4px solid var(--accent)}
+.side{background:var(--accent2Wash);border-radius:2px}
+
+/* 时间轴 */
+.timeline::before{background:linear-gradient(180deg,var(--accent2),var(--rule))}
+.timeline .ev::before{
+  background:var(--accent2);
+  box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent2Wash);
+}
+
+/* 表格 */
+.table-wrap{border-radius:3px;box-shadow:var(--shadow);background:var(--bg2)}
+thead th{background:linear-gradient(180deg,var(--bg3),var(--bg2))}
+tbody tr:nth-child(even){background:var(--accentWash)}
+tbody tr:hover{background:var(--accent2Wash)}
+
+/* 金句卡 */
+.qcard{
+  position:relative;overflow:hidden;border-radius:3px;
+  background:linear-gradient(160deg,var(--bg2),var(--bg));box-shadow:var(--shadow);
+}
+.qcard::after{
+  content:"”";position:absolute;right:10px;bottom:-18px;font-size:66px;line-height:1;
+  color:var(--accent);opacity:.09;font-family:var(--serif);
+}
+.qcard p,.qcard cite{position:relative;z-index:1}
+
+/* 目录卡 */
+.map{border-radius:3px;overflow:hidden;box-shadow:var(--shadow);background:var(--bg2)}
+.map a:hover{background:var(--accentWash)}
+.map b{color:var(--accent)}
+
+/* 结尾 */
+.outro{position:relative;overflow:hidden}
+.outro > .wrap{position:relative;z-index:1}
+.outro::before{
+  content:"1587";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:clamp(120px,20vw,240px);font-weight:700;letter-spacing:.06em;line-height:1;
+  color:var(--ink);opacity:.028;pointer-events:none;white-space:nowrap;z-index:0;
+}
+.finseal{
+  width:56px;height:56px;margin:0 auto 26px;border:1.5px solid var(--accent);border-radius:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--accent);font-size:16px;font-weight:700;letter-spacing:.08em;line-height:1;
+  transform:rotate(-5deg);opacity:.85;
+}
+.finseal span{display:block;font-size:8px;letter-spacing:.16em;font-weight:400;margin-top:4px}
+
+/* 新元素的小屏适配 */
+@media(max-width:720px){
+  .cover__sun{width:76vw;right:-26%;top:1%}
+  .cover__frame{inset:10px}
+  .cover__frame::after{inset:4px}
+  .cover .eyebrow::before{width:20px}
+  .cover__meta{gap:8px}
+  .chapter__num{font-size:10px;padding:5px 7px}
+  .quote{padding-left:26px}
+  .quote::before{font-size:42px;left:1px;top:-14px}
+}
+@media(max-width:420px){
+  .chapter__num{font-size:9.5px;padding:5px 6px}
+}
+
+/* 打印清理 */
+@media print{
+  body{background-image:none}
+  .cover__sun,.cover__frame,.outro::before,.finseal,.seal,
+  .chapter + .chapter::before,.topbar__brand::before{display:none!important}
+  .quote{background:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__brand">万历十五年<span> · 精读</span></div>
+  <nav class="topbar__nav" id="nav" aria-label="章节导航">
+    <a href="#intro">导读</a>
+    <a href="#ch1">午朝</a>
+    <a href="#ch2">万历</a>
+    <a href="#ch3">张居正</a>
+    <a href="#ch4">申时行</a>
+    <a href="#ch5">祖宗</a>
+    <a href="#ch6">海瑞</a>
+    <a href="#ch7">戚继光</a>
+    <a href="#ch8">李贽</a>
+    <a href="#ch9">终章</a>
+    <a href="#appendix">附录</a>
+  </nav>
+  <div class="topbar__right">
+    <span class="remain" id="remain">约剩 30 分钟</span>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="切换日间/夜间阅读模式">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="rail" id="rail" aria-label="章节目录">
+  <div class="rail__title">目录</div>
+  <a href="#intro"><span>00</span>导读</a>
+  <a href="#ch1"><span>01</span>午朝</a>
+  <a href="#ch2"><span>02</span>万历</a>
+  <a href="#ch3"><span>03</span>张居正</a>
+  <a href="#ch4"><span>04</span>申时行</a>
+  <a href="#ch5"><span>05</span>祖宗</a>
+  <a href="#ch6"><span>06</span>海瑞</a>
+  <a href="#ch7"><span>07</span>戚继光</a>
+  <a href="#ch8"><span>08</span>李贽</a>
+  <a href="#ch9"><span>09</span>终章</a>
+  <a href="#appendix"><span>附</span>速查</a>
+</aside>
+
+<!-- ========== 封面 ========== -->
+<section class="cover" id="top">
+  <div class="cover__sun" aria-hidden="true"></div>
+  <div class="cover__frame" aria-hidden="true"></div>
+  <div class="seal">精读<span>30 MIN</span></div>
+  <div class="cover__inner">
+    <p class="eyebrow">A Year of No Significance · 1587</p>
+    <h1><span class="thin">黄仁宇</span>万历十五年</h1>
+    <p class="sub">中华书局修订版 · 30 分钟精读</p>
+    <div class="rule"></div>
+    <p class="lede">
+      公元 1587 年，四海升平，全年并无大事可叙。<br>
+      但正是在这平淡的一年，一个帝国露出了它<em>全部的裂缝</em>。
+    </p>
+    <div class="cover__meta">
+      <span id="coverMeta">全文约 1.3 万字</span><i></i>
+      <span>预计阅读 30 分钟</span><i></i>
+      <span>7 个人物 · 1 个帝国</span>
+    </div>
+    <div class="cover__actions">
+      <a class="btn" href="#intro">开始阅读
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"></path></svg>
+      </a>
+      <a class="btn btn--ghost" href="#ch9">先看结论</a>
+    </div>
+  </div>
+
+  <svg class="inkmount" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,300 L0,208 C90,196 150,168 232,176 C318,184 372,140 452,150 C540,161 586,206 668,198 C752,190 802,136 886,144 C970,152 1024,204 1104,196 C1188,188 1240,150 1318,158 C1372,164 1408,190 1440,196 L1440,320 Z" fill="currentColor" style="color:var(--accent2)" opacity=".10"></path>
+    <path d="M0,300 L0,250 C110,238 176,214 268,222 C364,230 424,196 516,206 C612,216 668,246 764,240 C860,234 916,200 1012,208 C1108,216 1160,250 1256,244 C1336,239 1392,220 1440,226 L1440,320 Z" fill="currentColor" style="color:var(--accent)" opacity=".10"></path>
+    <path d="M0,300 L0,282 C132,272 208,258 320,264 C440,270 512,248 632,254 C752,260 812,286 924,282 C1036,278 1104,262 1216,266 C1316,270 1384,280 1440,278 L1440,320 Z" fill="currentColor" style="color:var(--ink)" opacity=".07"></path>
+  </svg>
+  <div class="scrollhint" aria-hidden="true">向下阅读</div>
+</section>
+
+<main id="main">
+
+<!-- ========== 导读 ========== -->
+<section class="chapter wrap" id="intro">
+  <div class="chapter__head">
+    <div class="chapter__num">00</div>
+    <div>
+      <h2>为什么写“什么都没发生”的一年</h2>
+      <p class="chapter__sub">导读 · 大历史观与一本失败的总账</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 2 分钟</span><span>全书纲领</span></p>
+
+  <p class="dropcap">1587 年，在中国是明万历十五年，论干支为丁亥，属猪。这一年，北京夏季缺雨，五六月间时疫流行，山西地震，南直隶水患——以帝国之大，这些都在“年年在所不免”的范围之内。黄仁宇写道：<strong>“在历史上，万历十五年实为平平淡淡的一年。”</strong></p>
+
+  <p>那么，为什么用这一年做书名？因为表面无事的年份，最适合观察结构。大事已经发生：张居正的十年改革、他的死后清算、冯保的倒台；后果尚未到来：党争、辽东的战事、王朝的崩溃。1587 年像一张 X 光片，照出了帝国骨骼的错位。</p>
+
+  <p>全书没有主线剧情，而是七篇人物志：万历皇帝、首辅申时行、元辅张居正、海瑞、戚继光、李贽，再加上“活着的祖宗”——那个被制度供起来的皇帝本人。每个人都在自己的位置上尽忠职守，却共同走向一个失败的结局。</p>
+
+  <div class="note">
+    <span class="note__label">一句话结论</span>
+    <p>这个帝国<strong>用道德代替法律，用礼仪代替行政，用人事代替制度</strong>。它并非没有人才，而是没有一套能让人才持续发挥作用的技术系统。</p>
+  </div>
+
+  <div class="stack">
+    <div class="stack__title">帝国的权力回路</div>
+    <div class="layer layer--hl"><b>皇帝</b><span>天命与礼仪的化身 · 最终裁决者，日常却只能“批红”</span></div>
+    <div class="arrow">任命 · 礼仪 · 象征</div>
+    <div class="layer"><b>内阁大学士</b><span>票拟：替皇帝草拟处理意见，无正式相权</span></div>
+    <div class="arrow">文牍 · 考核 · 人事</div>
+    <div class="layer"><b>六部 · 都察院 · 地方官</b><span>约两万名文官，管理一千一百多个县</span></div>
+    <div class="arrow">赋税 · 徭役 · 教化</div>
+    <div class="layer"><b>农民与乡村</b><span>以宗族、乡绅、里甲间接管理</span></div>
+    <div class="side"><b>旁路：司礼监与东厂</b>　皇帝用宦官阅读奏章、代批朱笔、监察百官，形成一条不受文官节制的信息与强制通道。</div>
+  </div>
+
+  <h3>“大历史观”到底在看什么</h3>
+  <p>黄仁宇不把王朝兴衰归因于某个皇帝的贤愚、某个奸臣的善恶。他把镜头拉远，看的是长时段的技术条件：<mark class="key">财政能不能核算，交通通信能不能支撑，组织能不能专业化，法律能不能独立裁判</mark>。当这些条件不具备时，再正确的道德、再聪明的人，也只能在结构里原地打转。</p>
+
+  <p>所以这本书写的不是“明朝为什么亡”，而是一个更普遍的问题：<strong>当一个庞大组织只能靠道德口号维系时，会发生什么？</strong></p>
+
+  <div class="map">
+    <a href="#ch1"><b>01</b><span>一场不存在的午朝<small>礼仪与人事：系统的操作系统</small></span></a>
+    <a href="#ch2"><b>02</b><span>万历：被制度养大的叛逆者<small>从神童到三十年不出宫</small></span></a>
+    <a href="#ch3"><b>03</b><span>张居正：用私人班子推帝国<small>强人的十年与死后清算</small></span></a>
+    <a href="#ch4"><b>04</b><span>申时行：在阴阳之间走钢丝<small>最称职的和事佬</small></span></a>
+    <a href="#ch5"><b>05</b><span>活着的祖宗<small>皇帝作为礼器</small></span></a>
+    <a href="#ch6"><b>06</b><span>海瑞：一把不肯弯的尺<small>道德无法补救技术</small></span></a>
+    <a href="#ch7"><b>07</b><span>戚继光：在缝隙里练兵<small>名将的政治前提</small></span></a>
+    <a href="#ch8"><b>08</b><span>李贽：提前醒来的梦<small>思想困局与自刎</small></span></a>
+  </div>
+
+  <p style="font-family:var(--sans);font-size:12.5px;color:var(--muted)">为叙事方便，本精读把原书第三章（张居正）提到申时行之前：先看改革如何兴起与崩塌，再看继任者如何收拾残局。</p>
+</section>
+
+<!-- ========== 01 午朝 ========== -->
+<section class="chapter wrap" id="ch1">
+  <div class="chapter__head">
+    <div class="chapter__num">01</div>
+    <div>
+      <h2>一场不存在的午朝</h2>
+      <p class="chapter__sub">礼仪与人事，就是帝国的操作系统</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 2 分钟</span><span>原书开篇</span></p>
+
+  <p class="dropcap">1587 年 3 月 2 日，北京城街道两边的冰雪尚未解冻。中午时分，大街上却熙熙攘攘——消息传来：皇帝要举行午朝大典。文武百官不敢怠慢，乘轿的在高官在轿中整理冠带，徒步的低级官员从六部衙门一路奔来，抵达时“喘息未定”。</p>
+
+  <p>结果，这是一场讹传。守卫大明门的禁卫军没接到命令，却看到大批盛装官员涌来，也就放行了；到了端门、午门之前，既无几案，也没有站队点名的御史和“大汉将军”，官员们才互相询问：所谓午朝，是不是假的？</p>
+
+  <p>近侍宦官宣布：皇帝并未召集午朝。人群散去。但万历皇帝不打算一笑了之。他下旨：礼部掌拟仪注，鸿胪寺掌领演习，二衙门明知多年未行午朝，却不加阻止，着<strong>从尚书、寺卿以下各罚俸两月</strong>，并查明是谁最先讹传。查不出来，罚俸范围扩大到<strong>全部在京官员</strong>。</p>
+
+  <p>罚俸两月，对高级官员不过九牛一毛；对低级官员却足以让家庭开支捉襟见肘。更反常的是范围——全体京官一起受罚，本朝前所未有。</p>
+
+  <h3>皇帝为什么发这么大的火</h3>
+  <p>不是因为有谣言，而是因为“不成体统”。黄仁宇在这里点出了全书的第一块基石：</p>
+
+  <div class="quote">
+    <p>“朝廷上的政事千头万绪，而其要点则不出于礼仪和人事两项。”</p>
+    <cite>《万历十五年》第一章</cite>
+  </div>
+
+  <p>为什么是礼仪？因为帝国以少数文人管理数以千万计的农民，不可能把所有实际问题都摊到朝堂上讨论、分析。祖先抓住的要点，是<mark class="key">尊卑有序的仪式</mark>：让大小官员按部就班，为全国树立榜样。礼仪不是装饰，它是让一个超大共同体在没有现代官僚技术时仍能运转的简化程序。</p>
+
+  <p>也正因如此，系统的优先级被固定了：<strong>秩序 &gt; 事实，体统 &gt; 效率</strong>。当所有人都习惯用仪式语言处理问题时，任何技术性争议最后都会被翻译成道德问题——这是全书反复出现的机制。</p>
+
+  <p>这一天还透露了另一层信息：皇帝本人被礼仪捆绑得同样紧。他必须凌晨起身、换几次冠服、在珠帘晃动中保持端坐；他的一举一动都是全国的表率。皇帝看似拥有绝对权力，实际上只是这套程序里最高级别的执行者。</p>
+
+  <div class="kicker">一句话：<b>帝国的操作系统是礼仪，而它最大的 bug 也是礼仪。</b></div>
+</section>
+
+<!-- ========== 02 万历 ========== -->
+<section class="chapter wrap" id="ch2">
+  <div class="chapter__head">
+    <div class="chapter__num">02</div>
+    <div>
+      <h2>万历：被制度养大的叛逆者</h2>
+      <p class="chapter__sub">从九岁神童，到三十年不出宫的怠工者</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 5 分钟</span><span>原书第一章</span></p>
+
+  <aside class="pcard">
+    <div class="pcard__name"><b>朱翊钧</b><span>明神宗 · 万历皇帝</span></div>
+    <div class="pcard__rows">
+      <div class="pcard__row"><i>生卒</i>1563 — 1620</div>
+      <div class="pcard__row"><i>在位</i>48 年，本朝最长</div>
+      <div class="pcard__row"><i>即位</i>1572 年，时年九岁</div>
+      <div class="pcard__row"><i>关键词</i>张居正 · 立储 · 怠政</div>
+    </div>
+  </aside>
+
+  <p class="dropcap">万历登极时只有九岁。他的世界里有三个不能违抗的人：元辅张居正，是他的老师、首辅、政策的实际决定者；“大伴”冯保，是司礼监太监，也是他从小到大的照料者；慈圣太后，是他的生母，严厉到他一犯错就长跪数小时。</p>
+
+  <p>他的教育近乎完美：每日经书、书法、历史；十岁能写径尺大字，还把“责难陈善”四字赐给讲官申时行。但有一次，他把自己写的字赏给大臣，张居正第二天就上奏：书法是末节小技，圣君以德行治天下，汉成帝、宋徽宗都是前车之鉴。此后，日课里取消了书法。</p>
+
+  <p>这不是孤例。张居正还叫停了上元节的鳌山烟火，劝止了修葺太后宫室，连皇帝想给宫女一点赏赐都拿不出钱，只能记在册子上等以后兑现。小皇帝被要求节俭、勤政、敬天法祖——1572 年一颗超新星出现，他遵照教导“修省”了整整两年。</p>
+
+  <h3>1577：第一次发现“打人有用”</h3>
+  <p>1577 年秋，张居正的父亲在江陵去世。按制，他应离职守孝二十七个月。万历离不开他，下旨“夺情”留任。翰林院和刑部的官员接连上疏反对，认为皇帝的老师若不守孝，何以让天下人心服？</p>
+
+  <p>结果是一场廷杖：两名翰林各打六十，削籍为民；另两人多打二十，充军边省。有一人昏死，另一人伤愈后臀部一边大一边小。事后皇帝再降敕书，警告再敢借忠孝之名赶走辅弼者，将按叛逆论处。只有新科进士邹元标还上疏，被廷杖、充军贵州。</p>
+
+  <p>这一年万历十五岁。他第一次完整体验了权力的运作方式：<strong>道德指控可以用暴力终止，但终止不了道德指控本身。</strong></p>
+
+  <h3>1582：老师死了，偶像也碎了</h3>
+  <p>1582 年，张居正去世，五十七岁。九天后被追赠“太师”，文臣生前从未有过的荣誉。但仅仅半年，朝中风向逆转：他被定性为欺君毒民、接受贿赂、卖官鬻爵、任用私人。1583 年，冯保被逐出北京，抄没家产。1584 年，万历下令抄张居正的家。</p>
+
+  <p>抄家的过程极其惨烈。负责“追赃”的官员按“情理”估算数额，对张居正的长子张敬修严刑拷打；张敬修供称还有三十万两寄存在外，当晚自缢。张家十余口人被关在空宅里，不许出入，饿死多人。最终抄出的财物一百一十台抬进宫门，并无珍品，其中却有当年皇帝亲笔称颂张先生为忠臣的御笔四纸。</p>
+
+  <p>对万历来说，真正的打击不是钱，而是<strong>言行不一</strong>。张居正满口节俭，自己却坐三十二人抬的大轿、蓄养绝色、收受馈赠；他要求别人奉公，自己的仆从却横行驿站。皇帝忽然明白：原来“阳”的道德话语背后，人人都有一个“阴”的私心——包括他最敬爱的老师。</p>
+
+  <h3>立储：一场持续十余年的“宪法危机”</h3>
+  <p>1582 年，宫女王氏生下皇长子常洛。但万历真正爱的是郑贵妃，1586 年她生下皇三子常洵。他想立常洵为太子。</p>
+
+  <p>郑氏并不是靠美貌得宠。她聪明、机警、意志坚决，喜欢读书，敢挑逗和嘲笑皇帝，也肯倾听他诉苦。在万历面前，她常常不把自己当姬妾，而像一个精神上的对等者——据说她曾半开玩笑地说：“陛下，您真是一位老太太！”在一个人人把他当牌位的世界里，这种“把他当人”的态度，几乎是他唯一的情感出口。</p>
+
+  <p>这在文官看来不是家事，而是“国本”。立长不立幼，是维系宗法与继承秩序的根本；更何况郑氏已封皇贵妃，位在恭妃之上，若再立其子，“以幼凌长”的口子一开，纲常就乱了。于是奏疏雪片般飞来，从“请早立东宫”到直接指斥皇帝好色、宠妾灭妻。</p>
+
+  <p>万历的反击方式很特别：<strong>他不争论，他只是不作为。</strong></p>
+
+  <p>奏本“留中”——扣押在宫里，不批、不驳回；官员辞职，他不慰留也不批准；高级职位出缺，他宁可不补；礼仪、经筵、早朝，他一概称病不出。1586 年他说“头晕脑胀”，结果宫外传来他骑马驰骋、饮酒过度的消息；1587 年殿试，他出的题目是“无为而治”。</p>
+
+  <p>这场僵持持续了近十年。1601 年，常洛终于被立为太子，常洵封福王、就藩河南。但万历的怨恨没有结束：此后他又怠政二十年，直到 1620 年去世。</p>
+
+  <div class="quote quote--plain">
+    <p>“这样的一个皇帝，实际上已经不是国事的处置者，而是处置国事的一个权威性的象征。”</p>
+    <cite>《万历十五年》第三章</cite>
+  </div>
+
+  <p>黄仁宇的判断相当冷峻：文官集团需要的，恰恰是一个<strong>没有个人意志</strong>的皇帝——他最好毫无主见，才能代表天命、充当仲裁的象征。万历越是想用个人意志突破这个角色，就越发现自己无能为力。他的怠工不是懒，而是一种绝望的报复：你们要我做一个牌位，那我就做一个不出声的牌位。</p>
+
+  <div class="kicker">一句话：<b>他用“什么都不做”对抗一个他打不败的系统；系统照样运转，只是慢慢烂掉。</b></div>
+</section>
+
+<!-- ========== 03 张居正 ========== -->
+<section class="chapter wrap" id="ch3">
+  <div class="chapter__head">
+    <div class="chapter__num">03</div>
+    <div>
+      <h2>张居正：用私人班子推动帝国</h2>
+      <p class="chapter__sub">明代最像宰相的人，和他不能继承的十年</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 4 分钟</span><span>原书第三章</span></p>
+
+  <p class="dropcap">从 1572 年到 1582 年，张居正是这个帝国实际上的首相。他没有宰相的名分——洪武皇帝废丞相、杀丞相，并立下“敢言复设者全家处死”的祖训——但内阁大学士在事实上行使了相权，而他又是首辅中的首辅。</p>
+
+  <p>他的十年，是本朝少见的“有为”时期。北方“虏患”暂息，东南倭患绝迹，府库日渐充实。他推动的改革可以概括为三条：</p>
+
+  <div class="duo">
+    <div class="duo__col">
+      <h4>考成法</h4>
+      <p>给每个衙门立账簿，按年月登记任务：欠税能否追缴、盗匪能否擒获，前案未结不许升迁。用今天的话说，是一套<strong>强考核的 KPI 系统</strong>。</p>
+    </div>
+    <div class="duo__col">
+      <h4>清丈与一条鞭</h4>
+      <p>1580 年下令全国清丈田亩，把赋役合并折银征收。目标是把财政从模糊的实物摊派，改成可核算的<strong>数字化管理</strong>。</p>
+    </div>
+  </div>
+
+  <p>他还整饬边防：用谭纶、戚继光守蓟镇，用潘季驯治黄河。所有安排都指向一个目标——让帝国重新具备动员能力。</p>
+
+  <h3>他的方法：绕开制度，依靠私人</h3>
+  <p>问题也在这里。张居正名义上只是皇帝的顾问，没有决策权和任免权。为了贯彻意图，他采取了一套“私人班子”的做法：写信授意亲信的总督巡抚，让他们按自己的意思上奏；然后他再以大学士身份“票拟”，批准自己刚刚授意的建议。有时他还在信里暗示对方的升迁。</p>
+
+  <p>这套办法效率极高，但它<strong>把公共行政变成了人身依附</strong>。文官们看得清楚：这不是制度在运转，而是张居正在运转。更要命的是，他用监察系统来推动自己的政策——御史和给事中只纠察对他不利的人，不纠察他的行政。黄仁宇说，张居正“虽没有独裁者的权位，却有了独裁者的神通”。</p>
+
+  <h3>他的失败：不是被政敌打败，是被结构打败</h3>
+  <p>张居正死后被抄家，表面原因是贪权、奢靡、结党，深层原因是他的改革触碰了文官集团最敏感的东西：<strong>安全感</strong>。他把所有官员放在个人监视之下，凭个人标准升降；得罪一个人，就得罪一批人；得罪一批人，就得罪全国。他的同年王世贞说得刻薄：这一套偏激办法，是和全国的读书人作对。</p>
+
+  <p>而他的私生活又给了政敌最好的弹药：三十二人抬的大轿、鸟铳手护卫、江陵与北京各建豪宅；要求别人厉行节俭，自己的仆人却任意索取驿站车马。他并非伪君子，但他确实无法以身作则。</p>
+
+  <div class="quote">
+    <p>“张居正的根本错误在自信过度，不能谦虚谨慎，不肯对事实作必要的让步。”</p>
+    <cite>申时行的评价，见《万历十五年》第二章</cite>
+  </div>
+
+  <p>他的悲剧结构在于：权力来自皇帝的信任和个人的能力，这两样都不能继承。他一死，十年新政立刻变成“张党”的罪证；考成法被废，清丈被否定，任用的人被清洗。帝国回到了原来的轨道，只是这次连“有为”的可能性也被消耗掉了。</p>
+
+  <div class="kicker">一句话：<b>他能让帝国跑得更快，却不能给帝国换一台发动机。</b></div>
+</section>
+
+<!-- ========== 04 申时行 ========== -->
+<section class="chapter wrap" id="ch4">
+  <div class="chapter__head">
+    <div class="chapter__num">04</div>
+    <div>
+      <h2>申时行：在阴阳之间走钢丝</h2>
+      <p class="chapter__sub">一个知道系统真相的人，如何做首辅</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 4 分钟</span><span>原书第二章</span></p>
+
+  <p class="dropcap">1583 年，申时行成为首辅。他不是张居正那样的强人：状元出身，做过万历的老师，性格“蕴藉不立崖异”——胸有积蓄，但不立崖岸、不树异帜。用今天的话说，他是一个高情商的稳健派。</p>
+
+  <p>他的价值，在于他把这个系统的运行逻辑看得极透。黄仁宇借他提出了全书最重要的分析框架：<strong>阳与阴</strong>。</p>
+
+  <div class="duo">
+    <div class="duo__col">
+      <h4>阳 · 公开的理想</h4>
+      <p>四书、忠孝、仁民爱物、君子小人之辨。这是文官集团共同的语言，也是帝国合法性的来源。</p>
+    </div>
+    <div class="duo__col">
+      <h4>阴 · 不能公开的私欲</h4>
+      <p>俸禄微薄，必须靠“常例”、馈赠、火耗生活；乡谊、年谊、姻谊结成派系；升迁靠关系，考核靠人情。</p>
+    </div>
+  </div>
+
+  <p>申时行的结论是：<mark class="key">阴不可能被消灭，阳也不能被放弃</mark>。首辅的工作不是选边，而是调和。他公开表示，自己的目标很低——“不肖者犹知忌惮，而贤者有所依归”。能让坏人有所顾忌、好人有所依靠，已经是了不起的成就。</p>
+
+  <h3>为什么首辅只能做和事佬</h3>
+  <p>因为这个帝国真正的统治者，是约两万名文官。皇帝直接与农民合作是不可能的；与地方绅士合作，效果也有限；唯一可行的，是与全体文官合作。而文官的共识，只能靠抽象的道德原则来维持——没有别的黏合剂。</p>
+
+  <p>于是行政变成了一门“翻译”的手艺：</p>
+  <ul style="padding-left:1.2em;margin:0 0 1.3em">
+    <li>税收不足，不能谈税基、税率、征收成本，只能谈县令是否尽职；</li>
+    <li>盗匪未获，不能谈治安技术，只能谈地方官是否“因循贻误”；</li>
+    <li>人事纠纷，不能谈规则，只能谈某人“君子”还是“小人”。</li>
+  </ul>
+
+  <p>申时行看懂了这一点，所以他不追求制度改革，只做人事故障排除。他废除了张居正的考成法，理由是税收能否足额有多方面原因，一味逼迫下属，只会促成屈打成招；1587 年京察，他只降罢三十三名进士出身的官员，而且没有一个出自吏部、都察院、翰林院这些敏感衙门。朝野称他“老成持重”。</p>
+
+  <p>他也深知政敌的手法。黄仁宇称之为“<mark class="key">去皮见骨</mark>”：先从小事发难——一句经书的解释、一个谐音的讽刺、一张不署名传单、一道出得不妥的考题；等舆论聚拢，再逐步升级，直到把局部问题变成道德问题，把技术争议变成人身攻击。第一步不奏效，绝不贸然走第二步；出场的人起初总是无名小卒，时机成熟才由大将出马。申时行就在这样的围猎中险些落马：高启愚出题“舜亦以命禹”被指为张居正劝进，他为高辩护，于是火就烧到自己身上。</p>
+
+  <h3>他做成了什么</h3>
+  <p>不是没有成绩，只是成绩不显眼：黄河泛滥时，他支持潘季驯“建堤束水，以水攻沙”，让河道稳定多年；1590 年蒙古部落犯边，朝中主战声浪高涨，他劝万历不要以国运赌博，最终避免了一场全面战争；宫中要练“内操”，他绕开正面冲突，私下说服宦官放弃，釜底抽薪。</p>
+
+  <p>但他也挡不住立储的浪头。1591 年，他因一份秘密“揭帖”被同僚公开，背上“阳附群众请立之议，阴缓其事以为内交之计”的罪名——表面附和群臣请立太子，暗地里拖延以结交皇帝。他无法自辩，只能致仕。临走前，皇帝把参劾他的给事中革职为民，算是替他保留一点体面。</p>
+
+  <p>他退休后又活了二十三年。八十岁那年，万历派专使到苏州祝寿，赐银五十两、彩缎若干；他退回银缎，在奏本里含蓄地提醒皇帝：皇长子还没有出阁读书，天下还有大量缺官。万历读完“感到怅惘”，但仍然没有行动。</p>
+
+  <div class="quote quote--plain">
+    <p>“上下否鬲，中外睽携，自古国家未有如此而能久安长治者。”</p>
+    <cite>申时行致友人书，见《万历十五年》第二章</cite>
+  </div>
+
+  <div class="kicker">一句话：<b>他是这个系统里最称职的司机，但车的方向不由他定。</b></div>
+</section>
+
+<!-- ========== 05 祖宗 ========== -->
+<section class="chapter wrap" id="ch5">
+  <div class="chapter__head">
+    <div class="chapter__num">05</div>
+    <div>
+      <h2>活着的祖宗</h2>
+      <p class="chapter__sub">当皇帝成为一种礼器</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 3 分钟</span><span>原书第四章</span></p>
+
+  <p class="dropcap">1583 年到 1585 年，万历四次出城谒陵。表面上是祭祖，真正的目的是查看自己的寿宫——定陵。队伍浩浩荡荡：两位太后、皇后皇妃、宦官宫女、文武百官、大汉将军、御马监勇士、京军，数千人；沿途地方官、耆老、教官在御前行礼，皇帝宣布所经地区免税一年。</p>
+
+  <p>两年半四次，廷臣已经觉得过于频繁。于是阻挠接踵而来：边镇报告蒙古有异动，请皇帝谨慎；礼部请求缩短行程；路上有马匹惊奔，有文官误入禁地。1589 年皇帝还想再出巡，监察官立刻上书：陛下既然“火气过旺”需要罢朝休养，就更不该出城游玩。万历读完，从此再没提出巡。</p>
+
+  <p>1588 年，他最后一次去看定陵。此后三十多年，他没有走出紫禁城一步——黄仁宇说，这“创造了自古至今的最高纪录”。</p>
+
+  <h3>为什么“在场”如此重要</h3>
+  <p>在一个以礼仪为纽带的帝国里，皇帝的身体就是政治。他在场，秩序就在；他主持亲耕，五谷丰登就有了象征性的保证；他接受献俘，刑罚的威严才有着落；他出席经筵，圣贤之道才被确认。反过来说，<strong>他不出场，仪式就失去了意义</strong>——这也是他唯一能用的武器。</p>
+
+  <p>“活着的祖宗”是一个残酷的比喻：他活着，却已经被供进制度的牌位。他的个人喜好、情感、判断，都必须被清空，才能代表天命。他越是像一个神主牌，文官集团越满意；他越是想做一个人，系统越排斥他。</p>
+
+  <p>这也是全书最悲凉的地方：万历并不是一个昏君。他聪明、敏感、受过最好的教育，也曾想励精图治。但他发现自己无论怎么做，都只是在扮演一个角色。于是他选择“罢工”——不是辞职，而是让这个角色空转。</p>
+
+  <div class="note">
+    <span class="note__label">注意</span>
+    <p>“怠政”不等于“无政府”。皇帝不批奏本，文官系统照旧运转：会试、殿试、考核、抽签授官都在继续，日常事务由司礼监秉笔太监代批。真正被搁置的，是所有需要<strong>决断</strong>的事——立储、补官、军事、财政改革。</p>
+  </div>
+
+  <div class="kicker">一句话：<b>皇帝越像神主牌，帝国越找不到真正做主的人。</b></div>
+</section>
+
+<!-- ========== 06 海瑞 ========== -->
+<section class="chapter wrap" id="ch6">
+  <div class="chapter__head">
+    <div class="chapter__num">06</div>
+    <div>
+      <h2>海瑞：一把不肯弯的尺</h2>
+      <p class="chapter__sub">个人道德之长，补不了组织技术之短</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 4 分钟</span><span>原书第五章</span></p>
+
+  <aside class="pcard">
+    <div class="pcard__name"><b>海瑞</b><span>字汝贤 · 号刚峰</span></div>
+    <div class="pcard__rows">
+      <div class="pcard__row"><i>生卒</i>1514 — 1587</div>
+      <div class="pcard__row"><i>出身</i>举人（非进士）</div>
+      <div class="pcard__row"><i>最高官</i>南京右都御史（二品）</div>
+      <div class="pcard__row"><i>遗产</i>白银十余两，不足殓葬</div>
+    </div>
+  </aside>
+
+  <p class="dropcap">1587 年 11 月 13 日，南京都察院右都御史海瑞在任所去世。他官至二品，死后留下的白银只有十余两，不够办丧事。同僚凑钱，才把他安葬。</p>
+
+  <p>海瑞的信条简单到近乎可怕：<strong>法律必须按最高标准执行，一分不能少；官员的俸禄再低，也必须毫无怨言地接受。</strong>他用自己的生活证明了后半句——菜蔬是衙后自己种的，给母亲做寿买了两斤肉，竟成了总督胡宗宪向人传播的“特别消息”。</p>
+
+  <h3>淳安知县：不接待，也不怕</h3>
+  <p>他第一次出名，是在浙江淳安当知县。淳安是往来三省的孔道，驿站供应全由地方承担；过往官员及其随从的吃住车马，都是百姓的额外负担。海瑞严厉而巧妙地拒绝了这种勒索。</p>
+
+  <p>最著名的两件事：胡宗宪的儿子路过淳安，作威作福、凌辱驿丞，海瑞把他拘捕，没收所带现银，还公文报告总督：此人必是假冒，因为总督清廉，不会有这样的儿子，也不会有这么多金银。另一件是钦差鄢懋卿南下清理盐法，事先发通令标榜俭朴；海瑞把通令原文抄进禀帖，再附上沿途“每席费银三四百两、溺器亦以银为之”的实况，要求钦差摒弃奢华。鄢懋卿读后，绕道而行。</p>
+
+  <h3>1565：一封骂皇帝的奏疏</h3>
+  <p>嘉靖皇帝在位四十年，长居西苑，炼丹求长生，不见朝臣。海瑞上疏，直斥皇帝虚荣、残忍、自私、多疑和愚蠢，说官吏贪污、役重税多、宫廷浪费、盗匪滋炽，皇帝本人都应负责；又说长生不可求，方士之说不过是“系风捕影”。</p>
+
+  <p>这不是普通的谏诤。往常的批评只针对某一项政策，而这封奏疏否定的是皇帝的一生。海瑞事先买好棺材，诀别家人，遣散仆从。嘉靖读后把奏折摔在地上，喊“抓住这个人，不要让他跑了”；宦官说，此人素有痴名，已买好棺材等死。皇帝沉默良久，又把奏本捡起来，一读再读。</p>
+
+  <p>他没有杀海瑞，只把奏章留中。几个月后海瑞还是被下狱，刑部拟以“子骂父”绞刑，皇帝没有批复。1567 年隆庆登极，海瑞出狱，名声已经天下皆知。</p>
+
+  <h3>应天巡抚：八个月的理想国</h3>
+  <p>1569 年，海瑞出任南直隶巡抚，驻苏州。这是全国最富庶也最难治的地区。他到任后，地方官纷纷请求调离，缙绅把朱漆大门改漆黑色，驻苏州的宦官把轿夫从八人减到四人。</p>
+
+  <p>他公布“督抚条约”三十六款：男子限期成婚，寡妇改嫁，禁止溺婴；巡抚出巡，府县官不得出城迎接；伙食标准每天纹银二钱至三钱。最要命的是，他干预田产：大量接受退田申诉，强迫徐阶家族退田，并逮捕徐阶的弟弟。徐阶对他有救命之恩——当年正是徐阶压下了刑部的绞刑意见。</p>
+
+  <p>问题在于，他没有机构、没有调查、没有统一裁判标准，只靠个人判断。每天收到三四千件禀帖，牵涉面越来越广。不久，给事中戴凤翔参劾他“但凭一己的冲动随意对百姓的产业作出判决”，甚至暗示他妻妾之死有隐情。吏部的评语是“志大才疏”。1570 年春，海瑞被迫辞职，闲居十五年。</p>
+
+  <p>他曾经向张居正求助，希望这位同样讨厌江南地主的首辅主持公道。张居正的回信客气而冷淡：江南“三尺之法不行”已久，你突然拿绳墨去矫正，当地人当然受不了；舆论沸腾，听者惶惑；我虽在庙堂，却不能为朝廷奖励奉法之臣、压制浮议，“有深愧焉”。翻译过来就是：<strong>我同情你，但我不会帮你。</strong>张居正很清楚，海瑞的做法会把整个江南的官僚与士绅推向对立面，而这正是改革最不需要的。</p>
+
+  <p>他判案的原则，今天读来仍然刺目：</p>
+
+  <div class="quote">
+    <p>“凡讼之可疑者，与其屈兄，宁屈其弟；与其屈叔伯，宁屈其侄。与其屈贫民，宁屈富民；与其屈愚直，宁屈刁顽。”</p>
+    <cite>《海瑞集》，转引自《万历十五年》第五章</cite>
+  </div>
+
+  <p>这不是糊涂，而是用伦理填补法律的空白：既然没有可依循的规则，就只能按尊卑、贫富、愚顽的“情理”来裁量。海瑞的悲剧不是他太坏，而是他太相信这套伦理可以支撑一个司法系统。</p>
+
+  <div class="quote quote--plain">
+    <p>“个人道德之长，仍不能补救组织和技术之短。”</p>
+    <cite>《万历十五年》第五章</cite>
+  </div>
+
+  <div class="kicker">一句话：<b>他是帝国道德标准的活标本，也因此无法成为可复制的官员。</b></div>
+</section>
+
+<!-- ========== 07 戚继光 ========== -->
+<section class="chapter wrap" id="ch7">
+  <div class="chapter__head">
+    <div class="chapter__num">07</div>
+    <div>
+      <h2>戚继光：在文官的缝隙里练兵</h2>
+      <p class="chapter__sub">一个名将需要怎样的政治条件</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 4 分钟</span><span>原书第六章</span></p>
+
+  <aside class="pcard">
+    <div class="pcard__name"><b>戚继光</b><span>字元敬 · 号南塘</span></div>
+    <div class="pcard__rows">
+      <div class="pcard__row"><i>生卒</i>1528 — 1588</div>
+      <div class="pcard__row"><i>代表作</i>《纪效新书》《练兵实纪》</div>
+      <div class="pcard__row"><i>成名</i>浙江抗倭，戚家军</div>
+      <div class="pcard__row"><i>结局</i>罢官，贫病而卒</div>
+    </div>
+  </aside>
+
+  <p class="dropcap">1588 年 1 月 17 日，戚继光在贫病中去世。三个月前，一位监察御史建议起用这位被罢免的将领，万历很不高兴，罚了提议者三个月俸禄。原因很简单：戚继光和张居正的关系太密切。</p>
+
+  <p>他是本朝最有才能的将领，也是最好的组织者、工程师和后勤经理。但他面对的是一个已经烂到根子的军事系统。</p>
+
+  <h3>烂在哪里</h3>
+  <p>本朝的常备军由“军户”提供，每户出丁男一人，世代相因。一百多年后，卫所土地被抵押、出卖，兵员大量逃亡；退化最严重的卫所，实际兵员只有编制的百分之二到三。有限的士兵还常被军官当作劳工和仆役。</p>
+
+  <p>补给同样分散：军队粮饷由地方政府按定额分别运送，互不统属，也没有哪个机构负责补足缺额。装备更是如此——最好的工匠集中在皇城，为禁军制造精美甲胄；普通野战军穿的是衬小铁片的棉袄，甚至是纸甲；武器由各府县作为赋税制造缴送，规格不一、质量参差。</p>
+
+  <p>与此相配的，是重文轻武的制度：将领多由世袭产生，武举考试重在刀马，文官主持的笔试只要求粗通文字；总督、巡抚、兵备道层层节制，人事、补给、交通全由文官掌握。这样的设计，重点从来不是对外作战，而是<strong>防止武将坐大</strong>。</p>
+
+  <h3>戚继光的解法：在缝隙里做到极致</h3>
+  <p>他到浙江后，不再依赖卫所兵，而是重新募兵：定月饷、立编制、统一武器、颁旗帜金鼓，用“连坐法”把一队一哨绑成生死共同体——一人退却，一人斩首；全队退却，队长斩首。这支军队后来被称为“戚家军”。</p>
+
+  <p>战术上，他针对倭寇近身搏杀的特点，创“鸳鸯阵”：十二人一组，队长居前，盾牌手遮挡，狼筅手干扰，长枪手刺杀，短兵手近战，火兵负责后勤。长短相配、攻守相兼，把单兵勇武变成了可训练、可复制的协同。</p>
+
+  <p>调到蓟镇后，他又修空心敌台、练车步骑协同，把防御工事和机动兵力结合起来。他的两本兵书，本质上不是兵法，而是<strong>操作手册</strong>：怎么招兵、怎么发饷、怎么排队、怎么传令、怎么问责。</p>
+
+  <h3>但他必须依附政治</h3>
+  <p>戚继光很清楚：没有谭纶、张居正的支持，他拿不到粮饷、拿不到授权、也压不住文官的掣肘。他不挑战“以文制武”的体制，只在体制允许的范围内把事情做到最好。这是一种高度现实主义的智慧，也是他无法根治问题的原因。</p>
+
+  <p>张居正一死，他先被调往广东，1585 年被罢官。清算张居正的人说：戚继光是伏在宫门外的一头猛兽，只听张居正的操纵，别人无法节制。张居正和戚继光没有造反的证据，却有造反的能力——这就够了。</p>
+
+  <p>他死的那一年，西班牙的无敌舰队整备出征英国。黄仁宇写道：</p>
+
+  <div class="quote">
+    <p>“将星西陨之际，我们古老的帝国业已失去重整军备的最好良机。”</p>
+    <cite>《万历十五年》第六章</cite>
+  </div>
+
+  <p>三十年后，本朝官兵与努尔哈赤的部队交锋，缺乏的正是戚继光当年那套东西：统一编制、可靠补给、标准化装备、可复制的训练。</p>
+
+  <div class="kicker">一句话：<b>他能赢下每一场能打的仗，却赢不了那场“谁来管军队”的政治仗。</b></div>
+</section>
+
+<!-- ========== 08 李贽 ========== -->
+<section class="chapter wrap" id="ch8">
+  <div class="chapter__head">
+    <div class="chapter__num">08</div>
+    <div>
+      <h2>李贽：一个提前醒来的梦</h2>
+      <p class="chapter__sub">当思想开始拆自己的地基</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 4 分钟</span><span>原书第七章</span></p>
+
+  <aside class="pcard">
+    <div class="pcard__name"><b>李贽</b><span>号卓吾 · 又号温陵居士</span></div>
+    <div class="pcard__rows">
+      <div class="pcard__row"><i>生卒</i>1527 — 1602</div>
+      <div class="pcard__row"><i>出身</i>泉州商人家庭，举人</div>
+      <div class="pcard__row"><i>代表作</i>《焚书》《藏书》</div>
+      <div class="pcard__row"><i>结局</i>狱中自刎</div>
+    </div>
+  </aside>
+
+  <p class="dropcap">1602 年，七十六岁的李贽在狱中用剃刀割喉。侍者问他：“和尚痛否？”他已不能出声，用手指在侍者掌心写字：“不痛。”又问：“和尚何自割？”答：“七十老翁何所求！”</p>
+
+  <p>两天后他才死去。有人说他是不食而死，但无论哪种说法，这个结局都像他一生思想的注脚：他看见了问题，却找不到出路。</p>
+
+  <h3>他到底在反抗什么</h3>
+  <p>李贽不是革命者。他做过知府，靠朋友接济生活，从不觉得这有什么不妥；他批判地主官僚朋友，也只针对个人品德，从不谈经济立场。但他提出了一个让整个士大夫阶层不舒服的问题：</p>
+
+  <p><strong>为什么每个人都要把自己的私心说成公义？</strong></p>
+
+  <p>他说“穿衣吃饭，即是人伦物理”——吃饭穿衣就是人伦的根本，不需要再往上套一层崇高的道德外衣。他又说，做官的目的本来就是名利，承认这一点，比打着“为国为民”的幌子更诚实。这在今天听来平常，在当时却等于抽掉了儒家“义利之辨”的地基。</p>
+
+  <p>他的方法也危险：<mark class="key">每个人都可以根据自己的良知解释经典</mark>。这和王阳明“致良知”的精神一脉相承，却走得更远。如果人人都能凭良心判断是非，那么谁来保证经典解释的统一？而经典解释的统一，正是文官集团唯一的黏合剂。</p>
+
+  <h3>与耿定向的论战</h3>
+  <p>李贽在湖广黄安住在耿家，与耿定向、耿定理兄弟论学。耿定理与他性情相近，1584 年去世；耿定向则与他彻底闹翻。耿定向批评他“未信先横”——还没弄明白，就先拿自己的心当标准；李贽反击耿定向虚伪，说他满口道德，行事却与常人无异。</p>
+
+  <p>这场论战表面是个人恩怨，实质是思想史的分岔：朱熹的“理学”要求格物穷理，从外物中求天理；王阳明的“心学”认为天理就在心中，靠良知直接判断。心学发展到泰州学派，越来越强调个人体验，李贽就是这条路的极端。</p>
+
+  <p>黄仁宇的判断是：李贽的学说<strong>破坏性强而建设性弱</strong>。他没有能力创造一套新思想去代替正统，因为当时的社会不具备接受改造的条件——没有新的经济结构、没有新的阶级、没有新的传播技术。他只能做一个“拆房子的人”，却找不到盖新房子的材料。</p>
+
+  <h3>为什么必须抓他</h3>
+  <p>1602 年，礼科给事中张问达参劾李贽“邪说惑众”，说后生小子喜欢他的猖狂放肆，相率煽惑，甚至“明劫人财，强搂人妇”；又说因为他妄言欺世，佛教流行，儒学被排挤。万历批示：锦衣卫捉拿治罪，著作一律销毁。</p>
+
+  <p>讽刺的是，皇帝自己就常给佛寺捐钱、派宦官进香，大赦诏书里也满是佛家语气；利玛窦此时正在北京传教，一些士大夫甚至后来受洗。真正让李贽致命的，不是“异端”，而是他让<strong>正统失去了客观标准</strong>。</p>
+
+  <p>他的书取名《焚书》《藏书》：前者自知早晚要被烧掉，后者自知不合时宜、只能藏之名山。他对自己命运的预判，准确得令人心寒。</p>
+
+  <div class="kicker">一句话：<b>他看见了旧屋子的裂缝，却没有材料盖新屋子。</b></div>
+</section>
+
+<!-- ========== 09 终章 ========== -->
+<section class="chapter wrap" id="ch9">
+  <div class="chapter__head">
+    <div class="chapter__num">09</div>
+    <div>
+      <h2>一部失败的总记录</h2>
+      <p class="chapter__sub">七种解法，同一套规则</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 3 分钟</span><span>全书结论</span></p>
+
+  <p class="dropcap">七个人，七种解法：皇帝用怠工，首辅用调和，改革者用强权，清官用道德，将军用技术，思想家用心性。全部失败。</p>
+
+  <p>不是因为他们无能。张居正精明强干，申时行洞察人心，海瑞清廉刚直，戚继光才华横溢，李贽真诚深刻，万历也不是庸主。他们失败，是因为<strong>他们都在同一套规则里解题</strong>：以道德代替法律，以礼仪代替行政，以人事代替组织。</p>
+
+  <h3>制度的三处硬伤</h3>
+  <p><strong>其一，财政。</strong>税收定额化、分散化，中央无法随经济变化调整；官员俸禄低到不合实际，只能靠“常例”、火耗、馈赠生活。财政不透明，腐败就不是个人品德问题，而是制度性的生存策略。</p>
+
+  <p><strong>其二，组织。</strong>两万文官管理上亿农民，通信靠驿站，统计靠估计，考核只能看“地方安不安静、税收欠不欠”。中央对边远县份的真实情况几乎无知，只能“以责任二字为交代”——出了事，归罪下级。</p>
+
+  <p><strong>其三，法律。</strong>没有独立的司法系统，所有争端最终都要翻译成善恶、君子小人。道德可以裁决人品，却不能裁决事实；一旦事实无法裁决，就只能靠权力和派系。</p>
+
+  <p>三者叠加，形成一个闭环：<strong>技术问题道德化 → 道德问题政治化 → 政治问题人身化 → 党争</strong>。东林党的兴起、三案之争、明末的全面崩溃，都在这条链条上。</p>
+
+  <div class="quote">
+    <p>“当一个人口众多的国家，各人行动全凭儒家简单粗浅而又无法固定的原则所限制，而法律又缺乏创造性，则其社会发展的程度，必然受到限制。即便是宗旨善良，也不能补助技术之不及。”</p>
+    <cite>《万历十五年》第七章末</cite>
+  </div>
+
+  <p>书的最后一句是：“万历丁亥年的年鉴，是为历史上一部失败的总记录。”这不是对某个人的判决，而是对一个系统的不起诉状。</p>
+
+  <h3>为什么今天还值得读</h3>
+  <p>因为它写的不是明朝，而是所有“大组织”的共同难题：当考核指标替代了真实目标，当道德话语替代了事实讨论，当“稳定”替代了“解决问题”，系统会怎样？黄仁宇给的答案不激烈，但很坚硬：<strong>没有技术条件的支撑，善意也会变成灾难。</strong></p>
+
+  <p>“大历史观”也不是一句空话，它有一套可操作的动作：把时间尺度拉长到百年以上；把注意力从人物动机移到财政、交通、通信、组织；把“谁对谁错”换成“在当时条件下，哪种做法可行”。这样看历史，不是为了替谁开脱，而是为了辨认<strong>结构的边界</strong>——一个人、一代人，究竟能在多大的范围内改变事情。</p>
+
+  <p>他也提醒我们，评价历史人物时，不要只问“他是好人还是坏人”，还要问：<strong>在他所处的结构里，他有多少可选项？</strong>这就是“大历史观”最实用的一面。</p>
+
+  <div class="note note--dark">
+    <span class="note__label">三句话记住这本书</span>
+    <p>一、一个系统若只用道德做黏合剂，最后连道德也会变成党争的武器。<br>
+    二、改革若只靠强人而不改制度，人一死，事就废。<br>
+    三、判断历史，不只看谁对谁错，还要看当时有没有“做对”的技术条件。</p>
+  </div>
+</section>
+
+<!-- ========== 附录 ========== -->
+<section class="chapter wrap" id="appendix">
+  <div class="chapter__head">
+    <div class="chapter__num">附</div>
+    <div>
+      <h2>速查：时间线、人物与金句</h2>
+      <p class="chapter__sub">读完之后，带走这一页</p>
+    </div>
+  </div>
+  <p class="chapter__meta"><span>约 3 分钟</span><span>可跳过</span></p>
+
+  <h3>关键时间线</h3>
+  <ul class="timeline">
+    <li><div class="yr">1572</div><div class="ev"><b>万历即位，张居正任首辅</b><span>九岁登极；高拱被逐，冯保掌司礼监。</span></div></li>
+    <li><div class="yr">1573</div><div class="ev"><b>考成法推行</b><span>以账簿考核官员，欠税、盗匪限期办结。</span></div></li>
+    <li><div class="yr">1577</div><div class="ev"><b>张居正“夺情”</b><span>父丧不守制，反对者遭廷杖、削籍、充军。</span></div></li>
+    <li><div class="yr">1580</div><div class="ev"><b>清丈全国田亩</b><span>为财政数字化铺路，次年推行一条鞭法。</span></div></li>
+    <li><div class="yr">1582</div><div class="ev"><b>张居正去世</b><span>皇长子常洛出生；半年后风向逆转。</span></div></li>
+    <li><div class="yr">1583</div><div class="ev"><b>冯保被逐，申时行任首辅</b><span>万历四次谒陵，查看自己的定陵。</span></div></li>
+    <li><div class="yr">1584</div><div class="ev"><b>抄没张居正家</b><span>长子自缢；张氏子弟流放。</span></div></li>
+    <li><div class="yr">1587</div><div class="ev"><b>万历十五年</b><span>午朝讹传；海瑞去世；殿试题目“无为而治”。</span></div></li>
+    <li><div class="yr">1588</div><div class="ev"><b>戚继光去世</b><span>西班牙无敌舰队出征英国；万历最后一次看定陵。</span></div></li>
+    <li><div class="yr">1591</div><div class="ev"><b>申时行致仕</b><span>立储之争与“揭帖”风波。</span></div></li>
+    <li><div class="yr">1601</div><div class="ev"><b>常洛立为太子</b><span>僵持近十年，万历以消极怠工收场。</span></div></li>
+    <li><div class="yr">1602</div><div class="ev"><b>李贽狱中自刎</b><span>著作遭禁，屡禁屡印。</span></div></li>
+    <li><div class="yr">1620</div><div class="ev"><b>万历去世</b><span>在位四十八年；二十余年后明朝灭亡。</span></div></li>
+  </ul>
+
+  <h3>人物速查</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>人物</th><th>身份</th><th>在书中的角色</th><th>结局</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="人物">万历</td><td data-label="身份">皇帝</td><td data-label="角色">被制度困住的最高权力，以怠工对抗文官</td><td data-label="结局">在位四十八年，三十年不出宫</td></tr>
+        <tr><td data-label="人物">张居正</td><td data-label="身份">元辅</td><td data-label="角色">强人改革，以私人班子推动帝国</td><td data-label="结局">死后抄家，长子自缢</td></tr>
+        <tr><td data-label="人物">申时行</td><td data-label="身份">首辅</td><td data-label="角色">调和阴阳的和事佬，洞察系统真相</td><td data-label="结局">1591 年致仕，八十大寿受皇帝存问</td></tr>
+        <tr><td data-label="人物">海瑞</td><td data-label="身份">都御史</td><td data-label="角色">道德洁癖，以最高标准执法</td><td data-label="结局">1587 年卒，遗银十余两</td></tr>
+        <tr><td data-label="人物">戚继光</td><td data-label="身份">总兵</td><td data-label="角色">技术型名将，在体制缝隙中练兵</td><td data-label="结局">1588 年贫病而卒</td></tr>
+        <tr><td data-label="人物">李贽</td><td data-label="身份">思想家</td><td data-label="角色">拆解正统的思想者，承认私心的正当性</td><td data-label="结局">1602 年狱中自刎</td></tr>
+        <tr><td data-label="人物">冯保</td><td data-label="身份">司礼监太监</td><td data-label="角色">内廷权力的化身，张居正的盟友</td><td data-label="结局">1583 年被逐，软禁南京</td></tr>
+        <tr><td data-label="人物">郑贵妃</td><td data-label="身份">皇贵妃</td><td data-label="角色">万历的挚爱，立储风波的焦点</td><td data-label="结局">万历死后独居冷宫十年</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>六句原文</h3>
+  <div class="quotes">
+    <div class="qcard"><p>“在历史上，万历十五年实为平平淡淡的一年。”</p><cite>第一章</cite></div>
+    <div class="qcard"><p>“朝廷上的政事千头万绪，而其要点则不出于礼仪和人事两项。”</p><cite>第一章</cite></div>
+    <div class="qcard"><p>“不肖者犹知忌惮，而贤者有所依归。”</p><cite>第二章 · 申时行</cite></div>
+    <div class="qcard"><p>“个人道德之长，仍不能补救组织和技术之短。”</p><cite>第五章</cite></div>
+    <div class="qcard"><p>“将星西陨之际，我们古老的帝国业已失去重整军备的最好良机。”</p><cite>第六章</cite></div>
+    <div class="qcard"><p>“万历丁亥年的年鉴，是为历史上一部失败的总记录。”</p><cite>第七章末</cite></div>
+  </div>
+
+  <h3>三个常见误读</h3>
+  <div class="note">
+    <span class="note__label">读完之后，避免这三种简化</span>
+    <p><strong>一、把它当宫廷八卦。</strong>立储、争宠、抄家确实好看，但黄仁宇真正写的是制度：为什么皇帝不能按自己的意愿立太子？因为他的权力来自文官集团对“纲常”的共同承认，一旦他破坏这条共识，权威本身就会受损。</p>
+    <p><strong>二、把它当道德批判。</strong>书里没有纯粹的好人或坏人。张居正专权却也办事，申时行调和却也拖延，海瑞清廉却也误事。作者的兴趣不在褒贬，而在解释：为什么好人也会把事情办坏。</p>
+    <p><strong>三、把它当“明朝亡于万历”的简单因果。</strong>万历的怠政确实伤害了帝国，但黄仁宇更强调的是长时段的结构：财政、组织、法律、技术。换一个勤政的皇帝，这套系统仍然会在别处出问题。</p>
+  </div>
+
+  <h3>如果还想往下读</h3>
+  <p>原书七章，约二十万字，细节远比这份精读丰富：经筵的完整流程、张居正抄家的账簿、戚继光的阵法图、李贽与耿定向往复的信件，都值得慢读。若想继续了解“大历史观”，可以接着读黄仁宇的《中国大历史》《赫逊河畔谈中国历史》；若对制度细节感兴趣，可参看《明史》相关列传与《万历野获编》。</p>
+</section>
+
+</main>
+
+<!-- ========== 结尾 ========== -->
+<div class="outro">
+  <div class="wrap">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <div class="finseal" aria-hidden="true">读毕<span>1587</span></div>
+      <p style="font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--muted);margin-bottom:22px">THE END · 1587</p>
+      <p style="font-size:22px;line-height:1.9;margin:0 0 18px">表面上是四海升平，无事可记；<br>实际上，一个帝国已经走到了它的尽头。</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.9">读到这里，大约过去了 30 分钟。<br>如果只记住一件事，那就记住：<strong>道德可以塑造人，但不能代替制度。</strong></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>关于这份精读</b>　本文依据黄仁宇《万历十五年》（中华书局修订版）整理，是对原书的浓缩、重组与解读，不是原文替代品。文中引文均为简短摘录，用于评论与说明；完整论述请阅读原书。</p>
+    <p class="fine">结构说明：为便于理解，正文顺序在原书基础上作了调整（张居正先于申时行），并补充了少量背景解释；所有史实与引文均以原书为准。页面为单文件离线网页，可直接转发、打印或部署到任意静态站点。</p>
+    <p class="fine">阅读时间按中文精读约每分钟 430 字估算，实际因阅读习惯而异。</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V5M6 11l6-6 6 6"></path></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var doc = document;
+  var root = doc.documentElement;
+  var bar = doc.getElementById('progressBar');
+  var topbar = doc.getElementById('topbar');
+  var remain = doc.getElementById('remain');
+  var toTop = doc.getElementById('toTop');
+  var navLinks = Array.prototype.slice.call(doc.querySelectorAll('#nav a, #rail a'));
+  var sections = [];
+  navLinks.forEach(function(a){
+    var s = doc.querySelector(a.getAttribute('href'));
+    if (s && sections.indexOf(s) < 0) { sections.push(s); }
+  });
+  var main = doc.getElementById('main');
+
+  /* ---------- 阅读时长估算 ---------- */
+  var SPEED = 430; // 字 / 分钟（中文精读）
+  var text = (main ? main.innerText : '') + ' ';
+  var chars = text.replace(/\s/g,'').length;
+  var totalMin = Math.max(1, Math.round(chars / SPEED));
+  var coverMeta = doc.getElementById('coverMeta');
+  if (coverMeta) {
+    coverMeta.textContent = '全文约 ' + (Math.round(chars/100)/10) + ' 千字 · 约 ' + totalMin + ' 分钟';
+  }
+
+  function update(){
+    var h = doc.documentElement;
+    var top = window.pageYOffset || h.scrollTop;
+    var height = h.scrollHeight - window.innerHeight;
+    var p = height > 0 ? Math.min(1, Math.max(0, top / height)) : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+
+    if (top > 180) { topbar.classList.add('is-visible'); }
+    else { topbar.classList.remove('is-visible'); }
+
+    if (top > 700) { toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+
+    var left = Math.max(0, Math.round(totalMin * (1 - p)));
+    remain.textContent = p >= 0.995 ? '已读完' : '约剩 ' + left + ' 分钟';
+
+    /* 当前章节 */
+    var active = 0;
+    for (var i = 0; i < sections.length; i++){
+      var s = sections[i];
+      if (s && s.getBoundingClientRect().top <= 140) { active = i; }
+    }
+    var activeEl = sections[active];
+    navLinks.forEach(function(a){
+      var target = doc.querySelector(a.getAttribute('href'));
+      if (target === activeEl) { a.classList.add('active'); }
+      else { a.classList.remove('active'); }
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      window.requestAnimationFrame(function(){ update(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+
+  /* ---------- 日间 / 夜间 ---------- */
+  var themeBtn = doc.getElementById('themeBtn');
+  var themeIcon = doc.getElementById('themeIcon');
+  var sunPath = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>';
+  var moonPath = '<path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z"/>';
+
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    themeIcon.innerHTML = (t === 'night') ? moonPath : sunPath;
+    try { localStorage.setItem('wanli-theme', t); } catch(e){}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('wanli-theme'); } catch(e){}
+  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    saved = 'night';
+  }
+  setTheme(saved === 'night' ? 'night' : 'day');
+
+  themeBtn.addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'night' ? 'day' : 'night');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+})();
+</script>
+
+
+</body></html>

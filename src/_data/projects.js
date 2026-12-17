@@ -10,6 +10,13 @@
 //   cover       可选：封面图，放在 public/covers/ 下，写 /covers/xxx.jpg
 const raw = [
   {
+    slug: 'wan-li-shi-wu-nian',
+    title: '万历十五年 · 30 分钟精读',
+    description: '公元 1587 年，四海升平，没有大事发生；但正是在这平淡的一年，一个帝国露出了全部的裂缝。黄仁宇「大历史观」的入门导读。',
+    tags: ['电子书', '历史'],
+    date: '2026-12',
+  },
+  {
     slug: 'ke-xue-huang-jin-shi-dai',
     title: '科学：一个新的黄金时代 · 速读版',
     description: '白宫科技政策办公室报告速读版：8 分钟读懂 90 页《科学：一个新的黄金时代》的核心论点与改革清单。',
