@@ -1,3 +1,33 @@
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// 封面在 public/covers/ 下的多尺寸命名规则（由 scripts/make-cover.mjs 生成）：
+//   <slug>.jpg / <slug>.webp           1280×720
+//   <slug>-800.jpg / <slug>-800.webp   800×450
+//   <slug>-480.jpg / <slug>-480.webp   480×270
+const PUBLIC_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../../public');
+const COVER_WIDTHS = [480, 800, 1280];
+// 与 global.css 的卡片网格断点对应：手机单列、平板双列、桌面三列（卡片约 342px 宽）
+const COVER_SIZES =
+  '(max-width: 640px) calc(100vw - 32px), (max-width: 696px) calc(100vw - 48px), (max-width: 1034px) calc(50vw - 38px), 342px';
+
+function coverFields(cover) {
+  if (!cover) return {};
+  const base = cover.replace(/\.[^./]+$/, '');
+  const file = (width, ext) => `${base}${width === 1280 ? '' : `-${width}`}.${ext}`;
+  const srcset = (ext) => {
+    const items = COVER_WIDTHS.filter((w) => existsSync(join(PUBLIC_DIR, file(w, ext)))).map(
+      (w) => `${file(w, ext)} ${w}w`,
+    );
+    return items.length > 1 ? items.join(', ') : '';
+  };
+  const jpg = srcset('jpg');
+  if (!jpg) return {}; // 只有单张图时退回普通 img
+  const webp = srcset('webp');
+  return { coverSizes: COVER_SIZES, coverJpgSrcset: jpg, coverWebpSrcset: webp };
+}
+
 // 每新增一个网页作品：把文件夹放进 public/projects/<slug>/（入口是 index.html），
 // 然后在下面的 raw 数组里加一条记录。卡片会自动按日期从新到旧排序。
 //
@@ -8,7 +38,8 @@
 //   tags        标签，首页的筛选按钮由它们自动生成
 //   date        形如 2026-12，用于卡片角标和排序
 //   cover       封面图，放在 public/covers/ 下，写 /covers/xxx.jpg
-//               可用 `node scripts/make-cover.mjs` 自动截取文章首屏生成；不写则用色块+序号
+//               用 `node scripts/make-cover.mjs` 自动生成时还会输出 800/480 宽的 jpg 与 webp，
+//               卡片会自动用上 srcset，按屏幕分辨率和像素密度选图；不写则用色块+序号
 const raw = [
   {
     slug: 'wan-li-shi-wu-nian',
@@ -49,6 +80,7 @@ const sorted = [...raw].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? 
 // 自动补上模板要用的字段，模板里直接取就行。
 export default sorted.map((project, index) => ({
   ...project,
+  ...coverFields(project.cover),
   href: `/projects/${project.slug}/`,
   num: String(index + 1).padStart(2, '0'),
   tint: `tint-${index % 3}`,

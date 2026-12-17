@@ -1,9 +1,14 @@
-// 为文章生成卡片封面：截取文章页面首屏，输出 public/covers/<slug>.jpg
+// 为文章生成卡片封面：截取文章页面首屏，输出多尺寸、多格式的封面到 public/covers/
 //
 // 用法（先确保本地预览已启动：npm run dev）：
 //   node scripts/make-cover.mjs                # 生成所有缺少封面的文章
 //   node scripts/make-cover.mjs --all          # 重新生成全部文章的封面
 //   node scripts/make-cover.mjs wan-li-shi-wu-nian da-li-yi   # 只生成指定 slug
+//
+// 每个 slug 会生成 6 个文件（16:9 比例）：
+//   <slug>.jpg / <slug>-800.jpg / <slug>-480.jpg      —— 1280 / 800 / 480 宽，兜底格式
+//   <slug>.webp / <slug>-800.webp / <slug>-480.webp   —— 同尺寸，现代浏览器优先用，体积更小
+// 卡片里通过 srcset + sizes 按屏幕宽度和像素密度自动挑选最合适的一张。
 //
 // 依赖本机的 Edge 或 Chrome（不需要安装任何 npm 包）。
 // 也可以用环境变量 BROWSER 指定浏览器可执行文件路径。
@@ -18,9 +23,11 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT || 9333);
 const BASE_URL = process.env.SITE_URL || 'http://localhost:8080';
-const WIDTH = 960;
-const HEIGHT = 540;
-const QUALITY = 82;
+const VIEW_WIDTH = 1280;
+const VIEW_HEIGHT = 720;
+const WIDTHS = [1280, 800, 480]; // 截屏基准是 1280×720，其余尺寸按比例缩小
+const JPG_QUALITY = 82;
+const WEBP_QUALITY = 80;
 
 const BROWSER_CANDIDATES = [
   process.env.BROWSER,
@@ -167,7 +174,7 @@ async function main() {
 
       await cdp.send(
         'Emulation.setDeviceMetricsOverride',
-        { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false },
+        { width: VIEW_WIDTH, height: VIEW_HEIGHT, deviceScaleFactor: 1, mobile: false },
         sessionId,
       );
       await cdp.send('Page.enable', {}, sessionId);
@@ -177,17 +184,63 @@ async function main() {
       await loaded;
       await sleep(2600); // 等字体、入场动画稳定
 
-      const shot = await cdp.send(
-        'Page.captureScreenshot',
-        { format: 'jpeg', quality: QUALITY, captureBeyondViewport: false },
+      // 有的文章首屏主视觉（hero）比 16:9 视口矮，下面会露出下一段的浅色背景。
+      // 截图前临时把 hero 撑到视口高度，让背景铺满整张 16:9 封面，避免底部出现白边。
+      await cdp.send(
+        'Runtime.evaluate',
+        {
+          expression: `(() => {
+            const el = document.querySelector('.hero, header.hero, [class*="hero"]');
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            if (r.top <= 1 && r.bottom > innerHeight * 0.55 && r.bottom < innerHeight - 4) {
+              el.style.minHeight = innerHeight + 'px';
+              return true;
+            }
+            return false;
+          })()`,
+          returnByValue: true,
+        },
         sessionId,
       );
-      const out = join(coversDir, `${slug}.jpg`);
-      writeFileSync(out, Buffer.from(shot.data, 'base64'));
-      console.log(`已生成 ${out}（${Math.round(Buffer.byteLength(shot.data, 'base64') / 1024)} KB）`);
+      await sleep(150); // 等样式重排
+
+      const written = [];
+      for (const width of WIDTHS) {
+        const suffix = width === VIEW_WIDTH ? '' : `-${width}`;
+        // 用同一张 1280×720 的画面按比例缩小，保证各尺寸构图一致且文字比二次压缩更清晰
+        const clip = {
+          x: 0,
+          y: 0,
+          width: VIEW_WIDTH,
+          height: VIEW_HEIGHT,
+          scale: width / VIEW_WIDTH,
+        };
+
+        const jpg = await cdp.send(
+          'Page.captureScreenshot',
+          { format: 'jpeg', quality: JPG_QUALITY, clip, captureBeyondViewport: false },
+          sessionId,
+        );
+        const jpgOut = join(coversDir, `${slug}${suffix}.jpg`);
+        writeFileSync(jpgOut, Buffer.from(jpg.data, 'base64'));
+        written.push(`${slug}${suffix}.jpg ${Math.round(Buffer.byteLength(jpg.data, 'base64') / 1024)}KB`);
+
+        const webp = await cdp.send(
+          'Page.captureScreenshot',
+          { format: 'webp', quality: WEBP_QUALITY, clip, captureBeyondViewport: false },
+          sessionId,
+        );
+        const webpOut = join(coversDir, `${slug}${suffix}.webp`);
+        writeFileSync(webpOut, Buffer.from(webp.data, 'base64'));
+        written.push(`${slug}${suffix}.webp ${Math.round(Buffer.byteLength(webp.data, 'base64') / 1024)}KB`);
+      }
+      console.log(`${slug}: ${written.join(' / ')}`);
 
       await cdp.send('Target.closeTarget', { targetId });
     }
+    // 先请浏览器自己退出，避免 Windows 上只杀掉启动器而留下后台进程占着端口
+    await Promise.race([cdp.send('Browser.close').catch(() => {}), sleep(1500)]);
     ws.close();
   } finally {
     child.kill();

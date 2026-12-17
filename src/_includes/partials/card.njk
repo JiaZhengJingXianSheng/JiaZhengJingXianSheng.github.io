@@ -3,7 +3,20 @@
   <a class="card-link" href="{{ project.href }}" target="_blank" rel="noopener">
     <div class="card-cover {{ project.tint }}{% if project.cover %} has-cover{% endif %}">
       {% if project.cover %}
-        <img src="{{ project.cover }}" alt="" loading="lazy" decoding="async" />
+        <picture>
+          {% if project.coverWebpSrcset %}
+            <source type="image/webp" srcset="{{ project.coverWebpSrcset }}" sizes="{{ project.coverSizes }}" />
+          {% endif %}
+          <img
+            src="{{ project.cover }}"
+            {% if project.coverJpgSrcset %}srcset="{{ project.coverJpgSrcset }}" sizes="{{ project.coverSizes }}"{% endif %}
+            width="1280"
+            height="720"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       {% else %}
         <span class="card-num" aria-hidden="true">{{ project.num }}</span>
         <span class="card-kind" aria-hidden="true">网页作品</span>

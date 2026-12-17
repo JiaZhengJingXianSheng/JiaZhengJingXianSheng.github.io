@@ -337,8 +337,12 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* 有真实封面的卡片：直接用页面首屏截图，不叠加装饰圆，只在底部压一层浅渐变 */
+/* 有真实封面的卡片：直接用页面首屏截图，不叠加装饰圆，只在底部压一层浅渐变。
+   用 16:9 固定比例跟随卡片宽度缩放，手机单列、平板双列、桌面三列都不会裁掉画面 */
 .card-cover.has-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   padding: 0;
 }
 
@@ -354,6 +358,10 @@ button:focus-visible {
   border-radius: 0;
   pointer-events: none;
   background: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.18));
+}
+
+.card-cover picture {
+  display: contents;
 }
 
 .card-cover img {
