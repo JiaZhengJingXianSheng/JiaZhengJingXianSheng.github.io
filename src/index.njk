@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{% from "partials/card.njk" import card %}
+
+<section class="wrap hero">
+  <p class="eyebrow">网页作品集</p>
+  <h1>{{ site.tagline }}</h1>
+  <p class="stat">共 <strong>{{ projects | length }}</strong> 个网页 · 点击卡片在新标签页直接打开</p>
+</section>
+
+<section class="wrap" aria-label="全部网页作品">
+  {% if tags | length > 1 %}
+  <div class="filters" role="group" aria-label="按标签筛选">
+    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+    {% for tag in tags %}
+    <button class="filter" type="button" data-filter="{{ tag }}" aria-pressed="false">{{ tag }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="grid" id="project-grid">
+    {% for project in projects %}{{ card(project) }}{% endfor %}
+  </div>
+  <p class="empty" id="empty-state" hidden>这个标签下还没有网页。</p>
+</section>
+
+<script>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#project-grid .card'));
+    var empty = document.getElementById('empty-state');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.dataset.filter || 'all';
+
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        var shown = 0;
+        cards.forEach(function (card) {
+          var cardTags = (card.dataset.tags || '').split('|');
+          var match = filter === 'all' || cardTags.indexOf(filter) !== -1;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+
+        if (empty) empty.hidden = shown !== 0;
+      });
+    });
+  })();
+</script>

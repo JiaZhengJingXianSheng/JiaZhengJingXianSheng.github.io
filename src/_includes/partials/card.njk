@@ -1,0 +1,35 @@
+{% macro card(project) %}
+<article class="card" data-tags="{{ project.tagsAttr }}">
+  <a class="card-link" href="{{ project.href }}" target="_blank" rel="noopener">
+    <div class="card-cover {{ project.tint }}">
+      {% if project.cover %}
+        <img src="{{ project.cover }}" alt="" loading="lazy" decoding="async" />
+      {% else %}
+        <span class="card-num" aria-hidden="true">{{ project.num }}</span>
+        <span class="card-kind" aria-hidden="true">网页作品</span>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <time datetime="{{ project.date }}">{{ project.dateLabel }}</time>
+        <span class="card-arrow" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M4.5 11.5 11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </div>
+      <h2 class="card-title">{{ project.title }}</h2>
+      <p class="card-desc">{{ project.description }}</p>
+      <ul class="card-tags" aria-label="标签">
+        {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+      </ul>
+    </div>
+  </a>
+</article>
+{% endmacro %}

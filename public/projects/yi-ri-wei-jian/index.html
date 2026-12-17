@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以日为鉴 · 30 分钟精华版</title>
+<meta name="description" content="《以日为鉴：衰退时代生存指南》全书精简：日本失去的三十年，是一本写满答案的人生参考书。">
+<style>
+:root{
+  --bg:#F6F2EA;
+  --bg2:#EDE6D7;
+  --ink:#1C1B18;
+  --muted:#6B6659;
+  --rule:#D8D0BF;
+  --accent:#A33327;
+  --accent2:#33544E;
+  --gold:#A8863F;
+  --serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --max:720px;
+  --wide:1040px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:2;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- progress ---------- */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:var(--accent);z-index:100;transition:width .1s linear;
+}
+
+/* ---------- side nav ---------- */
+.sidenav{
+  position:fixed;left:28px;top:50%;transform:translateY(-50%);
+  z-index:60;display:flex;flex-direction:column;gap:14px;
+}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--muted);
+  font-family:var(--sans);font-size:11px;letter-spacing:.12em;
+}
+.sidenav .dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--rule);transition:all .3s;flex:0 0 auto;
+}
+.sidenav .t{
+  opacity:0;transform:translateX(-4px);transition:all .3s;white-space:nowrap;
+}
+.sidenav a:hover .t,.sidenav a.on .t{opacity:1;transform:none;}
+.sidenav a.on .dot{background:var(--accent);width:7px;height:7px;}
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 8vw 72px;
+  overflow:hidden;
+}
+.cover::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 18%, rgba(163,51,39,.07), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 12% 88%, rgba(51,84,78,.08), transparent 70%);
+  pointer-events:none;
+}
+.cover-inner{position:relative;max-width:var(--wide);margin:0 auto;width:100%;}
+.eyebrow{
+  font-family:var(--sans);font-size:12px;letter-spacing:.34em;
+  color:var(--muted);text-transform:uppercase;margin-bottom:2.2rem;
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::after{content:"";height:1px;flex:0 0 64px;background:var(--rule);}
+.cover h1{
+  font-size:clamp(56px,10.5vw,132px);
+  line-height:1.02;
+  font-weight:600;
+  letter-spacing:.06em;
+  margin:0 0 .5rem;
+}
+.cover h1 .seal-inline{
+  display:inline-block;vertical-align:middle;
+  font-size:.17em;letter-spacing:0;
+  color:var(--accent);border:1px solid var(--accent);
+  padding:.55em .62em;margin-left:.5em;line-height:1;
+  font-weight:400;
+  transform:translateY(-.08em);
+}
+.cover .sub{
+  font-size:clamp(18px,2.4vw,26px);
+  letter-spacing:.28em;
+  color:var(--muted);
+  margin:0 0 2.6rem;
+  font-weight:400;
+}
+.cover .rule{height:1px;background:var(--rule);max-width:520px;margin-bottom:1.6rem;}
+.cover .tagline{
+  font-size:clamp(17px,1.9vw,20px);
+  line-height:1.9;max-width:22em;color:var(--ink);
+  margin:0 0 3rem;
+}
+.cover .tagline em{font-style:normal;color:var(--accent);border-bottom:1px solid rgba(163,51,39,.35);padding-bottom:1px;}
+.cover-meta{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;
+  color:var(--muted);line-height:2.1;
+}
+.cover-meta span{display:inline-block;margin-right:1.6em;}
+.cover-seal{
+  position:absolute;right:6vw;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;font-size:clamp(15px,1.6vw,19px);
+  letter-spacing:.5em;color:var(--rule);
+  font-weight:400;user-select:none;
+}
+.scroll-hint{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.scroll-hint .line{width:1px;height:42px;background:linear-gradient(to bottom,var(--rule),transparent);}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+.wrap-wide{max-width:var(--wide);margin:0 auto;padding:0 24px;}
+
+section{scroll-margin-top:40px;}
+
+.part{padding:7rem 0 2rem;}
+.part-head{position:relative;margin-bottom:3.6rem;}
+.part-num{
+  position:absolute;right:0;top:-3.5rem;
+  font-size:clamp(92px,12vw,150px);line-height:.78;
+  color:#EAE1D1;font-weight:700;z-index:0;user-select:none;
+  letter-spacing:0;
+}
+.part-head .kicker{
+  position:relative;z-index:1;
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.3em;
+  color:var(--accent);margin-bottom:1rem;
+}
+.part-head h2{
+  position:relative;z-index:1;
+  font-size:clamp(28px,4.2vw,40px);line-height:1.4;
+  font-weight:600;margin:0 0 1rem;letter-spacing:.03em;
+}
+.part-head .desc{
+  position:relative;z-index:1;
+  color:var(--muted);font-size:15.5px;line-height:1.95;max-width:30em;margin:0;
+}
+
+/* ---------- chapter ---------- */
+.chapter{margin:0 0 4.6rem;}
+.ch-label{
+  font-family:var(--sans);font-size:11px;letter-spacing:.26em;
+  color:var(--accent);margin-bottom:.9rem;
+  display:flex;align-items:center;gap:12px;
+}
+.ch-label::after{content:"";height:1px;flex:1;background:var(--rule);}
+.chapter h3{
+  font-size:clamp(22px,2.9vw,27px);line-height:1.55;
+  font-weight:600;margin:0 0 .7rem;letter-spacing:.02em;
+}
+.chapter .ch-sub{
+  color:var(--muted);font-size:14.5px;line-height:1.9;margin:0 0 2rem;
+  font-family:var(--sans);letter-spacing:.02em;
+}
+.chapter p{margin:0 0 1.5em;text-align:justify;}
+.chapter p:last-child{margin-bottom:0;}
+strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 62%,rgba(163,51,39,.16) 62%);padding:0 .06em;}
+.lead::first-letter{
+  float:left;font-size:3.3em;line-height:.86;
+  padding:.08em .12em 0 0;color:var(--accent);font-weight:600;
+}
+
+/* ---------- quote ---------- */
+blockquote{
+  margin:2.6rem 0;padding:0;
+  font-size:clamp(18px,2.2vw,21px);line-height:1.95;
+  color:var(--ink);position:relative;
+  padding-left:1.6rem;border-left:2px solid var(--accent);
+}
+blockquote .who{
+  display:block;margin-top:.8rem;
+  font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--muted);
+}
+
+/* ---------- callout ---------- */
+.callout{
+  margin:2.4rem 0;padding:1.5rem 1.7rem;
+  background:var(--bg2);
+  border-left:3px solid var(--accent2);
+  font-size:15.5px;line-height:1.9;
+}
+.callout .t{
+  font-family:var(--sans);font-size:11px;letter-spacing:.24em;
+  color:var(--accent2);display:block;margin-bottom:.6rem;
+}
+.callout p{margin:0 0 .6em;text-align:left;}
+.callout p:last-child{margin:0;}
+
+/* ---------- stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--rule);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  margin:2.4rem 0;
+}
+.stat{background:var(--bg);padding:1.4rem 1.1rem;}
+.stat .n{
+  font-size:clamp(26px,3.6vw,34px);line-height:1.1;
+  font-weight:600;color:var(--accent);letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.stat .n small{font-size:.45em;font-weight:400;color:var(--muted);margin-left:.2em;letter-spacing:0;}
+.stat .l{
+  font-family:var(--sans);font-size:12px;line-height:1.7;color:var(--muted);
+  margin-top:.5rem;letter-spacing:.02em;
+}
+
+/* ---------- meter ---------- */
+.figcap{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--muted);
+  padding-bottom:.55rem;border-bottom:1px solid var(--rule);margin-bottom:1.2rem;
+}
+.meter{margin:1.1rem 0;}
+.meter .row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.35rem;}
+.meter .k{font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:.04em;}
+.meter .v{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;}
+.meter .track{height:6px;background:var(--bg2);position:relative;overflow:hidden;}
+.meter .fill{height:100%;background:var(--accent);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);}
+.meter .fill.alt{background:var(--accent2);}
+
+/* ---------- compare ---------- */
+.compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:2.4rem 0;
+}
+.compare > div{background:var(--bg);padding:1.5rem 1.4rem;}
+.compare h4{
+  margin:0 0 .9rem;font-size:15px;letter-spacing:.06em;font-weight:600;
+}
+.compare .col-a h4{color:var(--accent2);}
+.compare .col-b h4{color:var(--accent);}
+.compare ul{margin:0;padding-left:1.1em;font-size:14.5px;line-height:1.9;color:var(--ink);}
+.compare li{margin-bottom:.45em;}
+.compare li::marker{color:var(--rule);}
+
+/* ---------- timeline ---------- */
+.timeline{
+  border-top:1px solid var(--rule);margin:2rem 0 0;
+}
+.tl-item{
+  display:grid;grid-template-columns:96px 1fr;gap:1.6rem;
+  padding:1.15rem 0;border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+.tl-year{
+  font-size:19px;font-weight:600;letter-spacing:.02em;color:var(--accent);
+  font-variant-numeric:tabular-nums;position:relative;
+}
+.tl-year::after{
+  content:"";position:absolute;right:-.9rem;top:.75em;
+  width:5px;height:5px;border-radius:50%;background:var(--rule);
+}
+.tl-text{font-size:15px;line-height:1.85;color:var(--ink);}
+.tl-text b{font-weight:600;}
+.tl-text span{color:var(--muted);}
+
+/* ---------- lessons ---------- */
+.lessons{counter-reset:l;margin:2rem 0 0;}
+.lesson{
+  position:relative;padding:1.7rem 0 1.7rem 3.4rem;
+  border-bottom:1px solid var(--rule);
+}
+.lesson:last-child{border-bottom:none;}
+.lesson::before{
+  counter-increment:l;content:counter(l,decimal-leading-zero);
+  position:absolute;left:0;top:1.75rem;
+  font-family:var(--sans);font-size:12px;letter-spacing:.1em;
+  color:var(--accent);
+}
+.lesson h4{
+  margin:0 0 .5rem;font-size:17.5px;font-weight:600;line-height:1.6;letter-spacing:.02em;
+}
+.lesson p{margin:0;font-size:15px;line-height:1.95;color:var(--muted);text-align:justify;}
+
+/* ---------- toc ---------- */
+.toc{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  margin:3rem 0;
+}
+.toc a{
+  background:var(--bg);padding:1.5rem 1.3rem;text-decoration:none;color:var(--ink);
+  display:block;transition:background .25s;
+}
+.toc a:hover{background:var(--bg2);}
+.toc .n{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:.5rem;}
+.toc .t{font-size:15.5px;line-height:1.6;display:block;letter-spacing:.02em;}
+.toc .m{font-family:var(--sans);font-size:11px;color:var(--muted);display:block;margin-top:.5rem;letter-spacing:.06em;}
+
+/* ---------- section divider ---------- */
+.divider{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:4rem 0;color:var(--rule);
+}
+.divider::before,.divider::after{content:"";height:1px;width:56px;background:var(--rule);}
+.divider span{width:5px;height:5px;transform:rotate(45deg);background:var(--rule);}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:5rem;padding:4rem 0 5rem;
+  border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:12.5px;line-height:2;color:var(--muted);
+}
+footer h2{
+  font-family:var(--serif);font-size:16px;letter-spacing:.1em;
+  color:var(--ink);margin:0 0 1rem;font-weight:600;
+}
+footer p{margin:0 0 1em;}
+footer .note{max-width:38em;}
+footer .sign{
+  margin-top:2.5rem;font-family:var(--serif);
+  font-size:15px;color:var(--muted);opacity:.75;letter-spacing:.24em;
+}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
+.rv.in{opacity:1;transform:none;}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .sidenav{display:none;}
+}
+@media (max-width:760px){
+  body{font-size:16px;line-height:1.95;}
+  .cover{padding:88px 26px 64px;}
+  .cover-seal{display:none;}
+  .part{padding:4.6rem 0 1rem;}
+  .part-num{font-size:84px;top:-1.5rem;}
+  .toc{grid-template-columns:1fr;}
+  .compare{grid-template-columns:1fr;}
+  .tl-item{grid-template-columns:64px 1fr;gap:1rem;}
+  .tl-year{font-size:16px;}
+  .tl-year::after{display:none;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .stat{padding:1.1rem .9rem;}
+  blockquote{padding-left:1.1rem;font-size:17px;}
+  .lesson{padding-left:2.6rem;}
+  .wrap,.wrap-wide{padding:0 20px;}
+}
+
+@media print{
+  .sidenav,#progress,.scroll-hint{display:none;}
+  body{background:#fff;font-size:11pt;}
+  .part{page-break-before:always;}
+  .cover{min-height:auto;page-break-after:always;}
+  .rv{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="sidenav" aria-label="目录">
+  <a href="#p0"><span class="dot"></span><span class="t">序</span></a>
+  <a href="#p1"><span class="dot"></span><span class="t">抉择</span></a>
+  <a href="#p2"><span class="dot"></span><span class="t">代价</span></a>
+  <a href="#p3"><span class="dot"></span><span class="t">职业</span></a>
+  <a href="#p4"><span class="dot"></span><span class="t">医疗</span></a>
+  <a href="#p5"><span class="dot"></span><span class="t">出海</span></a>
+  <a href="#p6"><span class="dot"></span><span class="t">尾声</span></a>
+  <a href="#p7"><span class="dot"></span><span class="t">提炼</span></a>
+</nav>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">读书笔记 · 三十分钟精华版</div>
+    <h1>以日为鉴<span class="seal-inline">鉴</span></h1>
+    <p class="sub">衰退时代生存指南</p>
+    <div class="rule"></div>
+    <p class="tagline">日本失去的三十年，<br>是一本<em>写满答案的人生参考书</em>。<br>只是答案公布得太晚。</p>
+    <div class="cover-meta">
+      <span>分析师 Boden</span>
+      <span>开明出版社 · 2025</span><br>
+      <span>原书 12.6 万字 · 本文约 1.1 万字</span>
+      <span>阅读约 30 分钟</span>
+    </div>
+  </div>
+  <div class="cover-seal">以日为鉴 · 可知兴替</div>
+  <div class="scroll-hint">向下滚动<span class="line"></span></div>
+</header>
+
+<!-- ============ 序 ============ -->
+<section class="part" id="p0">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="kicker">序 · 为什么读日本</div>
+      <h2>它不是预测，是复盘</h2>
+      <p class="desc">这本书不讲宏观经济模型，也不预测下一个风口。它把日本泡沫破裂后的四十年，拆成一个个具体的人：找不到工作的大学生、被裁掉的银行职员、发不出工资的地方公务员、被患者告上法庭的医生、在便利店打工的博士。</p>
+    </div>
+
+    <div class="chapter">
+      <p class="lead">日本是东亚第一个从“增长型社会”走进“存量型社会”的经济体。它踩过的坑——返乡潮、考公热、学历贬值、医疗崩坏、临时工时代——二十年后几乎原样在韩国重演。所以当周期转到我们这里，它就不再是别人的历史，而是一份已经交过卷的错题本。</p>
+      <p>作者把这本书的定位说得很清楚：不是国家叙事，而是<strong>职业错题本</strong>。因为宏大的改革最终都要落到个体身上，而个体能选的从来不多——去哪座城市、读什么专业、进不进体制、要不要出海。</p>
+
+      <div class="callout">
+        <span class="t">全书的一句话内核</span>
+        <p>日本用一代人的代价，换来了社会的稳定。几乎所有“保”的政策，本质都是把代价延期，并指定某一代人付款——而在日本，那张账单最后开给了 1993 到 2003 年毕业的大学生。</p>
+      </div>
+
+      <p>下面的地图可以帮你决定读哪一段。如果只有十分钟，直接跳到<a href="#p7" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(163,51,39,.4)">最后的八条提炼</a>。</p>
+    </div>
+
+    <div class="toc">
+      <a href="#p1"><span class="n">壹</span><span class="t">失业潮下的三次抉择</span><span class="m">保就业 / 救谁 / 回不回老家 · 约 7 分钟</span></a>
+      <a href="#p2"><span class="n">贰</span><span class="t">一代人的代价</span><span class="m">冰河世代 / 学历贬值 / 硕博扩招 · 约 6 分钟</span></a>
+      <a href="#p3"><span class="n">叁</span><span class="t">职业神话的破灭</span><span class="m">考公 / 教师 / 医生 / 理工科 · 约 7 分钟</span></a>
+      <a href="#p4"><span class="n">肆</span><span class="t">医疗：从崩坏到再生</span><span class="m">控费 / 医药寒冬 / 复兴 · 约 5 分钟</span></a>
+      <a href="#p5"><span class="n">伍</span><span class="t">出海：唯一的增量</span><span class="m">日本二十年 / 中国的窗口 · 约 4 分钟</span></a>
+      <a href="#p6"><span class="n">尾</span><span class="t">一碗阳春面的两种读法</span><span class="m">同一碗面，两代人 · 约 2 分钟</span></a>
+    </div>
+
+    <div class="divider"><span></span></div>
+
+    <div class="chapter">
+      <div class="ch-label">时间线</div>
+      <h3 style="margin-bottom:1.6rem">四十年，十四个节点</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">1985</div><div class="tl-text"><b>广场协议。</b>日元升值，资金涌入地产与股市，泡沫开始充气。</div></div>
+        <div class="tl-item"><div class="tl-year">1989</div><div class="tl-text"><b>泡沫顶点。</b>景气指数 114 见顶；总和生育率跌破 1.57，触发“1.57 冲击”。</div></div>
+        <div class="tl-item"><div class="tl-year">1991</div><div class="tl-text"><b>地价崩盘。</b>东京地价半年跌逾 8%；《研究院倍增计划》启动，硕博扩招埋下伏笔。</div></div>
+        <div class="tl-item"><div class="tl-year">1993</div><div class="tl-text"><b>就业冰河期开始。</b>GDP 自 1974 年以来首次负增长，失业率从不足 2% 跳至 3%，破产企业连续两年破万家。</div></div>
+        <div class="tl-item"><div class="tl-year">1995</div><div class="tl-text"><b>考公高峰与医疗费危机。</b>公务员报考 65 万人；医疗财政支出突破 27 万亿。</div></div>
+        <div class="tl-item"><div class="tl-year">1997</div><div class="tl-text"><b>金融崩塌。</b>山一证券破产；亚洲金融危机爆发；医患纠纷开始暴涨。</div></div>
+        <div class="tl-item"><div class="tl-year">1998</div><div class="tl-text"><b>十大银行全灭。</b>64% 应届生参加公务员考试；单月破产企业 1820 家，创历史纪录。</div></div>
+        <div class="tl-item"><div class="tl-year">1999</div><div class="tl-text"><b>劳务派遣全面放开。</b>地方债务达 180 万亿日元，是十年前的 3 倍。</div></div>
+        <div class="tl-item"><div class="tl-year">2000</div><div class="tl-text"><b>超级就业冰河期。</b>平成大合并启动，3200 个乡村合并为 1700 个。</div></div>
+        <div class="tl-item"><div class="tl-year">2003</div><div class="tl-text"><b>谷底与转折。</b>大学生就业率跌至 55%；同年医疗再生改革启动。</div></div>
+        <div class="tl-item"><div class="tl-year">2005</div><div class="tl-text"><b>大学法人化。</b>“大学地震”：学费上涨，助学贷款普及。</div></div>
+        <div class="tl-item"><div class="tl-year">2006</div><div class="tl-text"><b>药剂师改革。</b>“第二医生”体系建立，为仿制药替代铺路。</div></div>
+        <div class="tl-item"><div class="tl-year">2014</div><div class="tl-text"><b>出海二十年。</b>隐形冠军 107 家；上市公司海外利润接近总利润的 60%。</div></div>
+        <div class="tl-item"><div class="tl-year">2024</div><div class="tl-text"><b>入口重开。</b>日本再提博士扩招，距上一轮扩招整整 32 年。<span>——而作者认为，这一年是中国出海的元年。</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 篇一 ============ -->
+<section class="part" id="p1">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">壹</div>
+      <div class="kicker">第一篇 · 约 7 分钟</div>
+      <h2>失业潮下的三次抉择</h2>
+      <p class="desc">泡沫破裂后，日本失业率从未超过 5.4%。这个“奇迹”是真实的，代价也是真实的。三次抉择，三个被放弃的群体。</p>
+    </div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第一章</div>
+      <h3>保就业，还是保发展？</h3>
+      <p class="ch-sub">为保就业，日本付出了怎样的代价</p>
+      <p class="lead">泡沫破裂后的第三年，日本 GDP 出现 1974 年以来首次负增长，失业率从不足 2% 跳到 3%，破产企业连续两年突破一万家。对整整一代人来说，这是他们人生第一次听到“失业”这个词——此前的二十年，工作总是唾手可得。泡沫最盛的 1989 年，企业为了招人甚至要预留“接待经费”，请应聘者吃饭，标准是一万日元一位。</p>
+      <p>但日本企业遵循终身雇佣，员工愿意共渡难关，企业也不能随意裁员。于是政府面对一个二选一：让过剩产能出清、引发大规模失业；还是不惜代价保住企业。<strong>它选了后者。</strong></p>
+      <p>做法有两条。企业端“大吃小”与“集群合并”，银行给大企业贷款去收购亏损的小企业；雇佣端修《劳务派遣法》，用“老人老办法、新人新办法”逐步降低正式员工比例。说白了：<strong>全力稳住已经有工作经验的人，基本放弃对大学生的培养。</strong></p>
+      <p>十年之后，失业率确实被压回 5% 以下。但代价分成四份，陆续到期。</p>
+
+      <div class="stats">
+        <div class="stat"><div class="n">20<small>%</small></div><div class="l">僵尸企业最高峰占企业总数比例；35 年后的今天，每 6 家仍有 1 家</div></div>
+        <div class="stat"><div class="n">6000<small>亿美元</small></div><div class="l">就业冰河期为救助企业而豁免的债务估算</div></div>
+        <div class="stat"><div class="n">−93<small>%</small></div><div class="l">1995 年股市融资额相较泡沫期的跌幅</div></div>
+        <div class="stat"><div class="n">55<small>%</small></div><div class="l">2003 年大学生就业率低点</div></div>
+      </div>
+
+      <p>第一份代价是僵尸企业。被收购的公司本来就在亏损，被大企业养着之后更是“躺平”——反正有银行兜底，为什么还要努力。第二份代价是金融体系：1994 年东京协和信用社破产拉开序幕，到 1998 年，日本十大银行全部重组，今天没有一家还叫原来的名字。</p>
+      <p>第三份代价最贵，而且无法挽回。1990 年代是全球科技转型最关键的十年——互联网、微机、移动通信、软件系统接连爆发。而日本在干什么？企业抵押给银行的资产跌得一文不值，只能卖资产还债、停止投资。1993 年全行业设备投资只剩 46 万亿日元，比 1991 年少了 30%。1994 年，以东芝为首的日资半导体企业主动放缓工艺更新；1999 年，韩国用六年超越日本成为世界第一芯片大国——<strong>此时距日本公布“电子立国”战略还不到八年</strong>。东芝，这家 80 年代号称“日本之光”的全球第一大电脑生产商，后来成了日本最大的僵尸企业。</p>
+      <p>第四份代价，落在人身上。十年间大学生就业率从 85% 掉到 55%；三年内离职率 30%（泡沫期长期低于 7%）；15% 的毕业生选择延毕，只为保住“应届生”身份；临时工比例从 19% 升到 32.4%，其中 65% 是冰河期毕业的大学生。</p>
+
+      <blockquote>
+        日本保住了岗位，但把“岗位”和“未来”做了交换。这是一次成功的稳定，也是一次失败的转型。
+      </blockquote>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第二章</div>
+      <h3>救老员工，还是救大学生？</h3>
+      <p class="ch-sub">为什么牺牲的偏偏是刚毕业的那一批</p>
+      <p class="lead">这不是一个道德问题，而是一个资产负债表问题。答案藏在日本家庭的房贷里。</p>
+      <p>泡沫巅峰时，日本家庭平均负债是年收入的 <strong>3.1 倍</strong>；银行贷款从 1985 年的 267 万亿涨到 1989 年的 410 万亿，其中大量是 30 年以上的个人住房贷款。而泡沫破裂时，这些贷款的还款周期大多还不到 20%——也就是说，一旦老员工失业，剩下八成的未偿贷款只能由银行消化。企业端和居民端同时暴雷，日本银行体系大概率“尸骨无存”。</p>
+      <p>所以政府的顺序很清楚：<strong>先稳住有房贷的人，再谈年轻人的就业。</strong>而年轻人此时还没有负债，父母又多是团块世代的有钱人，物质上不会立刻出问题——在中国，这批人后来有个新名字，叫“全职儿女”。</p>
+      <p>第一反应是“拖”。1992 到 1995 年，日本启动乡村分流，三年把近 30 万大学生送到中小城市；同时放宽大学与研究生门槛，在校大学生从 237 万涨到 310 万。两项合计，至少延缓了约 90 万人进入就业市场。</p>
+      <p>但拖不住。1996 年大基建停止，乡村岗位迅速消失，人又回到大城市——五年间仅东京就新增 27 万人，其中七成是毕业五年内的大学生。同年待业总数达 80 万，就业率跌到 65%。于是第二招：1996 年修改《工人派遣法》，推广劳务派遣。此后十年，每两个大学毕业生就有一个是临时工，十年内成功转正的比例只有 47%。</p>
+      <p>社会给这批人的评价是“垮掉的 70 后”——不努力、不上进。1997 年亚洲金融危机爆发，山一证券破产，1.2 万人失业；1998 年 3 月单月破产 1820 家；五年换了四位首相，最终靠超发 40 万亿日元债务才勉强控住局面。而在 1997 到 2003 这五年里，<strong>日本没有出台过一部专门针对大学生就业的法案</strong>。他们后来被称为“被遗忘的一代”。</p>
+      <p>2003 年后校招恢复，但这批人已经毕业十年。2004 年团块世代退休，企业反而争相返聘老技术员工——因为他们参与过七八十年代完整的项目，而这批人连项目都没做过几个。结果是：“失落一代”在 35 岁时的收入比泡沫期毕业生低 25%，是三代人中最低的。</p>
+      <blockquote>
+        努力拼搏奋斗的学生们却遇上了最糟糕的时代。这些学生并没有做错什么，他们只是出生在了一个坏的时代。
+        <span class="who">NHK 纪录片</span>
+      </blockquote>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第三章</div>
+      <h3>留在城市，还是返乡？</h3>
+      <p class="ch-sub">一场用混凝土堆出来的就业繁荣，和它的清算</p>
+      <p class="lead">经济增速跌到 0.9% 的那一年，三大都市圈的求职人数已经是岗位数的 1.46 倍。政府启动了后来争议极大的“乡村振兴计划”——整个计划期间约 400 万人回到乡村就业，东京连续三年人口负增长。</p>
+      <p>手段是两轮大基建。第一轮 1992 到 1995 年，25 万亿日元投向乡村基建，建筑业从业者从 510 万涨到 700 万。第二轮 1995 年转向乡村旅游，法案推出六个月就新开工 109 个大型度假村，到 1998 年全国有 700 座滑雪场。长野市人口只有 37.8 万，却吸引了 105 亿美元投资。</p>
+      <p>效果立竿见影。1997 年，得益于旅游业收入，日本农村家庭可支配收入达到历史最高，是城市工人家庭的 <strong>1.26 倍</strong>。一边是都市高昂的生活成本与失业率，一边是老家更高的工资——换谁都会回去。</p>
+      <p>但“命运给你的礼物，早就在暗中标好了价格”。这些岗位是借钱造出来的。1999 年日本地方债务总额达 180 万亿日元，是 1989 年的三倍，十年新增 120 万亿；20% 的乡村，中央援助占财政收入一半以上。长野在冬奥会次年制造业下滑 30%，211 家企业破产，被称为“长野的诅咒”。全日本 55% 的海岸线被混凝土覆盖。</p>
+      <p>终局是 2000 年启动的“平成大合并”：七年内 3200 个乡村合并为 1700 个，47% 的基层机构消失，仅人事支出一项每年省下 1.8 万亿日元。日本社会管它叫“平成雪崩”——很多人根本来不及躲，就被裹挟其中。</p>
+      <p>被雪崩推回城市的人，撞上了刚经历金融破产潮的城市。2001 年东京净流入重回 12 万，2007 年达 16 万，全国失业率突破 5%，进入“超级就业冰河期”，派遣市场每年增长 30%。他们成了“漂流一族”：<strong>回不去的故乡，留不下的都市</strong>，被迫放弃婚姻、生育与房产。出租车行业是最后的蓄水池——2002 年放开准入，从业者峰值 34 万人，而司机收入与城市平均收入之比，从泡沫期的 0.9 一路跌到 2009 年的 0.54。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 篇二 ============ -->
+<section class="part" id="p2">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">贰</div>
+      <div class="kicker">第二篇 · 约 6 分钟</div>
+      <h2>一代人的代价</h2>
+      <p class="desc">延期偿付的账单，最后开给了谁。这一篇讲的是日本 70 后——出生时是“最幸福的一代”，毕业时撞上冰河期，中年成为“派遣家庭”，老年还要再排队一次。</p>
+    </div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第四章</div>
+      <h3>人生开启于失落经济</h3>
+      <p class="ch-sub">就业冰河世代的一生</p>
+      <p class="lead">他们被称为“团块次代”，1970 年代第二次婴儿潮出生，约 1800 万人。1971 到 1974 年连续四年新生儿超过 200 万，社会叫他们“800 万同辈竞争者”。这个数字从小学压到大学，又从毕业压到退休。</p>
+      <p>少年时代的关键词是“四当五落”——每天睡四小时能考上，睡五小时就落榜。当时大学录取率不到 40%，补习机构十年从一万家涨到两万家，媒体称之为“应试地狱”。</p>
+      <p>青年时代，社会留给他们的不是“大手企业年薪千万”，而是就业冰河期。更难受的不是没钱，而是<strong>解释不通</strong>：父母告诉他们努力就能成功，他们也确实努力了，却一点正反馈都没有。于是社会得出结论“是这代人不努力”，他们自己也接受了这个结论。1997 年日本青年自杀率开始飙升，到 2003 年翻了近三倍。</p>
+      <p>中年时代，他们成了“派遣家庭”——在日本，这是个带侮辱性的词。46% 的 70 后家庭至少一方是派遣员工，25% 的夫妻双方都是。派遣员工平均年收入 263 万日元，而相对贫困线是 200 万。超过一半的派遣家庭把用餐次数减到每日两餐，约 40% 的孩子在假期连两餐都做不到。派遣家庭长大的孩子中，61% 对父母与社会存在仇视——普通正式员工家庭是 27%。</p>
+      <p>老年时代还没到，但入口已经排上了。东京的“就业塾”2006 年设立时面向 20 多岁，2010 年上限提到 39 岁，2018 年 44 岁，2025 年 50 岁。2025 年 2 月，那里还在喊“今天也要好好努力干”的晨礼口号——口号喊了近二十年，只是喊口号的人多了岁月的痕迹。</p>
+      <blockquote>
+        不能被社会理解的一代，也无法和自己和解的一代。
+        <span class="who">小林美希</span>
+      </blockquote>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第五章</div>
+      <h3>学历贬值的一代</h3>
+      <p class="ch-sub">日本学历贬值的二十年，分三波完成</p>
+      <p class="lead">他们是日本精英教育的最后一代，从小被教育“学历等于一切”。90 年代大学毕业生比 80 年代多出 40%，而这批人恰好撞上就业冰河期。学历贬值不是一次性事件，而是分三波、由三套政策各自推了一把。</p>
+
+      <div class="compare">
+        <div class="col-a">
+          <h4>第一波 · 校招崩塌（1992—1995）</h4>
+          <ul>
+            <li>限时校招制度失效，1993 年参与校招的企业比泡沫期少 70%</li>
+            <li>未就业应届生从 7 万涨到 17 万，占四分之一</li>
+            <li>1994 年起薪只涨 1%，泡沫期是 5%</li>
+          </ul>
+        </div>
+        <div class="col-b">
+          <h4>第二波 · 无序就业（1996—1999）</h4>
+          <ul>
+            <li>废除校招限时，就业变成“军备竞赛”，大一就开始实习考证</li>
+            <li>1997 年起薪再次负增长</li>
+            <li>1999 年月薪 19 万日元，五年只涨 3000 元；同期初中毕业生涨 2.3 万</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>还有一层社会不太愿意提的原因：代际传承。1998 年日本千人以上规模企业共招聘 14 万人，其中父母属于团块世代的超过一半。优质岗位本就稀缺，还被“二代”占去，学历自然失去竞争价值。愤怒的社会管前者叫“上级国民”，管自己叫“下级国民”。</p>
+      <p>第三波最狠。1999 年劳务派遣彻底放开，2000 年中介机构合法化。2001 年人力机构联合建立“劳务等级制”，把人分成 ABC 等级对应不同时薪，学历几乎不再起作用——高中生和大学生被划进同一等级是常见现象。到 2003 年，30 岁以下年轻人的派遣比例达 40%，派遣员工月薪只有正式员工的 40%。</p>
+      <p>最后一击来自教育本身的市场化。2005 年大学法人化，被称为“大学地震”：2010 年国立大学学费涨到 53 万日元，私立 80 万。每 2.7 个大学生就有 1 人靠助学贷款，平均贷款 300 万；2010 年有 33 万人未能按时还款，<strong>还没进入社会就先信用破产</strong>。</p>
+      <p>算总账更残酷：一个国立大学毕业生的终生总花费约 5000 万日元，私立 8000 万；而一个派遣员工终其一生的工资不过 1.3 亿。回报率低到这个程度，理性选择自然出现——2024 年全日本只有 45 万人参加高考，创近三十年最低。</p>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第六章</div>
+      <h3>硕博扩招一代</h3>
+      <p class="ch-sub">大扩招的教训：延后就业，不等于创造就业</p>
+      <p class="lead">扩招的起点是一份相当乐观的文件：1991 年的《研究院倍增计划》，计划用十年把硕士规模翻倍。决策的前提是一个乐观假设：十年后“科学立国”战略成功，会爆发大量新兴产业，需要海量硕博。</p>
+      <p>扩招失控得很快。原定十年十万人，实际五年就超过，最高峰超过规划两倍。四年间私立大学硕士学院从 170 家涨到 290 家，甚至出现“学院还在筹备、招生已经开始”的奇观；师资跟不上，师生比从 1:2.7 恶化到 1:5，个别新学院一名导师带十个学生。1996 年私立大学硕士就业率跌破 60%，成为所有学历段中最低。</p>
+      <p>于是转向“提质”。引入高校竞争性经费，结果国立大学为争经费大幅提高毕业门槛，硕士延毕率从 8% 升到 17%；同时教授权力极大，1998 年研究生实际科研时间只占 53%，社会称之为“主公与家臣”。</p>
+      <p>真正的打击来自产业没来。2001 年日本正陷在超级就业冰河期，“科学立国”不仅没成功，还在芯片战中失败。此后科研机构法人化、高校缩编、经费每年强制下降 1%；政府给企业补贴“雇一个博士奖励 500 万日元”，但只有 15% 的企业愿意雇佣。博士就业率连续九年低于 60%，2007 年 15973 名博士只有 9167 人找到工作，文社科博士不足 40%。</p>
+      <p>最后的去处是临时教师：一年一签、按课时付费、每节课约 2 万日元、年收入普遍低于 200 万日元。全日本 16.8 万临时教师中，73% 是 35 岁以下的硕博。他们中很多人同时在便利店打工——白天在大学教书，晚上在便利店上班。</p>
+      <p>2021 年，日本本科生读研率降到 11.8%。2018 年文部省首次承认科研处于衰退，才回头检讨这轮扩招。</p>
+
+      <div class="callout">
+        <span class="t">这一章真正的教训</span>
+        <p>扩招的错不在“人多了”，而在“以为十年后会有一个需要他们的产业”。当产业假设落空，学历就从资产变成了负债——因为它是用学费和助学贷款买来的。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 篇三 ============ -->
+<section class="part" id="p3">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">叁</div>
+      <div class="kicker">第三篇 · 约 7 分钟</div>
+      <h2>职业神话的破灭</h2>
+      <p class="desc">“医师公”曾被叫作神的职业。这一篇看三个铁饭碗如何被逐一敲碎，以及“工程师”这个身份如何在内部分化。</p>
+    </div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第七章</div>
+      <h3>全民考公：从狂热到寂灭</h3>
+      <p class="ch-sub">三十年，一个职业的完整生命周期</p>
+      <p class="lead">泡沫年代，公务员在日本叫“人生失败组”。1988 年 NHK 调查显示，80% 的大学生想去民间企业，只有 16% 愿意进政府机关；1989 年国家公务员考试只有 2.7 万人报名，占大学生不到 5%——而 12 年前这个数字是 5.2 万。当年人事院紧急给公务员加薪 3%，被社会当成笑话：泡沫时期涨薪 10% 都算处罚。</p>
+      <p>泡沫破裂后，一切反转。1995 年报考人数达 65 万，是泡沫期的两倍多；1998 年 64% 的应届生参加公务员考试，个别优质岗位录取率不到 3%。婚恋市场上一句“我在考公务员”，都能留下积极向上的印象。</p>
+      <p>但真正的原因不只是“稳定”，还有钱。1992 到 1995 年，政府搞了六次大基建、超过 40 万亿项目，基建支出占财政总支出 23%。地方财政被迅速充实，各地纷纷给公务员加薪。1995 年横滨市公交司机平均收入接近 900 万日元，高出社会平均 30%—50%。那几年甚至出现“中央公务员最穷、地方公务员最富”的倒挂，以及依附基建产业链的“农林公建党团”——用今天的话说，就是县城婆罗门。</p>
+      <p>转折来得很干脆。1996 年未偿国债 244 万亿，占 GDP 近一半。第一轮改革先砍临时工：90 个样本单位中，临时工平均解雇比例超过 40%——刀先落在没有编制的人身上，编制内的高薪照旧。真正的分水岭是 1998 年：大基建投入连续七年负增长，地方财政瞬间失血，曾经的人生胜利组发不出工资。</p>
+      <p>1999 年起，日本连续五年削减公务员工资，累计降幅超过 40%。2000 年后，每月加班超 100 小时的公务员占 9.1%，超 80 小时的占 30%，霞关被称为“不夜城”，公务员从“帝国精英”变成“霞关的抹布”。同时国家公务员编制被持续压缩，日本成了发达经济体里官民比例最低的国家——每千人公职人员 37 人，法国 90 人，美国 64 人。</p>
+
+      <div class="stats">
+        <div class="stat"><div class="n">30<small>∶1</small></div><div class="l">考公最热时的报录比</div></div>
+        <div class="stat"><div class="n">3<small>∶1</small></div><div class="l">2023 年的报录比，与中小企业相当</div></div>
+        <div class="stat"><div class="n">−40<small>%</small></div><div class="l">1999 年后公务员工资累计降幅</div></div>
+        <div class="stat"><div class="n">−60<small>%</small></div><div class="l">2012—2022 年入职中央政府的东大毕业生降幅</div></div>
+      </div>
+
+      <p>2023 年地方公务员平均年收入已回落到 470 万日元，只有 90 年代高点的一半。2024 年地方公务员报名 4.7 万人，47 个都道府县中有 45 个没完成招聘计划。2022 年金融厅开 1000 万日元年薪和企业抢 IT 人才，而同岗位在大手企业是 2000 万以上。</p>
+      <p>所以这一章真正的结论不是“公务员变差了”，而是：<strong>公务员的待遇，本质上是财政收入的投影。</strong>财政扩张时它是避风港，财政收缩时它就是第一个被重新定价的资产。</p>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第八章</div>
+      <h3>教师：从“先生”到“黑色职业”</h3>
+      <p class="ch-sub">一个被误判的人口预测，绑住了一百万人的命运</p>
+      <p class="lead">泡沫尚未破裂的 1985 年，日本启动“第三次婴儿潮对策”。厚生省预计 90 年代会出生 1600 万人，于是连续五年每年招聘超过 3 万名教师，到 1991 年全国中小学教师达 105 万人，创历史新高。</p>
+      <p>婴儿潮没有来。90 年代全国只出生 1100 万人，比预期少 500 万；1992 年只出生 121 万，已是十年最高。幼儿园成批倒闭，妇产科成了医院里最清闲的科室。而这个误判的账单，由教师和师范生一起付。</p>
+      <p>1992 到 1995 年，教师招聘缩减近 60%：80 年代共招 42 万人，90 年代只招 18 万；小学教师从每年 1.5 万降到 5700 人。1995 年全国教育学院就业率只剩 50%，是当年最低的专业；整个 90 年代，有 100 万持证者没能成为教师。</p>
+      <p>1996 年转向市场化：新增岗位基本改为合同制临时教师，临时教师数量增长近五倍，最高占全国教师六分之一；2000 年东京的临时教师录取比例甚至低于 9%。同时对编制内教师“工作扩大化”，行政事务由教师义务兼任，周工时从 50 小时升到 62 小时——而过劳死的认定线是 60 小时。</p>
+      <p>2003 年身份改制是致命一击：教师不再是国家公务员，中央只承担 30% 工资，一年省下 1.5 万亿。地方财政无力承担，全国性降薪开始，教师综合工资下降近 30%，2007 年平均不到 430 万日元——按加班算，时薪一度低于派遣员工。2006 年又推出“不适切教师”考核，首年 900 人未通过。</p>
+      <p>结果是一代人的群体性崩溃：2010 年轻度抑郁的教师占 30%，7000 人因精神压力辞职，每年超过 100 名教师自杀。而 2014 年后，随着大扩招时期入职的教师集中退休，日本又转向教师荒——2020 年 11% 的中小学缺教师，2024 年招聘再次突破 4 万人，回到三十五年前的水平。</p>
+      <p>更值得记住的是那十年里教师承受的另一重压力：校园失控。经济崩溃后学生厌学、校园暴力激增，1999 年全国 50% 的刑事案件与青少年有关。但社会不认为这是经济问题，而是归咎于“教师管理能力不足”——于是《龙樱》《极道鲜师》这类“黑道老师整治班级”的剧集走红，本质上是一场公开的羞辱。</p>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第九章</div>
+      <h3>医生：医疗崩坏的黑色十年</h3>
+      <p class="ch-sub">不是医生变坏了，是系统被要求用更少的钱做更多的事</p>
+      <p class="lead">崩坏是从 1992 年开始的。五年内 65 岁以上病患从不足 200 万涨到 360 万；1994 年医师缺口 9.4 万，而全国只有 23 万医生——相当于全体医生顶着一倍负荷工作，四成医生每周工作超过 60 小时。</p>
+      <p>根源是一次典型的线性外推错误。1970 年日本启动“一县一医”，医生从 10 万增到 20 万；1986 年政府报告称“已做好老龄化应对准备”，甚至提出“医生过剩论”，计划削减 10% 招生。但老龄化不是加法，是乘法：老年病从可短期治愈的感染症，变成需要长期住院的慢性病。14% 的老龄人口占用了 60% 的病床，20% 的老年患者住院超过一年，医院实际承担了养老院的职能。</p>
+      <p>1995 年医疗财政支出突破 27 万亿（1992 年才 22 万亿），“医疗费亡国论”成为主旋律。改革方向只有一个：控费。1996 到 2003 年，医疗费年均增长被压到 2% 以内；13000 款药品全面集采降价。</p>
+      <p>代价立刻显现。医生的考核标准从“医术与患者满意度”变成“能否用更低成本治愈病人”；2000 年全国 620 起医疗事故中，超过 60% 与过度控制费用有关；控费改革前五年，1.1 万名医生从公立医院辞职。</p>
+      <p>然后是信任崩塌。1997 年医患纠纷开始暴涨，2000 年超过 3000 起——五年前不到 300 起，五年翻了十倍。1998 年《过失医疗惩制条例》加大刑事处罚，1998 到 2003 年有 120 名医生被判刑，接近此前四十年判刑总数的总和。2000 年表参道俱乐部爆炸案，21 名医生死伤，而民众拍手称快。2003 年法院受理 1080 起医疗诉讼，近 3000 名医生离职，其中最多的是手术一线。</p>
+      <p>制度一旦让人害怕，行为就会变形。医生开始主动选择“被起诉风险最小”而非“对患者最好”的方案——这就是伦理学中的“剖宫产效应”。表面上患者在索赔，实际上患者在失去最好的治疗。</p>
+      <blockquote>
+        患者康复的笑容本应是医师们的精神支柱，但在医疗崩溃后，患者脸上的笑容迅速消失，取而代之的则是媒体、患者与社会的一味指责。但医生们真的做错了什么吗？
+        <span class="who">小松秀树《日本医疗崩坏》</span>
+      </blockquote>
+      <p>唯一的好消息来自一个规培生的死。1998 年，26 岁的森大仁连续工作四天后猝死；1995 到 1998 年共有 17 起规培医生过劳死。他的父亲是劳动法专家，拒绝了一亿日元的庭下和解，坚持公开真相。2002 年大阪高等法院首次裁定规培医生与医院存在劳动关系；2004 年日本修订运行了四十年的研修医条例，打破 80 家大学医院对规培生源的垄断；2005 年有 400 家医院参与招募。这场诉讼成了日本医疗再生的起点。</p>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十章</div>
+      <h3>理工科的背叛</h3>
+      <p class="ch-sub">“选择大于努力”最具体的一次演示</p>
+      <p class="lead">泡沫刚破的 1992 年，日本社会流行一种论调：日本以工业立国，是工程师的社会，经济下行不影响理工科；金融地产泡沫破了，文科生才难找工作。三十年后回看，这个判断错得离谱。</p>
+      <p>第一次劝退潮发生在泡沫期。1988 年东京地区理工科毕业生愿意进制造业的只剩 37%（1986 年是 60%，广场协议前超过 80%）；理工科报考人数在 90 年代初减少了三分之一；东京大学与东京工业大学愿意去生产现场的毕业生比例，从 1960 年的 12% 降到 1990 年的 3%。年轻人不是不喜欢技术，是不喜欢技术的薪水。</p>
+      <p>泡沫破裂后，制造业确实先复苏了——但它复苏的方式是出海。工业职工占比从 1993 年的 37% 降到 2005 年的 26%，服务业从 53% 升到 66%。留在本土的工程师进入低薪高强度的内卷：周加班 10.7 小时（同期美国 0.7 小时），时薪只有美国工程师的 40%，每周工作超 60 小时的比例从 13% 升到 19%。</p>
+      <p>更关键的是行业内部的分化。1994 到 2012 年，高端制造业占制造业总产值从 48% 升到 65%；中低端从 1975 年的 70% 一路降到 35%，剔除唯一正增长的食品行业后只剩 23%——二十年产值下降 40%。同样是工科毕业，进了电子、汽车、机械，是体面的中产；进了钢铁、纺织，大概率要走完低薪且内卷的三十年。</p>
+
+      <div class="callout">
+        <span class="t">这一章的杀伤力</span>
+        <p>理工科三十年的教训不是“别学工科”，而是“同一个专业内部的分化，可能比专业之间的差距更大”。产业升级的宏观叙事是真的，但它只覆盖了那 65%。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 篇四 ============ -->
+<section class="part" id="p4">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">肆</div>
+      <div class="kicker">第四篇 · 约 5 分钟</div>
+      <h2>医疗：从崩坏到再生</h2>
+      <p class="desc">这是全书最“技术”的一篇，但结论最简单：控费只能省钱，增效才能同时省钱和保命。日本用二十年，把“降本”换成了“提效”。</p>
+    </div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十一章</div>
+      <h3>医药寒冬：一场雪崩</h3>
+      <p class="ch-sub">80 年代的医药帝国，如何在十年内倒下</p>
+      <p class="lead">鼎盛时期的日本医药，每年新药产出占全世界的 29%，是仅次于美国的第二大医药帝国。到 2004 年，OECD 的报告直言：日本医疗体系不是由竞争决定的，而是由一系列政府标准决定的。</p>
+      <p>崩塌的起点是医保赤字。1991 年医保药品支出 6.5 万亿日元，占 GDP 的 1.5%，医保资金缺口已达 30%。原因不只是老龄化，还有长达二十年的“药渍现象”：药品长期占医保支出三分之一以上，卖药是医院主要收入，高价药有利可图，患者因为全额报销也不在意。</p>
+      <p>三招接连落下。<strong>第一招，梯次降价</strong>——不论研发成本，药价每两年强制下调，整个 90 年代平均降幅超过 45%。<strong>第二招，仿制药替代</strong>——1993 年首次推行，但因质量太差，替代率到 30% 就被叫停。<strong>第三招，定额制</strong>——1994 年按病种设报销上限，超支由医院承担，结果四分之三的公立医院亏损。</p>
+      <p>从财政看，这是成功的：十年降价为医保省下超过 15 万亿日元，平价医疗体系保住了，此后政府再未大幅提高患者自费比例。从产业看，这是灾难：全行业利润率 1994 年跌破 6%，1996 年只剩 4%，仿制药连续三年全行业亏损，1996 年一年就有 57 家药企自主废业。</p>
+      <p>更严重的是质量。当优质原料只会增加成本、却无法提高售价时，劣币就开始驱逐良币。药品不良反应报告从每年不到 2000 起，涨到 1996 年的 1.6 万起。然后是那场世纪丑闻：日本最大血制品生产商绿十字长期使用未经灭活处理的血液原料，导致 1600 多名患者感染 HIV，案发时已有 600 人死亡。1998 年厚生省首次向全体国民道歉，并在办公楼前立下誓言碑。</p>
+      <p>随之而来的是大清算：药品大评价下架 400 种药，130 多家药企停业；本土药企销售额连续五年负增长；五年内破产超过 300 家；前十大药企的研发投入总和，不如辉瑞一家。</p>
+
+      <div class="callout">
+        <span class="t">这一章最冷的一句话</span>
+        <p>这场改革保住了医保，代价是一个产业的十年，和一批本来可以活得更好的人。而它之所以“必须”发生，是因为在患者自费与医院运营都不能动的前提下，药企是唯一没有反抗能力的付款方。</p>
+      </div>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十二章</div>
+      <h3>医药复兴：把规则改对</h3>
+      <p class="ch-sub">不是给药企更多钱，是让“做好药”重新变得划算</p>
+      <p class="lead">真正的转折发生在 2002 年，日本同时动了两套定价规则。这两套规则至今仍在使用，也是理解“产业政策”最好的样本：政府不直接补贴，而是改变激励结构。</p>
+      <p><strong>新药三类比价。</strong>把新药分成 FIC（全新机制的首创药）、Me-better（有实质改进）、Me-too（简单模仿）。FIC 用成本法核算并给高溢价，保证能收回研发；Me-better 逐项加成；Me-too 直接锚定同类最低价。结果是 Me-too 彻底失去经济价值——90 年代那种“七家企业同时研发同一适应症”的伪创新，被市场自动淘汰。此前日本新药研发年均增长不到 2%，只有美国的四分之一；改革后大型药企平均研发费用从 3 亿美元涨到 2010 年的 10 亿美元，创新药企利润率从不足 8% 回升到 15% 以上。</p>
+      <p><strong>仿制药跟随定价。</strong>不再“低价优先中标”，而是统一按原研药的 60% 定价。这一招很反直觉：价格不降反升，却解决了质量。因为同价之后，企业无法靠压价抢份额，只能靠提高附加值（剂型、服用便利性）竞争；而一旦某家出现质量问题，医疗机构会立刻转向别家——质量监管变成了企业自发行为。2003 年之后，日本仿制药替代率从不到 40% 一路升到今天的 85%。</p>
+      <p>然后是残酷的出清。2003 年“制药业愿景计划”只扶持三类企业：巨型药企、高研发药企、OTC。到 2010 年，全国药企数量减少 70%；从业者从 21 万降到 14 万，四年减少 35%。讽刺的是，那几年正是“小泉景气”，全国失业率下降了 40%——制药业是少数失业率逆势上升的行业。2008 年，日本只剩不到 30 家仿制药企业与 78 家新药企业，前五名份额均超 40%。</p>
+      <p>最后一环是信任，由药剂师完成。2006 年药学部学制从四年改为六年，加入大量临床课程，药剂师被提升为“第二医生”：审核处方、建立用药档案、指导患者选择仿制药，并从仿制药使用中获得补贴。日本有 11 万家诊所、6 万家药店、8000 所医院，药店成了社区健康的前哨。结果是：2020 年日本医保药品支出仍不到 10 万亿，三十年间增长不到一倍——而这三十年，老龄化率翻了三倍。</p>
+
+      <div class="meters" style="margin:2.2rem 0">
+        <div class="figcap">图 · 日本医药复兴的两个结果指标</div>
+        <div class="meter"><div class="row"><span class="k">仿制药替代率 · 2005 年</span><span class="v">不到 40%</span></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+        <div class="meter"><div class="row"><span class="k">仿制药替代率 · 2023 年</span><span class="v">85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+        <div class="meter" style="margin-top:2.1rem"><div class="row"><span class="k">生物药全球份额 · 2000 年</span><span class="v">不足 3%</span></div><div class="track"><div class="fill alt" data-w="3"></div></div></div>
+        <div class="meter"><div class="row"><span class="k">生物药全球份额 · 2023 年</span><span class="v">14%</span></div><div class="track"><div class="fill alt" data-w="14"></div></div></div>
+      </div>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十三章</div>
+      <h3>医疗再生：从降本到增效</h3>
+      <p class="ch-sub">老龄化率翻了三倍，医疗支出占 GDP 只从 5.5% 涨到 9%</p>
+      <p class="lead">人均寿命 81.9 岁，世界第一——这是 2003 年的日本。但同一时期，65 岁以上老人的医疗费总额超过其余年龄段的全部，年轻人对“替老人付费”的不满达到顶点。小泉内阁启动了 1970 年代以来最大规模的医疗改革。</p>
+      <p>第一刀砍向结构，而不是价格。<strong>介护保险与社区护理体系</strong>把老年患者从大医院分流到社区：老人病床每 48 张配一名医生（普通病床的三分之一），30 万张老人床因此只需 6000 名医生，一下省出 1.3 万个缺口。二十年间，居家与社区养老服务使用人数从 120 万涨到 402 万，每年有近 320 万人的就诊需求被社区化解——相当于改革前老人就诊总量的四分之一，等于省下 4.5 万名医生。</p>
+      <p>第二刀是支付方式。<strong>DPC 按住院天数分段付费</strong>：提前出院，医院额外拿 15% 奖励；住院超过均值，只付 85%；超过上限，医院自担。过去患者与医院是“住得越久越赚钱”的利益共同体，现在变成对立面——医院必须想办法让病人快点好。</p>
+      <p>账面效果惊人。医疗支出 2003 年 33 万亿，深度老龄化近二十年后才到 44 万亿；1990 年老龄化率 12% 时医疗支出占 GDP 5.5%，2024 年老龄化率 30% 时占 9%。患者平均住院天数五年下降 27%，2014 年只有 18 天。</p>
+      <p>但效率至上也有账单。试点期间再入院率与术后并发症率各上升约 1.5%；2008 年东京一名临产孕妇被七家医院以“床位已满”拒诊后死亡；2020 年疫情中，因医生资源不足导致的死亡占总死亡人数的 35%。日本医院为了盈利压缩了资源冗余，而冗余恰恰是应对黑天鹅的唯一缓冲。</p>
+      <blockquote>
+        90 年代的控费是“降本”，2000 年后的 DPC 是“增效”。前者救了财政、毁了信任；后者救了财政，但把效率变成了新的信仰——而信仰一旦过头，就会在下一场意外里收利息。
+      </blockquote>
+      <p>至于医患矛盾是怎么消失的，作者给了一个很克制的答案：它不是被某一项制度解决的。随着老龄化压力被分流、财政缺口被填平、医生短缺被缓解，那个制造对立的土壤自己消失了。<strong>医患关系的本质，是医疗水平与经济发展之间的矛盾，而不是医生和患者之间的仇恨。</strong></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 篇五 ============ -->
+<section class="part" id="p5">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">伍</div>
+      <div class="kicker">第五篇 · 约 4 分钟</div>
+      <h2>出海：失落经济里唯一的增量</h2>
+      <p class="desc">如果把视角从日本国内移到海外，那二十年不是失落的，而是黄金的。这也是全书唯一一段“普通人真的赚到钱”的叙述。</p>
+    </div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十四章</div>
+      <h3>海外再造日本</h3>
+      <p class="ch-sub">二十年，三步走，一个正循环</p>
+      <p class="lead">海外净资产 418 万亿日元，国内资产总额 545 万亿——这是 2022 年末的日本。这就是“海外再造日本”：一个在“失去的二十年”叙事里几乎被忽略的事实。</p>
+      <p>起点是极端的内卷。1992 年的统计显示，在只有一亿人的市场里，几乎每个行业都有超过 10 家规模企业：机床 110 家、空调 13 家、缝纫机 20 家、造船 33 家。三年间全行业总利润下滑 63%，雇员薪资增速从 5.5% 掉到 1.8% 并长期负增长。</p>
+      <p>1994 年《新技术立国战略》是出海元年。三步走：<strong>优势产业抱团出海</strong>（汽车、电子、机械三大产业占 1994 年出口 70%），<strong>全产业链出海</strong>，<strong>文化出海</strong>。逻辑是一个三角循环：用海外廉价劳动力和市场获取利润，用利润反哺研发，再用技术回到欧美市场竞争。</p>
+      <p>结果写在结构里：上市公司海外利润接近总利润的 60%，多家龙头海外收入占比超过 75%；对外直接投资占 GDP 从 1990 年的 6.5% 升到 2021 年的 40%；出口占 GDP 从 1995 年的 8% 升到 20%。日本股市的市值结构彻底换了血：金融股从 30% 降到 8%，地产股从 38% 降到不足 2%；今天的前四大行业是工业、消费品、信息产业、医疗健康，合计 65%。而 2014 到 2021 年，日本的“隐形冠军”从 107 家增至 220 家，仅次于德国与美国。</p>
+      <p>对普通人来说，机会不在“跟着大企业”，而在<strong>本土化</strong>。1994 到 2004 是制造业出海的黄金十年；此后中小企业占海外市场约七成。大企业在当地设独立子公司，必然培育本地供应链，于是懂技术的工程师、懂市场的营销人才跟着落地，把日本的经验和当地结合，成了 2000 年后日本中产的主力之一。作者反复强调这个窗口很短：因为本土供应链通常十年左右就能完成替代——日本电视产业被中国企业反超的故事，就是最好的注脚。</p>
+      <p>第三步是文化。1996 年“文化立国”，2007 年“酷日本”战略。入境游客二十年增长近十倍，2024 年突破 3000 万人次；入境游为日本新增 21 万个直接岗位、60 万个间接岗位；游客 40% 的钱花在住宿、26% 花在餐饮，单次餐饮支出是本国人的 4.3 倍。动漫产业占 GDP 的 10%，成为第三大产业，也顺带让文科生的就业率在 2005 年后反超理科生。</p>
+    </article>
+
+    <div class="divider"><span></span></div>
+
+    <article class="chapter rv">
+      <div class="ch-label">第十五章</div>
+      <h3>中国的机遇期</h3>
+      <p class="ch-sub">作者的核心判断：2024 年是中国的出海元年</p>
+      <p class="lead">这一章是全书唯一直接谈“我们”的部分，也是观点最强、最需要读者自己判断的部分。作者给出的不是情绪，而是一个可验证的信号。</p>
+      <p>信号是“境内外收入增速差”。1993 年，日本上市企业本土收入开始负增长，海外收入增速连创新高，两者增速差达到 15%——第二年，日本全面出海潮启动。2024 年上半年，中国上市公司海外收入增长 13%，创十年峰值，而国内收入出现十年来首次负增长，增速差 14%。数字几乎重合。</p>
+      <p>供给侧也在配合。91% 的中国财富 500 强企业已开展海外业务，5.9 万家企业在做海外招聘；领英预测到 2026 年中国企业海外招聘岗位将达 450 万个。按 1 亿本科学历劳动人口换算，届时每 100 名本科及以上从业者中约有 5 人从事出海岗位——2022 年这个比例还不到 1%。</p>
+      <p>行业上，新能源车海外岗位增长 412%，互联网与消费电子紧随其后；游戏在东南亚与拉美的利润率通常比国内高 30% 以上。岗位结构也在变：早期出海以销售为主，现在运营岗位需求显著上升，因为第一批企业已经进入本土化阶段，需要人来维护已开拓的市场。73% 的企业表示需要复合型国际化人才，但超过半数招不到。</p>
+      <p>人这边出现了一个“倒金字塔”：30 岁以上从业者的出海意向普遍低于 40%，而 95 后超过 75%，投递量是全年龄段平均的四倍。企业本想招有五年以上经验的国际人才，招不到，只能先招 95 后自己培养——结果这批人反而成了最快具备国际视野的群体，在互联网等行业的海外团队中占比超过 60%。</p>
+
+      <div class="callout">
+        <span class="t">作者给出的时间窗</span>
+        <p>制造业出海的黄金期约为十年，他判断是 2024 到 2034 年。理由是：出海必然带动本土供应链成长，而本土产能通常十年左右就能形成替代——红利属于先进去的人。</p>
+      </div>
+
+      <p>需要说明的是，这一章的判断带有明显的当下立场：数据是公开的，但“元年”是作者的推论，不是事实。读它的时候，把它当作一个有待验证的假设，比当作结论更有用。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 尾声 ============ -->
+<section class="part" id="p6">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">尾</div>
+      <div class="kicker">后记 · 约 2 分钟</div>
+      <h2>一碗阳春面的两种读法</h2>
+      <p class="desc">全书最好的收尾：同一篇小学课文，在十年之间，从国民精神变成了“骗人的都市童话”。</p>
+    </div>
+
+    <article class="chapter rv">
+      <p class="lead">故事讲的是母子三人在除夕夜合吃一碗面，老板悄悄多加面条；多年后，长子成了医生，次子成了银行职员——泡沫时期收入最高的两个职业。1989 年它被《读者》转载，后来入选中国中学课本；在韩国，它甚至被称为“拯救三星帝国”的故事，1997 年三星月亏 1700 亿韩元时，副会长向四万五千名员工朗读它。</p>
+      <p>在日本，它的巅峰时刻是一场国会审议。1989 年 2 月，因利库路特贿赂案焦头烂额的竹下登正在接受质询，议员大久保直彦从口袋里掏出这本小说，不顾打断，完整地朗读了一遍。读完后现场一片死寂，自民党大佬金丸信当场落泪，照片上了各大报纸头条，被称为“政治家的眼泪”。四个月后，竹下登下台。</p>
+      <p>但到了 90 年代，日本年轻人管它叫“骗人的都市童话”。原因很具体：故事里长子当医生、次子进银行，而 1998 年后日本 180 家银行破产，金融从业者从 265 万跌到 143 万；医生也在控费改革中收入下滑。故事承诺的“寒窗苦读—名校—高薪”是一条直线，而现实是一条断路。</p>
+      <p>更刺痛的是教育本身。1983 年东京大学新生中有 35.1% 来自贫困家庭；到 90 年代末，名校录取已高度依赖家庭财力——顶级私立小学的面试服装要一千美元，名师补习年均超过百万日元。故事里母子三人靠打工还债就能让孩子逆袭，而现实中，单亲家庭连基础补习费都付不起。</p>
+      <blockquote>
+        平成世代被迫意识到，努力与回报的关系早已断裂。
+        <span class="who">山田昌弘</span>
+      </blockquote>
+      <p>所以这篇后记真正在说的是：<strong>不是故事变了，是读故事的人所处的周期变了。</strong>在上升期，苦难被解释为通往成功的必经之路；在下行期，同样的苦难会被读成一种欺骗。同一碗面，有人看见希望，有人看见谎言。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 提炼 ============ -->
+<section class="part" id="p7">
+  <div class="wrap">
+    <div class="part-head">
+      <div class="part-num">鉴</div>
+      <div class="kicker">提炼 · 约 2 分钟</div>
+      <h2>八条可以带走的判断</h2>
+      <p class="desc">以下是读完这本书后的个人提炼，不是原书原文，也不构成任何建议。它们更像八道可以用来检验自己的问题。</p>
+    </div>
+
+    <div class="lessons">
+      <div class="lesson rv">
+        <h4>周期的长度，决定政策的对错</h4>
+        <p>日本几乎所有误判都源于同一句话：“这只是一次短暂的调整。”1990 年企业还在加产能、民众还在换车。判断错了周期，所有正确的手段都会变成错误——这是全书重复最多的一课。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>所有的“保”，都是把代价延期，并指定付款人</h4>
+        <p>保就业的账单开给了大学生，保银行的账单开给了财政，保乡村的账单开给了地方。政策从来不是“没有代价”，只是代价被推迟，并且被分配给了没有议价权的人。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>存量时代，稳定是一种会被重新定价的资产</h4>
+        <p>公务员、教师、医生都曾被视为铁饭碗，也都在财政收缩中被降薪、缩编、改制。稳定的价格由财政支付能力决定，而不是由职业的神圣性决定。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>扩招解决的是当下的失业率，不是未来的就业</h4>
+        <p>文凭的含金量由“供给 × 岗位”决定，不由政策文件决定。日本用两轮扩招证明：如果十年后没有对应的产业，多出来的学历只会变成多出来的负债。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>同一专业内部的分化，可能比专业之间的差距更大</h4>
+        <p>理工科三十年最大的教训不是“别学工科”，而是“选错细分行业等于选错人生”。宏观的产业升级叙事是真的，但它只覆盖了那 65%。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>负债是最大的脆弱性</h4>
+        <p>3.1 倍年收入的房贷，一方面让日本避免了居民端债务暴雷，另一方面也锁死了一代人的流动性——他们不敢失业、不敢换城市、不敢不还完那份“魔鬼契约”。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>出海的窗口期比想象中短，大约十年</h4>
+        <p>而且真正的红利不在“跟着大企业”，在“本土化”：供应链落地时最缺的是懂技术又懂当地的人。窗口关闭的原因很朴素——本土产能十年就能替代你。</p>
+      </div>
+      <div class="lesson rv">
+        <h4>努力无法对抗周期，但可以选择站在周期的哪一侧</h4>
+        <p>日本给出的答案不是“更努力”，而是“判断增量在哪里”：内需收缩时，增量在海外、在服务业、在能提高效率的地方。选择的质量，取决于你对周期的判断有多早。</p>
+      </div>
+    </div>
+
+    <blockquote style="margin-top:3rem">
+      世界上只有一种英雄主义，就是看清生活的真相之后依然热爱它。
+      <span class="who">罗曼·罗兰 · 作者在序言中引用</span>
+    </blockquote>
+
+    <div class="divider"><span></span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>关于这份笔记</h2>
+    <div class="note">
+      <p>本文是对《以日为鉴：衰退时代生存指南》（分析师 Boden 著，开明出版社，2025 年 8 月，ISBN 9787513196093，12.6 万字）的结构化精简，约 1.1 万字，覆盖原书五篇十五章的主要论据与结论。为便于阅读，保留了作者的核心判断与关键数据，删去了大部分案例细节、拓展阅读与参考文献。</p>
+      <p>文中数据均引自原书；原书数据来源于日本厚生劳动省、文部科学省、总务省、内阁府、经济产业省白皮书与《日本经济新闻》等公开统计。不同口径下的数字可能存在差异，引用时建议回查原始出处。</p>
+      <p>全书结论属于作者个人研究观点；第十五章关于中国出海“元年”与“黄金十年”的判断，以及文末八条提炼，均为作者的推论与本文的归纳，不构成投资、职业或政策建议。</p>
+    </div>
+    <div class="sign">以日为鉴 · 可知兴替</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // reveal
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // meters
+  var meters = document.querySelectorAll('.meter .fill');
+  if ('IntersectionObserver' in window){
+    var mo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.style.width = e.target.getAttribute('data-w') + '%';
+          mo.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.4});
+    meters.forEach(function(el){ mo.observe(el); });
+  } else {
+    meters.forEach(function(el){ el.style.width = el.getAttribute('data-w') + '%'; });
+  }
+
+  // sidenav active
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function sync(){
+    var y = window.scrollY + window.innerHeight * 0.35;
+    var idx = 0;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>

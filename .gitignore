@@ -1,0 +1,14 @@
+# 依赖与构建产物
+node_modules/
+_site/
+.cache/
+
+# 本地环境与日志
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
