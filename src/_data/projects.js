@@ -42,6 +42,14 @@ function coverFields(cover) {
 //               卡片会自动用上 srcset，按屏幕分辨率和像素密度选图；不写则用色块+序号
 const raw = [
   {
+    slug: 'bu-hua-qian-yang-sheng-fa',
+    title: '天涯神贴：不花钱的顶级养生法',
+    description: '天涯神贴流传的 19 条养生心法：少吃、多睡、少想、少怨，给身体做减法、把心收回来。附 7 组关键数字与 7 件今天就能做的小事。',
+    tags: ['电子书', '养生'],
+    date: '2026-12',
+    cover: '/covers/bu-hua-qian-yang-sheng-fa.jpg',
+  },
+  {
     slug: 'wan-li-shi-wu-nian',
     title: '万历十五年 · 30 分钟精读',
     description: '公元 1587 年，四海升平，没有大事发生；但正是在这平淡的一年，一个帝国露出了全部的裂缝。黄仁宇「大历史观」的入门导读。',

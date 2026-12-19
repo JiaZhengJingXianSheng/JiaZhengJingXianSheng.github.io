@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不花钱的顶级养生法 · 天涯神贴视频精读</title>
+<meta name="description" content="B站视频《天涯神贴：不花钱但是顶级养生的方法》核心要点总结：19 条不花一分钱的养生心法、7 组关键数字、7 件今天就能做的小事。">
+<style>
+  :root{
+    --paper:#f5efe3;
+    --paper-2:#ece3d1;
+    --card:#fffdf7;
+    --ink:#1c2622;
+    --ink-2:#44514b;
+    --muted:#7d8479;
+    --pine:#2e5a4d;
+    --pine-deep:#132c26;
+    --pine-soft:#e2ebe6;
+    --cinnabar:#b24631;
+    --cinnabar-soft:#f6e3dd;
+    --gold:#a97c3f;
+    --gold-soft:#f3e9d7;
+    --indigo:#41546f;
+    --indigo-soft:#e3e8f0;
+    --line:rgba(28,38,34,.12);
+    --shadow:0 1px 2px rgba(28,38,34,.04),0 14px 34px -22px rgba(28,38,34,.32);
+    --shadow-lg:0 2px 4px rgba(28,38,34,.05),0 26px 50px -26px rgba(28,38,34,.38);
+    --radius:20px;
+    --maxw:1120px;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;
+    --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    --kai:"KaiTi","STKaiti","Kaiti SC","FangSong",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 88% -8%, #fdf9f0 0%, rgba(253,249,240,0) 62%),
+      radial-gradient(800px 500px at -10% 30%, #f9f3e6 0%, rgba(249,243,230,0) 60%),
+      var(--paper);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(178,70,49,.2)}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 顶部阅读进度 ---------- */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+    background:linear-gradient(90deg,var(--cinnabar),#d9a35a);
+    box-shadow:0 0 12px rgba(217,163,90,.6);
+    transition:width .08s linear;
+  }
+
+  /* ---------- 导航 ---------- */
+  .nav{
+    position:sticky;top:0;z-index:90;
+    background:rgba(245,239,227,.86);
+    backdrop-filter:blur(14px) saturate(1.2);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{
+    max-width:var(--maxw);margin:0 auto;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:16px;white-space:nowrap}
+  .brand i{
+    width:28px;height:28px;border-radius:6px;background:var(--cinnabar);color:#fff7ea;
+    display:grid;place-items:center;font-style:normal;font-family:var(--kai);font-size:16px;line-height:1;
+    box-shadow:inset 0 0 0 2px rgba(255,247,234,.35);
+  }
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    font-size:14px;color:var(--ink-2);padding:6px 14px;border-radius:999px;
+    transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .nav-links a:hover{background:var(--pine-soft);color:var(--pine)}
+  .nav-links a.active{background:var(--pine);color:#f7f1e3}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#f4ecda;
+    background:
+      radial-gradient(900px 520px at 82% 12%, rgba(221,170,96,.22) 0%, rgba(221,170,96,0) 62%),
+      radial-gradient(700px 480px at 6% 96%, rgba(96,150,128,.28) 0%, rgba(96,150,128,0) 64%),
+      linear-gradient(158deg,#0f241f 0%,#173830 46%,#1e443a 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
+            mask-image:radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
+  }
+  .hero-in{
+    position:relative;max-width:var(--maxw);margin:0 auto;padding:92px 28px 108px;
+    display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:13px;letter-spacing:.32em;color:#dcb577;text-transform:uppercase;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,#dcb577,rgba(220,181,119,.2))}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(42px,6.4vw,82px);line-height:1.12;letter-spacing:.02em;
+    color:#f8f1df;text-wrap:balance;
+  }
+  .hero h1 em{font-style:normal;color:#e3b777;position:relative;white-space:nowrap}
+  .hero h1 em::after{
+    content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.16em;border-radius:99px;
+    background:linear-gradient(90deg,rgba(227,183,119,.5),rgba(227,183,119,.08));
+    z-index:-1;
+  }
+  .hero .lead{
+    margin-top:26px;font-size:clamp(16px,1.6vw,19px);line-height:1.9;color:rgba(244,236,218,.82);
+    max-width:34em;
+  }
+  .hero .lead b{color:#f1d9a9;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .tag{
+    font-size:13px;padding:7px 14px;border-radius:999px;color:#efe4cc;
+    border:1px solid rgba(244,236,218,.2);background:rgba(255,255,255,.05);
+    backdrop-filter:blur(4px);
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
+    font-size:15px;font-weight:600;letter-spacing:.04em;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:#e3b777;color:#1b2b25;box-shadow:0 12px 26px -12px rgba(227,183,119,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(227,183,119,.85)}
+  .btn-ghost{border:1px solid rgba(244,236,218,.28);color:#f4ecda}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+  .hero-meta{margin-top:22px;font-size:13px;color:rgba(244,236,218,.5);letter-spacing:.04em}
+
+  /* 圆相 */
+  .enso{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1;display:grid;place-items:center}
+  .enso svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+  .enso .words{
+    position:relative;text-align:center;font-family:var(--kai);color:#f0dfbf;
+    writing-mode:vertical-rl;letter-spacing:.34em;font-size:clamp(22px,2.4vw,30px);line-height:1.5;
+    text-shadow:0 2px 18px rgba(0,0,0,.4);user-select:none;
+  }
+  .enso .words small{font-size:.52em;letter-spacing:.42em;color:#d8b074;display:block;margin-top:.6em}
+  .hero-seal{
+    position:absolute;right:34px;bottom:84px;width:52px;height:76px;border-radius:8px;
+    background:var(--cinnabar);color:#fff3e2;font-family:var(--kai);font-size:23px;line-height:1.15;
+    display:grid;place-items:center;text-align:center;letter-spacing:0;
+    box-shadow:0 10px 24px -8px rgba(178,70,49,.7), inset 0 0 0 2px rgba(255,243,226,.4);
+    transform:rotate(4deg);opacity:.95;
+  }
+
+  /* ---------- 通用 Section ---------- */
+  .section{max-width:var(--maxw);margin:0 auto;padding:96px 28px 8px}
+  .section-head{margin-bottom:44px;max-width:720px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.26em;
+    color:var(--cinnabar);font-weight:600;margin-bottom:14px;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--cinnabar);border-radius:2px}
+  .section-head h2{
+    font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,42px);
+    line-height:1.28;letter-spacing:.02em;color:var(--ink);text-wrap:balance;
+  }
+  .section-head p{margin-top:14px;color:var(--ink-2);font-size:16px;line-height:1.9}
+
+  /* ---------- 三句话看懂 ---------- */
+  .tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tldr-card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px 28px;box-shadow:var(--shadow);overflow:hidden;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .tldr-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .tldr-card::before{
+    content:attr(data-idx);position:absolute;right:18px;top:6px;
+    font-family:var(--serif);font-size:88px;font-weight:700;line-height:1;
+    color:rgba(46,90,77,.08);letter-spacing:-.04em;
+  }
+  .tldr-card .mini{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:600;margin-bottom:12px}
+  .tldr-card h3{font-family:var(--serif);font-size:23px;letter-spacing:.03em;margin-bottom:12px;color:var(--ink)}
+  .tldr-card p{font-size:15px;color:var(--ink-2);line-height:1.9}
+  .tldr-card p b{color:var(--pine);font-weight:600}
+
+  /* ---------- 四字心法 ---------- */
+  .pillars{
+    margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .pillar{
+    position:relative;padding:30px 24px 26px;border-radius:var(--radius);text-align:center;
+    background:linear-gradient(180deg,#fffdf7 0%,#faf5e9 100%);
+    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(169,124,63,.35)}
+  .pillar .char{
+    font-family:var(--kai);font-size:68px;line-height:1.1;color:var(--pine);
+    position:relative;display:inline-block;
+  }
+  .pillar .char::after{
+    content:"";position:absolute;left:50%;top:52%;width:86px;height:86px;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle,rgba(227,183,119,.28) 0%,rgba(227,183,119,0) 70%);z-index:-1;
+  }
+  .pillar .char{isolation:isolate}
+  .pillar h4{font-family:var(--serif);font-size:16px;letter-spacing:.14em;margin:8px 0 8px;color:var(--ink)}
+  .pillar p{font-size:13.5px;color:var(--muted);line-height:1.8}
+
+  /* ---------- 19 条精华 ---------- */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{
+    position:relative;display:flex;gap:18px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 26px;
+    box-shadow:var(--shadow);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px;
+    background:var(--accent,var(--pine));opacity:0;transition:opacity .28s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(46,90,77,.22)}
+  .card:hover::after{opacity:1}
+  .card[data-cat="养身"]{--accent:#2e5a4d;--chip-bg:var(--pine-soft);--chip-fg:#24503f}
+  .card[data-cat="养心"]{--accent:#b24631;--chip-bg:var(--cinnabar-soft);--chip-fg:#9a3724}
+  .card[data-cat="养气"]{--accent:#a97c3f;--chip-bg:var(--gold-soft);--chip-fg:#8a622d}
+  .card[data-cat="处世"]{--accent:#41546f;--chip-bg:var(--indigo-soft);--chip-fg:#364863}
+  .num{
+    flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:42px;line-height:1;
+    letter-spacing:-.02em;color:#d5bd94;padding-top:2px;min-width:58px;
+    transition:color .28s;
+  }
+  .card:hover .num{color:var(--accent)}
+  .card-body{min-width:0}
+  .chip{
+    display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;
+    padding:2px 10px;border-radius:999px;background:var(--chip-bg);color:var(--chip-fg);margin-bottom:10px;
+  }
+  .card h3{font-family:var(--serif);font-size:21px;line-height:1.45;letter-spacing:.02em;color:var(--ink);margin-bottom:12px}
+  .quote{
+    position:relative;font-family:var(--kai);font-size:17.5px;line-height:1.75;color:var(--accent);
+    padding-left:16px;margin-bottom:10px;
+  }
+  .quote::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:2px;border-radius:2px;background:var(--accent);opacity:.55}
+  .note{font-size:14.5px;color:var(--ink-2);line-height:1.9}
+
+  /* ---------- 数字 ---------- */
+  .stats-band{
+    margin-top:96px;position:relative;overflow:hidden;color:#f2e9d6;
+    background:
+      radial-gradient(700px 360px at 90% 0%, rgba(227,183,119,.2) 0%, rgba(227,183,119,0) 60%),
+      linear-gradient(160deg,#132c26 0%,#1b3d34 55%,#234a3f 100%);
+  }
+  .stats-band::before{
+    content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);background-size:28px 28px;
+  }
+  .stats-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:88px 28px 92px}
+  .stats-in .kicker{color:#e3b777}
+  .stats-in .kicker::before{background:#e3b777}
+  .stats-in h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.3;color:#f8f1df;max-width:18em}
+  .stats-in .sub{margin-top:12px;color:rgba(242,233,214,.65);font-size:15px;max-width:42em}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:rgba(242,233,214,.14);border:1px solid rgba(242,233,214,.14);border-radius:22px;overflow:hidden}
+  .stat{background:rgba(19,44,38,.72);padding:30px 26px 26px;transition:background .25s}
+  .stat:hover{background:rgba(31,66,57,.9)}
+  .stat .val{
+    font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.2vw,54px);line-height:1;
+    color:#e9bf80;letter-spacing:-.01em;display:flex;align-items:baseline;gap:2px;
+  }
+  .stat .val small{font-size:.42em;font-weight:600;color:#d8b074;letter-spacing:.02em}
+  .stat p{margin-top:14px;font-size:14.5px;line-height:1.8;color:rgba(242,233,214,.82)}
+  .stat p span{display:block;font-size:12.5px;color:rgba(242,233,214,.45);margin-top:4px}
+  .stats-note{margin-top:18px;font-size:12.5px;color:rgba(242,233,214,.42)}
+
+  /* ---------- 行动清单 ---------- */
+  .checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+  .check{
+    display:flex;align-items:flex-start;gap:14px;padding:20px 22px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;cursor:pointer;user-select:none;
+    box-shadow:var(--shadow);transition:transform .2s,border-color .2s,background .2s;
+  }
+  .check:hover{transform:translateY(-2px);border-color:rgba(46,90,77,.28)}
+  .check input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;margin-top:1px;
+    border:1.5px solid rgba(46,90,77,.4);display:grid;place-items:center;
+    transition:background .2s,border-color .2s,transform .2s;background:#fff;
+  }
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .2s}
+  .check .txt{font-size:15.5px;line-height:1.75;color:var(--ink)}
+  .check .txt b{font-family:var(--serif);color:var(--pine);font-weight:700;margin-right:6px}
+  .check input:checked + .box{background:var(--pine);border-color:var(--pine)}
+  .check input:checked + .box svg{opacity:1;transform:scale(1)}
+  .check:has(input:checked){background:#f3f7f3;border-color:rgba(46,90,77,.3)}
+  .check:has(input:checked) .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(46,90,77,.4);text-decoration-thickness:1.5px}
+  .check-progress{
+    display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;
+  }
+  .check-progress .bar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+  .check-progress .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pine),#6fa08e);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .check-progress .label{font-size:14px;color:var(--ink-2);font-weight:600;letter-spacing:.04em;white-space:nowrap}
+  .check-progress .label em{font-style:normal;font-family:var(--serif);font-size:20px;color:var(--pine);margin-right:2px}
+  .reset{font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;font-family:inherit;transition:all .2s}
+  .reset:hover{color:var(--cinnabar);border-color:rgba(178,70,49,.35)}
+
+  /* ---------- 结语 & 页脚 ---------- */
+  .closing{
+    max-width:var(--maxw);margin:96px auto 0;padding:0 28px;
+  }
+  .closing-card{
+    position:relative;border-radius:28px;padding:clamp(36px,5vw,64px);overflow:hidden;
+    background:
+      radial-gradient(560px 280px at 100% 0%, rgba(227,183,119,.22) 0%, rgba(227,183,119,0) 62%),
+      linear-gradient(155deg,#16332c 0%,#1f463b 100%);
+    color:#f4ecda;box-shadow:0 30px 60px -34px rgba(19,44,38,.7);
+  }
+  .closing-card .mark{font-family:var(--serif);font-size:72px;line-height:.6;color:rgba(227,183,119,.6);display:block;margin-bottom:18px}
+  .closing-card blockquote{
+    font-family:var(--kai);font-size:clamp(22px,2.8vw,32px);line-height:1.7;color:#f8f1df;max-width:24em;letter-spacing:.02em;
+  }
+  .closing-card blockquote em{font-style:normal;color:#e9bf80}
+  .closing-card .by{margin-top:22px;font-size:14px;color:rgba(244,236,218,.55);letter-spacing:.1em}
+  .closing-card .fineprint{
+    margin-top:34px;padding-top:24px;border-top:1px solid rgba(244,236,218,.14);
+    font-size:13px;line-height:1.9;color:rgba(244,236,218,.62);max-width:56em;
+  }
+  .closing-card .fineprint a{color:#e9bf80;border-bottom:1px solid rgba(233,191,128,.4)}
+  .closing-card .fineprint a:hover{border-bottom-color:#e9bf80}
+  footer{
+    max-width:var(--maxw);margin:0 auto;padding:34px 28px 56px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);letter-spacing:.04em;
+  }
+  footer a{color:var(--pine);border-bottom:1px dashed rgba(46,90,77,.4)}
+  footer a:hover{border-bottom-style:solid}
+
+  /* ---------- 动效 ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none!important;transition:none!important}
+  }
+
+  /* 回到顶部 */
+  .totop{
+    position:fixed;right:22px;bottom:24px;z-index:80;width:46px;height:46px;border-radius:50%;
+    background:var(--pine);color:#f4ecda;display:grid;place-items:center;border:none;cursor:pointer;
+    box-shadow:0 14px 30px -12px rgba(19,44,38,.65);opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:opacity .3s,transform .3s,background .2s;
+  }
+  .totop.show{opacity:1;pointer-events:auto;transform:none}
+  .totop:hover{background:var(--pine-deep)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr;padding:72px 24px 88px;gap:44px}
+    .enso{width:min(280px,72vw);order:-1;justify-self:start;margin-left:-6px}
+    .hero-seal{display:none}
+    .tldr{grid-template-columns:1fr}
+    .pillars{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .checklist{grid-template-columns:1fr}
+    .section{padding:76px 24px 8px}
+    .stats-in{padding:72px 24px 76px}
+    .closing{padding:0 24px}
+    footer{padding:30px 24px 48px}
+    .nav-in{padding:10px 20px}
+  }
+  @media (max-width:640px){
+    .nav-in{padding:9px 12px;gap:6px}
+    .nav-links{gap:0;flex-wrap:nowrap;min-width:0}
+    .nav-links a{padding:5px 7px;font-size:12.5px}
+    .brand span{display:none}
+    .brand i{width:26px;height:26px;font-size:15px}
+    .hero-in{padding:40px 22px 70px;gap:24px}
+    .enso{width:214px;justify-self:center;margin-left:0}
+    .card{padding:22px 20px;gap:12px}
+    .num{font-size:34px;min-width:46px}
+    .card h3{font-size:19px}
+    .quote{font-size:16.5px}
+    .pillars{gap:12px}
+    .pillar{padding:24px 14px 20px}
+    .pillar .char{font-size:54px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:24px 18px 20px}
+    .hero .lead{font-size:16px}
+  }
+  @media (max-width:370px){
+    .brand{display:none}
+    .nav-links{justify-content:center;width:100%}
+    .nav-links a{padding:5px 6px;font-size:12px}
+  }
+  @media print{
+    .nav,.totop,#progress,.hero-cta{display:none}
+    body{background:#fff}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .card,.tldr-card,.check{box-shadow:none;break-inside:avoid}
+  }
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- 导航 -->
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-in">
+    <a class="brand" href="#top"><i>养</i><span>天涯神贴 · 养生笔记</span></a>
+    <div class="nav-links">
+      <a href="#overview">总览</a>
+      <a href="#method">四字心法</a>
+      <a href="#points">19 条精华</a>
+      <a href="#numbers">关键数字</a>
+      <a href="#action">行动清单</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow">天涯神贴 · 视频精读</div>
+      <h1>不花钱的<br><em>顶级养生法</em></h1>
+      <p class="lead">最高级的养生，不是健身房，也不是保养品，而是<b>少吃、多睡、少想、少怨</b>——把身体养好，把心收回自己身上。</p>
+      <div class="tags">
+        <span class="tag">19 条精华 · 7 组数字 · 7 件小事</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#points">开始阅读 · 19 条精华 ↓</a>
+      </div>
+      <p class="hero-meta">内容整理自天涯神贴流传文本，仅供参考</p>
+    </div>
+
+    <div class="enso" aria-hidden="true">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ensoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#eccb92" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#d9a35a" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#b9773f" stop-opacity=".28"/>
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="146" fill="none" stroke="rgba(236,203,146,.12)" stroke-width="1"/>
+        <path d="M160 40 A120 120 0 1 1 119 47" fill="none" stroke="url(#ensoGrad)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M160 62 A98 98 0 1 1 127 68" fill="none" stroke="rgba(244,236,218,.35)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+        <circle cx="160" cy="160" r="70" fill="rgba(227,183,119,.05)"/>
+      </svg>
+      <div class="words">不花钱<small>养身 · 养心</small></div>
+    </div>
+  </div>
+  <div class="hero-seal" aria-hidden="true">养<br>生</div>
+</header>
+
+<main>
+
+  <!-- 三句话看懂 -->
+  <section class="section" id="overview">
+    <div class="section-head reveal">
+      <div class="kicker">OVERVIEW · 总览</div>
+      <h2>三句话，看懂这套养生法</h2>
+      <p>原帖之所以被称为「顶级」，不是因为方法多玄，而是因为它把养生从「加法」做成了「减法」：不往身上加东西，而是把消耗你的东西一件件拿掉。</p>
+    </div>
+
+    <div class="tldr">
+      <article class="tldr-card reveal" data-idx="01">
+        <div class="mini">养身 · 做减法</div>
+        <h3>身体要「省着用」</h3>
+        <p>最顶级的保养不是运动，也不是保养品，而是<b>少吃、戒色、多睡觉</b>。吃太饱肠胃累，纵欲过度精神虚，熬夜是慢性透支——守住底线，身体自会修复。</p>
+      </article>
+      <article class="tldr-card reveal" data-idx="02">
+        <div class="mini">养心 · 做旁观</div>
+        <h3>精神要「抽出来」</h3>
+        <p>只吃眼前饭，只做眼前事；做情绪与世界的<b>旁观者</b>。钝感力加屏蔽力，不回应大脑，不跟任何人的情绪对着干——你的心不被牵着走。</p>
+      </article>
+      <article class="tldr-card reveal" data-idx="03">
+        <div class="mini">养气 · 向内收</div>
+        <h3>能量要「收回来」</h3>
+        <p>不抱怨、不内耗、不寻求外界认同、释怀过去、提升维度。<b>允许一切发生</b>，把时间和精力还给自己，内核稳了，做什么都高效。</p>
+      </article>
+    </div>
+
+    <!-- 四字心法 -->
+    <div class="pillars" id="method">
+      <div class="pillar reveal">
+        <div class="char">减</div>
+        <h4>给身体做减法</h4>
+        <p>少吃、戒色、多睡<br>守住底线，身体自愈</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="char">观</div>
+        <h4>做情绪的旁观者</h4>
+        <p>看见它，不回应它<br>只观察，不上台较真</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="char">钝</div>
+        <h4>钝感力 + 屏蔽力</h4>
+        <p>关我屁事，关你屁事<br>多看一眼都是你的不对</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="char">放</div>
+        <h4>放下，允许发生</h4>
+        <p>放下过去，放下抱怨<br>允许一切，如其所是</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 条精华 -->
+  <section class="section" id="points">
+    <div class="section-head reveal">
+      <div class="kicker">19 ESSENTIALS · 十九条精华</div>
+      <h2>不花一分钱的 19 条养生心法</h2>
+      <p>按原帖流传顺序整理，分为「养身 / 养心 / 养气 / 处世」四类。每一条都配了一句原话金句，方便你挑一句记在心里。</p>
+    </div>
+
+    <div class="cards">
+
+      <!-- 01 -->
+      <article class="card reveal" data-cat="养身">
+        <div class="num">01</div>
+        <div class="card-body">
+          <span class="chip">养身</span>
+          <h3>少吃、戒色、多睡觉</h3>
+          <p class="quote">“人类最顶级的保养，不是健身运动，也不是各种保养品。”</p>
+          <p class="note">吃太饱，肠胃累；纵欲过度，精神虚；熬夜，是慢性透支。把饮食、欲望、睡眠这三件事守住，身体自己就能修复大半，比花多少钱都管用。</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">02</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>关注当下：只吃眼前饭，只做眼前事</h3>
+          <p class="quote">“过去、现在、未来本就一回事；无大喜，无大悲，人间极乐。”</p>
+          <p class="note">别让脑子总跑在时间前面。吃饭就专心嚼饭，喝水就感受水温，做事就盯着手头这一件，看人就好好看眼前这个人。过去是回忆，未来是想象，只有眼前这一秒是真的。</p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">03</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>旁观者意识：做自己与世界的观众</h3>
+          <p class="quote">“我是自己与世界的旁观者，这是顶级的内功心法。”</p>
+          <p class="note">把自己当成坐在台下的观众，用局外人的眼光看待自己的处境。别人的纠结、尴尬、争吵，你不必上台较真，从局外人的角度，就能轻轻松松地过日子。</p>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">04</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>钝感力 + 屏蔽力 = 人生无敌</h3>
+          <p class="quote">“关我屁事 + 关你屁事 = 岁月静好。”</p>
+          <p class="note">不窥探别人的生活，不揣测别人的想法，不陷在过去，也不忧虑未来。任何引起内耗的人和事，多想一下都没必要——顶级的能力是屏蔽力，任何消耗你的人，多看一眼都是你的不对。</p>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">05</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>接纳自己的不完美</h3>
+          <p class="quote">“不是所有事，努力了就一定有结果。”</p>
+          <p class="note">事情的成败里掺着运气、时机和他人的配合，差一点都不行。看淡一点，不必强求自己什么都要做到——不是所有愿望都能实现，也不是所有事你都做得到。承认局限，反而轻松。</p>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">06</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>把三种心态放在心里</h3>
+          <p class="quote">“没人在意我；我可以不完美；一切问题都有解法。”</p>
+          <p class="note">别高估别人的目光，别苛求自己的表现，别把困难想成绝路。这三句话，是对抗焦虑与内耗的底层信念。</p>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="card reveal" data-cat="处世">
+        <div class="num">07</div>
+        <div class="card-body">
+          <span class="chip">处世</span>
+          <h3>不和任何人的情绪对立，只做观察者</h3>
+          <p class="quote">“看那些人抱怨、猜疑、跳脚，你只需泡你的茶。”</p>
+          <p class="note">淡定自若地看别人表演：我可以配合你，也可以无视你。这种姿态凌驾于任何沟通技巧之上，因为你的情绪，从始至终不被别人牵着走。</p>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="card reveal" data-cat="养气">
+        <div class="num">08</div>
+        <div class="card-body">
+          <span class="chip">养气</span>
+          <h3>一切向内求索：从「孩子状态」到「成人状态」</h3>
+          <p class="quote">“成年人的状态，是能自己计划、自己决定、自己行动。”</p>
+          <p class="note">很多失误源于自身的匮乏，比如得不到的爱。别再像孩子一样等别人给：遇到问题就想着去解决，开始自己开导自己，开始自己做决定，并为每一个决定拼尽全力。</p>
+        </div>
+      </article>
+
+      <!-- 09 -->
+      <article class="card reveal" data-cat="养气">
+        <div class="num">09</div>
+        <div class="card-body">
+          <span class="chip">养气</span>
+          <h3>内核稳定：允许一切发生，专注自身</h3>
+          <p class="quote">“知道自己要什么、不要什么，做事情就更高效、更完善。”</p>
+          <p class="note">内核稳定的人，要么目标感很强，要么足够平静。他们尊重所有人的生活方式，不试图改变谁，也不轻易被谁影响。</p>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card reveal" data-cat="养气">
+        <div class="num">10</div>
+        <div class="card-body">
+          <span class="chip">养气</span>
+          <h3>永远不抱怨：把「怨」转成「悟」</h3>
+          <p class="quote">“把『为什么发生在我身上』，换成『这件事要教会我什么』。”</p>
+          <p class="note">一个人成熟的标志，就是把怨念转成醒悟。换个角度看世界，你会发现一切都是最好的安排。</p>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">11</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>不回应大脑：看见情绪，然后抽离</h3>
+          <p class="quote">“只需看到『我在紧张、我在生气』，不要分析为什么。”</p>
+          <p class="note">不去回应大脑，以主导者的姿态旁观情绪，叫它乖一点，然后投入到一件事情中。原帖作者说，这个方法可以对抗 90% 的焦虑。</p>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card reveal" data-cat="养气">
+        <div class="num">12</div>
+        <div class="card-body">
+          <span class="chip">养气</span>
+          <h3>不寻求外界认同：做自己的主人</h3>
+          <p class="quote">“只要你担心别人怎么看你，他们就能奴役你。”</p>
+          <p class="note">只有当你不再从自身之外寻求肯定，你才真正成为自己的主人。把评价权收回来，别人嘴里的你，不是真正的你。</p>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">13</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>释怀过去：现在的你是崭新的灵魂</h3>
+          <p class="quote">“过度在意过去的痕迹，就是在浪费现在。”</p>
+          <p class="note">过去那个犯傻、受伤、遗憾的你，已经烟消云散。好的坏的，都放下——别老翻旧账，去拥抱此刻崭新的自己。</p>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">14</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>提升维度：维度高了，问题自然消失</h3>
+          <p class="quote">“越钻牛角尖越痛苦；维度越高，问题越小。”</p>
+          <p class="note">《道德经》里讲「反者道之动」——事物总在正反之间转化运行。把视角抬高一层，用更高的维度看待眼前的事，很多问题无需解决，就不存在了。</p>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">15</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>情绪稳定：最简单，也最顶级的养生</h3>
+          <p class="quote">“怒伤肝，喜伤心，思伤脾，忧伤肺，恐伤肾。”</p>
+          <p class="note">世卫组织研究发现，90% 的疾病都与不良情绪有关。情绪不稳，再贵的护肤品也救不了皮肤，再贵的营养品也救不了健康。</p>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="card reveal" data-cat="养心">
+        <div class="num">16</div>
+        <div class="card-body">
+          <span class="chip">养心</span>
+          <h3>减少精神内耗：顺其自然，为所当为</h3>
+          <p class="quote">“对情绪无为，把精力投入到你该做的事情上。”</p>
+          <p class="note">森田疗法治疗焦虑的核心八个字，拿来减少内耗同样有效。情绪再强烈，都由它去；任何试图直接「解决」内耗的举动，都是在给情绪喂能量。</p>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="card reveal" data-cat="养身">
+        <div class="num">17</div>
+        <div class="card-body">
+          <span class="chip">养身</span>
+          <h3>晒太阳、抱大树、抬头看天</h3>
+          <p class="quote">“让大自然的气息，重新注入身体。”</p>
+          <p class="note">晒太阳，抱抱大树（树越大越好），抬头看看天。大自然是最慷慨的充电桩，也是最不花钱的补药。</p>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="card reveal" data-cat="养身">
+        <div class="num">18</div>
+        <div class="card-body">
+          <span class="chip">养身</span>
+          <h3>强大的肠胃 + 随时随地入睡</h3>
+          <p class="quote">“拥有这两样本领，简直无敌。”</p>
+          <p class="note">吃嘛嘛香、倒头就睡——看似平常，却是身体最硬核的底子。养好脾胃、练好睡眠，比什么补品都值钱。</p>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="card reveal" data-cat="处世">
+        <div class="num">19</div>
+        <div class="card-body">
+          <span class="chip">处世</span>
+          <h3>允许一切发生：相信人性，更相信规律</h3>
+          <p class="quote">“人有善的一面，也有恶的一面，只看你激发他的哪一面。”</p>
+          <p class="note">真正的高手不害怕人性的幽暗，因为他们相信天道与规律：人会被环境激发不同的面向。看懂这一点，便不再与人性较劲，允许一切发生，从容自处。</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 关键数字 -->
+  <section class="stats-band" id="numbers">
+    <div class="stats-in">
+      <div class="reveal">
+        <div class="kicker">BY THE NUMBERS · 冷知识</div>
+        <h2>七组数字，支撑起这套「不花钱」的底气</h2>
+        <p class="sub">原帖用一组研究结论告诉我们：你以为的很多烦恼与损耗，其实都有更省力的解法。</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="val">96<small>%</small></div>
+          <p>你所担心的事情，其实不会发生<span>焦虑 · 预期管理</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">90<small>%</small></div>
+          <p>的疾病，与不良情绪有关<span>世界卫生组织研究</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">90<small>%</small></div>
+          <p>的焦虑，可以靠「不回应大脑」来对抗<span>看见情绪 · 抽离 · 投入做事</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">30<small>秒</small></div>
+          <p>一个拥抱，可缓解约三分之一的压力<span>身体接触 · 安全感</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">23<small>%</small></div>
+          <p>每周锻炼 2 次以上，因病死亡概率降低<span>运动 · 最低有效剂量</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">68<small>%</small></div>
+          <p>每天读书 6 分钟，压力即可明显减轻<span>阅读 · 精神避难所</span></p>
+        </div>
+        <div class="stat reveal">
+          <div class="val">20<small>%</small></div>
+          <p>运动 20 分钟，就能提高记忆力<span>动起来 · 大脑更清醒</span></p>
+        </div>
+        <div class="stat reveal" style="display:flex;flex-direction:column;justify-content:center">
+          <div class="val" style="font-size:clamp(22px,2.4vw,30px);color:#f1d9a9;letter-spacing:.04em">不花一分钱</div>
+          <p>以上全部方法的共同点<span>免费 · 随时 · 可坚持</span></p>
+        </div>
+      </div>
+      <p class="stats-note">注：上述数字为视频 / 原帖中引述的说法，仅作观点呈现，未经逐一溯源核实。</p>
+    </div>
+  </section>
+
+  <!-- 行动清单 -->
+  <section class="section" id="action">
+    <div class="section-head reveal">
+      <div class="kicker">ACTION · 行动清单</div>
+      <h2>不花钱，今天就能做的 7 件小事</h2>
+      <p>道理再对，不做也白搭。挑一两件最容易的开始，直接点一下就能打勾。</p>
+    </div>
+
+    <div class="check-progress reveal">
+      <span class="label"><em id="doneCount">0</em>/ 7 已完成</span>
+      <div class="bar"><i id="doneBar"></i></div>
+      <button class="reset" id="resetBtn" type="button">重置</button>
+    </div>
+
+    <div class="checklist">
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>01</b>今晚少吃一口、早睡半小时——先把「少吃、多睡」做到一件。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>02</b>一次只做一件事：吃饭只吃饭，走路只走路，陪人就好好陪眼前的人。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>03</b>出门晒 15 分钟太阳，抱一抱大树，抬头看看天。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>04</b>情绪上来时，先说一句「我看见我在生气」，不分析，回去做手头那件事。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>05</b>把今天的一句抱怨，改写成「这件事要教会我什么」。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>06</b>运动 20 分钟（快走也算），再安静读 6 分钟书。</span>
+      </label>
+      <label class="check reveal">
+        <input type="checkbox" data-check>
+        <span class="box"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt"><b>07</b>关掉「别人怎么看我」的雷达：关我屁事 + 关你屁事 = 岁月静好。</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- 结语 -->
+  <section class="closing">
+    <div class="closing-card reveal">
+      <span class="mark">“</span>
+      <blockquote>养生的尽头，不是补品，也不是健身房，而是<em>少吃、多睡、心不内耗</em>。把身体养好，把心收回自己身上，就是最顶级的养生。</blockquote>
+      <div class="by">—— 整理自 B 站视频《天涯神贴：不花钱但是顶级养生的方法❗》</div>
+      <p class="fineprint">
+        内容来源：Bilibili 视频 <a href="https://www.bilibili.com/video/BV177yAzeEaX/" target="_blank" rel="noopener">《天涯神贴：不花钱但是顶级养生的方法❗》</a>（UP主：君姐在b站，时长 31:32，2026-12-13 发布）。原帖为网络流传的「天涯神贴」文本，视频页面标注「含虚构演绎内容」，文中研究数字为原帖引述，未逐一核实。本页仅为内容提炼与排版整理，不构成任何医疗或健康建议，身体不适请及时就医。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>天涯神贴 · 不花钱的顶级养生法｜视频精读笔记</span>
+  <span><a href="https://www.bilibili.com/video/BV177yAzeEaX/" target="_blank" rel="noopener">原视频链接 ↗</a></span>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+(function(){
+  // 阅读进度 & 回到顶部
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.scrollY || doc.scrollTop || 0;
+    var p = max > 0 ? Math.min(1, y / max) : 0;
+    progress.style.width = (p * 100).toFixed(2) + '%';
+    totop.classList.toggle('show', y > 560);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  totop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // 滚动出现动画
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          var el = e.target;
+          var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          var delay = Math.min(siblings, 6) * 55;
+          el.style.transitionDelay = delay + 'ms';
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 导航高亮
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  // 行动清单
+  var checks = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
+  var doneCount = document.getElementById('doneCount');
+  var doneBar = document.getElementById('doneBar');
+  var resetBtn = document.getElementById('resetBtn');
+  var STORE_KEY = 'tianya-yangsheng-checks-v1';
+  function load(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      checks.forEach(function(c, i){ c.checked = !!saved[i]; });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(checks.map(function(c){ return c.checked; })));
+    }catch(e){}
+  }
+  function update(){
+    var n = checks.filter(function(c){ return c.checked; }).length;
+    doneCount.textContent = n;
+    doneBar.style.width = (checks.length ? (n / checks.length * 100) : 0) + '%';
+  }
+  load(); update();
+  checks.forEach(function(c){ c.addEventListener('change', function(){ save(); update(); }); });
+  resetBtn.addEventListener('click', function(){
+    checks.forEach(function(c){ c.checked = false; });
+    save(); update();
+  });
+})();
+</script>
+</body>
+</html>
